@@ -1,0 +1,306 @@
+## vergleich|Vergleichen|Größer, gleich, am besten, immer mehr
+@@bi|1
+@biduo|比…多了: viel größer|2|比.{1,8}(多了|得多|一点儿)
+L Um wie viel?
+C 今天:r 比:g 昨天:r 冷:s 多-了:g = Heute:0 ist_es:- viel:4 kälter:3 als:1 gestern:2
+R [r|A] [g|比] [r|B] [s|Eigenschaft] und dann das Maß: [g|多了] viel, [g|一点儿] etwas, oder eine Zahl.
+A „[g|zwei Jahre] [s|älter]“ dreht sich um: [s|大][g|两岁].
+G Vor der Eigenschaft bleibt es leer. Das Maß kommt immer dahinter.
+X 他:r 比:g 我:r 两-岁:g 大:s
+O 他:r 比:g 我:r 大:s 两-岁:g
+Y Der Unterschied steht hinter der Eigenschaft.
+E 这个:r 比:g 那个:r 贵:s 一点儿:g = [r|Das hier] ist [g|etwas] [s|teurer] [g|als] [r|das da].
+E 哥哥:r 比:g 我:r 高:s 十-公分:g = [r|Mein Bruder] ist [g|zehn Zentimeter] [s|größer] [g|als] [r|ich].
+Q 坐:t 地铁:r 比:g 开车:r 快:s 多-了:g = Mit der U-Bahn geht es viel schneller als mit dem Auto.
+Q 她:r 比:g 我:r 大:s 三-岁:g = Sie ist drei Jahre älter als ich.
+@yiyang|跟…一样: genauso|2|一样
+L Zwei Dinge sind gleich.
+C 我:r 跟:g 你:r 一样:g 高:s = Ich:0 bin:- genauso:3 groß:4 wie:1 du:2
+R [r|A] [g|跟] [r|B] [g|一样] [s|Eigenschaft]. Statt 跟 geht auch 和.
+A [g|genauso] … [g|wie], nur stehen beide Personen vorn.
+G Verneint: 不一样 „verschieden“.
+X 我:r 一样:g 高:s 跟:g 你:r
+O 我:r 跟:g 你:r 一样:g 高:s
+Y Erst beide Personen, dann das Ergebnis.
+E 你:r 的:x 手机:r 跟:g 我:r 的:x 一样:g = [r|Dein Handy] ist [g|das gleiche wie] [r|meins].
+E 中文:r 和:g 德文:r 很:x 不:x 一样:g = [r|Chinesisch] [g|und] [r|Deutsch] sind sehr [g|verschieden].
+Q 女儿:r 跟:g 妈妈:r 一样:g 漂亮:s = Die Tochter ist genauso hübsch wie Mama.
+Q 今天:r 跟:g 昨天:r 一样:g 热:s = Heute ist es genauso heiß wie gestern.
+@meiyou|没有…: nicht so groß wie|2|没有.{1,6}(高|大|好|快|贵|冷|热)
+L Der kleinere Wert kommt zuerst.
+C 我:r 没有:g 他:r 高:s = Ich:0 bin:- nicht_so:1 groß:3 wie:- er:2
+R [r|A] [g|没有] [r|B] [s|Eigenschaft]: A erreicht B nicht. Oft mit 这么 oder 那么.
+A Wörtlich: „[r|Ich] [g|habe nicht] [r|seine] [s|Größe].“
+G So verneint man 比. 不比 heißt nur „auch nicht mehr als“.
+X 我:r 没有:g 比:x 他:r 高:s
+O 我:r 没有:g 他:r 高:s
+Y 没有 ersetzt 比.
+E 今天:r 没有:g 昨天:r 那么:x 冷:s = [r|Heute] ist es [g|nicht so] [s|kalt] wie [r|gestern].
+E 火车:r 没有:g 飞机:r 快:s = [r|Der Zug] ist [g|nicht so] [s|schnell] wie [r|das Flugzeug].
+Q 我:r 的:x 中文:r 没有:g 你:r 好:s = Mein Chinesisch ist nicht so gut wie deins.
+Q 这儿:r 没有:g 北京:r 那么:x 冷:s = Hier ist es nicht so kalt wie in Peking.
+@zui|更 und 最: noch mehr, am meisten|1|更|最
+L Steigern ohne Endungen.
+C 他:r 最:g 高:s = Er:0 ist:- am:1 größten:2
+R [g|更] + [s|Eigenschaft]: noch …er. [g|最] + [s|Eigenschaft]: am …sten.
+A Deutsch hängt an ([s|groß], größ[g|er], am größ[g|ten]). Chinesisch setzt ein Wort davor.
+G 最 geht auch vor Verben: 最喜欢 „am liebsten mögen“.
+X 他:r 很:x 最:g 高:s
+O 他:r 最:g 高:s
+Y 最 ersetzt 很.
+E 明天:n 会:x 更:g 热:s = [n|Morgen] wird es [g|noch] [s|heißer].
+E 我:r 最:g 喜欢:t 吃:t 饺子:s = [r|Ich] [t|esse] [g|am liebsten] [s|Teigtaschen].
+Q 这-本-书:r 最:g 有意思:s = Dieses Buch ist am interessantesten.
+Q 坐:t 飞机:s 更:g 快:s = Mit dem Flugzeug geht es noch schneller.
+@yuelai|越来越 und 越…越: immer mehr|2|越
+L Etwas wächst.
+C 天气:r 越来越:g 冷:s 了:x = Das_Wetter:0 wird:3 immer:1 kälter:2
+R [g|越来越] + [s|Eigenschaft]: immer …er. [g|越] A [g|越] B: je A, desto B.
+A [g|je] [s|mehr], [g|desto] [s|besser] = [g|越]多[g|越]好.
+G Kein 很 dazwischen.
+X 天气:r 越来越:g 很:x 冷:s
+O 天气:r 越来越:g 冷:s
+Y 越 ist schon das Gradwort.
+E 你:r 的:x 中文:r 越来越:g 好:s = [r|Dein Chinesisch] wird [g|immer] [s|besser].
+E 我:r 越:g 学:t 越:g 喜欢:t = [g|Je] mehr [r|ich] [t|lerne], [g|desto] mehr [t|mag] ich es.
+Q 孩子:r 越来越:g 高:s 了:x = Das Kind wird immer größer.
+Q 雨:r 越:g 下:t 越:g 大:s = Der Regen wird immer stärker.
+@xiang|像 und 好像: wie, anscheinend|2|像
+L Es sieht so aus wie …
+C 她:r 像:g 妈妈:r 一样:g 漂亮:s = Sie:0 ist:- so:3 hübsch:4 wie:1 ihre_Mama:2
+R [r|A] [g|像] [r|B]: ähnelt. [g|好像] vor dem Satz oder Verb: anscheinend.
+A [g|像] ist „[g|wie]“, [g|好像] ist „[g|es scheint, als ob]“.
+G Folgt eine Eigenschaft, braucht 像 noch ein 一样 oder 那么.
+X 她:r 像:g 妈妈:r 漂亮:s
+O 她:r 像:g 妈妈:r 一样:g 漂亮:s
+Y 像 und 一样 bilden eine Klammer um die Person.
+E 儿子:r 很:x 像:g 爸爸:r = [r|Der Sohn] [g|ähnelt] [r|dem Papa] sehr.
+E 好像:g 要:x 下雨:t 了:x = [g|Anscheinend] [t|regnet] es gleich.
+Q 他:r 好像:g 不:x 高兴:s = Er scheint nicht froh zu sein.
+Q 你:r 说:t 得(de):x 像:g 中国-人:r 一样:g = Du sprichst wie ein Chinese.
+
+## muster|Besondere Satzmuster|把, 被 und andere feste Bauformen
+@@ba|2
+@bei|被: Passiv|2|被
+L Mit jemandem geschieht etwas.
+C 蛋糕:s 被:g 孩子们:r 吃:t 完:o 了:x = Der_Kuchen:0 wurde:1 von_den_Kindern:2 auf:4 gegessen:3
+R [s|Was] [g|被] [r|von wem] [t|Tun] + [o|Ergebnis]. Der Täter darf fehlen.
+A [g|被] vereint „[g|wurde]“ und „[g|von]“ in einem Wort.
+G Oft geht es um Unangenehmes. Neutral reicht das Thema vorn: 饭做好了.
+X 我:r 的:x 手机:s 被:g 偷:t
+O 我:r 的:x 手机:s 被:g 偷:t 了:x
+Y Wie bei 把 folgt dem Verb noch etwas.
+E 他:r 被:g 老师:r 批评:t 了:x = [r|Er] [g|wurde von] [r|der Lehrerin] [t|kritisiert].
+E 我:r 的:x 伞:s 被:g 人:r 拿:t 走:o 了:x = [s|Mein Schirm] [g|wurde] [o|weg][t|genommen].
+Q 鱼:s 被:g 猫:r 吃:t 了:x = Der Fisch wurde von der Katze gefressen.
+Q 门:s 被:g 打:t 开:o 了:x = Die Tür wurde geöffnet.
+@rang|让, 叫, 请: jemanden etwas tun lassen|2|让|请(我|你|他)
+L Einer sagt, der andere tut.
+C 妈妈:r 让:g 我:r 买:t 牛奶:s = Mama:0 lässt:1 mich:2 Milch:4 kaufen:3
+R [r|A] [g|让] [r|B] [t|Tun]. 让 lassen und auffordern, 叫 sagen, dass, 请 bitten und einladen.
+A [r|Mama] [g|lässt] [r|mich] [s|Milch] [t|kaufen]: fast dieselbe Reihenfolge.
+G 不让 heißt „erlaubt nicht“. Das „nicht“ steht vor 让.
+X 妈妈:r 让:g 我:r 不:x 玩:t 手机:s
+O 妈妈:r 不:x 让:g 我:r 玩:t 手机:s
+Y „Erlaubt nicht“ heißt 不让, das 不 steht vor 让.
+E 老师:r 叫:g 你:r 去:t = [r|Die Lehrerin] [g|sagt], [r|du] sollst [t|kommen].
+E 我:r 请:g 你:r 吃饭:t = [r|Ich] [g|lade] [r|dich] zum [t|Essen] [g|ein].
+Q 爸爸:r 不:x 让:g 我:r 喝:t 可乐:s = Papa lässt mich keine Cola trinken.
+Q 这-件-事:r 让:g 他:r 很:x 高兴:s = Diese Sache macht ihn sehr froh.
+@kette|Verben in Reihe: 去买菜|1|(去|来).{0,3}(买|看|吃|学|玩)
+L Ein Verb nach dem anderen, ohne „um zu“.
+C 我:r 去:t 超市:o 买:t 水果:s = Ich:0 gehe:1 in_den_Supermarkt:2 um:- Obst:4 zu_kaufen:3
+R Die Verben stehen in der Reihenfolge, in der man sie tut. Zuerst [t|gehen], dann der Zweck.
+A Wie „[t|Einkaufen] [t|gehen]“, nur in zeitlicher Folge: [t|gehen] [t|einkaufen].
+G Auch das Mittel kommt zuerst: 坐飞机去 „mit dem Flugzeug hin“.
+X 我:r 买:t 水果:s 去:t 超市:o
+O 我:r 去:t 超市:o 买:t 水果:s
+Y Erst hingehen, dann kaufen.
+E 他:r 坐:t 地铁:s 上班:t = [r|Er] [t|fährt] [s|mit der U-Bahn] [t|zur Arbeit].
+E 朋友:r 来:t 我-家:o 吃饭:t = [r|Ein Freund] [t|kommt] [o|zu mir] zum [t|Essen].
+Q 我们:r 坐:t 火车:s 去:t 上海:o = Wir fahren mit dem Zug nach Shanghai.
+Q 她:r 去:t 中国:o 学习:t 中文:s = Sie geht nach China, um Chinesisch zu lernen.
+@shide|是…的: Betonen, wann und wie|2|是.{2,12}的[。？]
+L Es ist passiert, jetzt geht es um die Umstände.
+C 我:r 是:g 昨天:n 来:t 的:g = Ich:0 bin:1 gestern:2 gekommen:3
+R [g|是] vor den Umstand (wann, wo, wie, mit wem), [g|的] ans Ende.
+A Wie „[g|Es war] [n|gestern], [g|dass] ich [t|kam]“, nur ganz alltäglich.
+G Nur für Vergangenes. 了 steht hier nicht.
+X 我:r 是:g 昨天:n 来:t 了:x 的:g
+O 我:r 是:g 昨天:n 来:t 的:g
+Y Dass es fertig ist, weiß man schon.
+E 你:r 是:g 怎么:x 来:t 的:g ？ = Wie bist [r|du] [g|denn] [t|hergekommen]?
+E 这-本-书:s 是:g 在-北京:o 买:t 的:g = [s|Dieses Buch] [g|ist] [o|in Peking] [t|gekauft].
+Q 我们:r 是:g 坐:t 飞机:s 来:t 的:g = Wir sind mit dem Flugzeug gekommen.
+Q 你们:r 是:g 在-哪儿:o 认识:t 的:g = Wo habt ihr euch kennengelernt?
+@cunxian|墙上挂着画: Was wo zu sehen ist|3|(上|里|前|下|边).{1,2}着
+L Der Ort steht dort, wo sonst die Person steht.
+C 墙-上:o 挂:t 着(zhe):g 一-张-画:s = An_der_Wand:0 hängt:1 ein_Bild:3
+R [o|Ort] [t|Tun][g|着] [s|Neues Ding]. Bei Auftauchen und Verschwinden mit 来 oder 走: 来了一个人.
+A Genau wie bei uns: „[o|An der Wand] [t|hängt] [s|ein Bild].“
+G Vor den Ort gehört kein 在. Das Ding ist unbestimmt („ein“).
+X 在:x 墙-上:o 挂:t 着(zhe):g 一-张-画:s
+O 墙-上:o 挂:t 着(zhe):g 一-张-画:s
+Y Der Ort ist hier das Thema und steht ohne 在.
+E 桌子-上:o 放:t 着(zhe):g 很多-书:s = [o|Auf dem Tisch] [t|liegen] [s|viele Bücher].
+E 家-里:o 来:t 了:g 一-个-客人:s = [o|Zu uns nach Hause] [t|ist] [s|ein Gast] [t|gekommen].
+Q 门-前:o 站:t 着(zhe):g 一-个-人:s = Vor der Tür steht jemand.
+Q 前面:o 开:t 来:x 了:g 一-辆-车:s = Von vorn kommt ein Auto gefahren.
+@lian|连…都: sogar|2|连.{1,8}(都|也)
+L Selbst das, was man nicht erwartet.
+C 他:r 连:g 早饭:s 都:g 没:x 吃:t = Er:0 hat:- nicht:4 einmal:1 gefrühstückt:2
+R [g|连] [s|Überraschendes] [g|都/也] [t|Tun].
+A [g|sogar] …, verneint: [g|nicht einmal] …
+G 都 oder 也 muss dazu. 连 allein genügt nicht.
+X 连:g 孩子:r 知道:t
+O 连:g 孩子:r 都:g 知道:t
+Y 连 und 都 sind ein Paar.
+E 连:g 爷爷:r 都:g 会:x 用:t 手机:s = [g|Sogar] [r|Opa] kann [s|ein Handy] [t|benutzen].
+E 我:r 连:g 一-个-字:s 也:g 不:x 认识:t = [r|Ich] [t|kenne] [g|nicht einmal] [s|ein Zeichen].
+Q 他:r 连:g 水:s 都:g 没:x 喝:t = Er hat nicht einmal Wasser getrunken.
+Q 连:g 老师:r 也:g 不:x 知道:t = Sogar der Lehrer weiß es nicht.
+@lihe|Trennbare Verben: 见面, 睡觉|2|见.{0,3}面|睡.{0,5}觉|结.{0,3}婚|洗.{0,3}澡
+L Verb und Ding in einem Wort, das sich öffnen lässt.
+C 我们:r 见:t 过:g 两-次:x 面:s = Wir:0 haben_uns:2 zweimal:3 getroffen:1
+R [t|Verb-Teil] + [g|了 / 过 / Dauer] + [s|Ding-Teil].
+A Wie unsere trennbaren Verben: [t|teil]nehmen, ich nehme [t|teil].
+G Hinter das ganze Wort passt kein Objekt. Die Person steht mit 跟 davor.
+X 我:r 见面:t 他:r
+O 我:r 跟:x 他:r 见面:t
+Y 见面 enthält sein Objekt (面, Gesicht) schon.
+E 他:r 睡:t 了:g 一-个-小时:n 觉:s = [r|Er] hat [n|eine Stunde] [t|geschlafen].
+E 她:r 结:t 过:g 两-次:x 婚:s = [r|Sie] war [g|zweimal] [t|verheiratet].
+Q 我:r 想:x 洗:t 个:x 澡:s = Ich möchte duschen.
+Q 我:r 明天:n 跟:x 朋友:r 见面:t = Ich treffe morgen Freunde. ^ 10234
+
+## verhaeltnis|Verhältniswörter|Mit, für, von, zu, über
+@gen|跟 und 和: mit|1|跟|和
+L Zusammen mit jemandem.
+C 我:r 跟:g 朋友:r 去:t 北京:o = Ich:0 fahre:3 mit:1 Freunden:2 nach_Peking:4
+R [r|Wer] [g|跟] [r|mit wem] ([g|一起]) [t|Tun].
+A [g|跟] ist „[g|mit]“. Wie Wann und Wo steht es vor dem Tun.
+G „Mit dem Zug“ oder „mit Stäbchen“ heißt nicht 跟, sondern 坐 oder 用.
+X 我:r 去:t 北京:o 跟:g 朋友:r
+O 我:r 跟:g 朋友:r 去:t 北京:o
+Y Alle Verhältniswörter stehen vor dem Verb.
+E 妈妈:r 跟:g 孩子:r 说:t 中文:s = [r|Mama] [t|spricht] [g|mit] [r|dem Kind] [s|Chinesisch].
+E 你:r 和:g 谁:r 一起:g 来:t ？ = [g|Mit] [r|wem] [t|kommst] [r|du]?
+Q 我:r 想:x 跟:g 你:r 一起:g 去:t = Ich möchte mit dir gehen.
+Q 他:r 常常:x 跟:g 同事:r 吃饭:t = Er isst oft mit Kollegen.
+@gei|给: für jemanden, an jemanden|1|给
+L Für wen oder an wen man etwas tut.
+C 我:r 给:g 妈妈:r 打电话:t = Ich:0 rufe:3 Mama:2 an:1
+R [r|Wer] [g|给] [r|wem] [t|Tun].
+A Unser „[g|für]“ oder der Wem-Fall: ich koche [g|für] [r|dich], ich schreibe [r|ihm].
+G Als eigenes Verb heißt 给 „geben“. Steht noch ein Verb dahinter, ist es „für, an“.
+X 我:r 打电话:t 给:g 妈妈:r 每-天:n
+O 我:r 每-天:n 给:g 妈妈:r 打电话:t
+Y Zeit und Person stehen vor dem Verb.
+E 爸爸:r 给:g 我们:r 做饭:t = [r|Papa] [t|kocht] [g|für] [r|uns].
+E 请:x 给:g 我:r 介绍:t 一下:x = Bitte [t|stell] es [r|mir] kurz [t|vor].
+Q 他:r 给:g 女朋友:r 买:t 花:s = Er kauft Blumen für seine Freundin.
+Q 奶奶:r 给:g 孩子:r 讲:t 故事:s = Oma erzählt dem Kind eine Geschichte.
+@congdao|从…到: von … bis|1|从
+L Start und Ziel, bei Ort und Zeit.
+C 从:g 我-家:o 到:g 学校:o 很:x 远:s = Von:0 mir:1 bis_zur:2 Schule:3 ist_es:4 weit:5
+R [g|从] [o|A] [g|到] [o|B]. Dasselbe mit Zeiten: 从八点到十点.
+A Gleich gebaut wie „[g|von] … [g|bis]“.
+G Bei „seit gestern“ nimmt man 从昨天开始.
+X 我:r 来:t 从:g 德国:o
+O 我:r 从:g 德国:o 来:t
+Y Der Startpunkt steht vor dem Verb.
+E 我:r 从:g 九-点:n 到:g 五-点:n 上班:t = [r|Ich] [t|arbeite] [g|von] [n|neun] [g|bis] [n|fünf].
+E 他:r 刚:n 从:g 公司:o 回来:t = [r|Er] ist [n|gerade] [g|aus] [o|der Firma] [t|zurück].
+Q 你:r 从:g 哪儿:o 来:t = Woher kommst du?
+Q 从:g 今天:n 开始:t 我:r 每-天:n 学习:t = Ab heute lerne ich jeden Tag.
+@li|离: entfernt von|1|离
+L Der Abstand zwischen zwei Punkten.
+C 我-家:o 离:g 公司:o 很:x 近:s = Mein_Zuhause:0 ist:3 nah:4 an:1 der_Firma:2
+R [o|A] [g|离] [o|B] [s|远 / 近 / Entfernung].
+A „[o|A] ist [s|weit weg] [g|von] [o|B]“, das „weit“ kommt zuletzt.
+G 从 nennt den Start einer Bewegung, 离 den Abstand.
+X 我-家:o 从:x 公司:o 很:x 近:s
+O 我-家:o 离:g 公司:o 很:x 近:s
+Y Nichts bewegt sich, also 离.
+E 火车站:o 离:g 这儿:o 三-公里:s = [o|Der Bahnhof] ist [s|drei Kilometer] [g|von] [o|hier] [g|entfernt].
+E 离:g 生日:n 还(hái):x 有:t 两-天:n = [g|Bis zum] [n|Geburtstag] sind es noch [n|zwei Tage].
+Q 学校:o 离:g 你-家:o 远:s 吗:x = Ist die Schule weit von dir entfernt?
+Q 德国:o 离:g 中国:o 很:x 远:s = Deutschland ist weit von China entfernt.
+@wang|往, 向, 朝: in Richtung|2|往|向|朝
+L Wohin der Weg zeigt.
+C 请:x 往:g 右:o 走:t = Bitte:0 geh:3 nach:1 rechts:2
+R [g|往] [o|Richtung] [t|Tun]. [g|向] auch übertragen (von jemandem lernen), [g|朝] für die Blickrichtung.
+A Wie „[g|nach] [o|links]“, „[g|in Richtung] [o|Bahnhof]“.
+G Das Ziel selbst nennt man mit 去 oder 到.
+X 走:t 往:g 右:o
+O 往:g 右:o 走:t
+Y Die Richtung steht vor dem Verb.
+E 一直:x 往:g 前:o 走:t = [t|Gehen Sie] immer [g|nach] [o|vorn], also geradeaus.
+E 我:r 应该:x 向:g 你:r 学习:t = [r|Ich] sollte [g|von] [r|dir] [t|lernen].
+Q 到:t 银行:o 往:g 左:o 走:t = An der Bank gehst du nach links.
+Q 他:r 向:g 我:r 走:t 来:o = Er kommt auf mich zu.
+@dui|对: gegenüber, zu|2|对
+L Wie man zu jemandem oder etwas steht.
+C 她:r 对:g 我:r 很:x 好:s = Sie:0 ist:3 gut:4 zu:1 mir:2
+R [r|Wer] [g|对] [r|wem] [t|Tun oder Eigenschaft].
+A Je nach Ausdruck „[g|zu]“, „[g|gegenüber]“ oder „[g|für]“: Interesse [g|für] = [g|对]…感兴趣.
+G Bei „sagen“ geht 对 und 跟. 对 richtet sich nur an jemanden, 跟 ist ein Gespräch.
+X 我:r 感兴趣:t 对:g 中国:s
+O 我:r 对:g 中国:s 感兴趣:t
+Y Wofür man sich interessiert, steht vor dem Verb.
+E 他:r 对:g 我:r 说:t 谢谢:s = [r|Er] [t|sagt] [s|danke] [g|zu] [r|mir].
+E 喝:t 水:s 对:g 身体:s 好:s = [s|Wasser] [t|trinken] ist [s|gut] [g|für] [s|den Körper].
+Q 女儿:r 对:g 音乐:s 感兴趣:t = Die Tochter interessiert sich für Musik.
+Q 老师:r 对:g 学生:r 很:x 好:s = Die Lehrerin ist gut zu den Schülern.
+@weile|为 und 为了: für, um zu|2|为了|为(你|我|他|大家)
+L Für wen und wozu.
+C 为了:g 健康:s ， 他:r 每-天:n 跑步:t = Für:0 die_Gesundheit:1 läuft:4 er:2 jeden_Tag:3
+R [g|为了] [s|Ziel], dann der Hauptsatz. [g|为] [r|Person]: für jemanden.
+A „[g|Um] gesund [g|zu] bleiben, …“
+G Der Grund („wegen“) heißt 因为, das Ziel 为了.
+X 为了:g 下雨:t ， 我:r 不:x 去:t
+O 因为:g 下雨:t ， 我:r 不:x 去:t
+Y Regen ist ein Grund, kein Ziel.
+E 为了:g 学:t 中文:s ， 她:r 去:t 了:x 中国:o = [g|Um] [s|Chinesisch] [t|zu lernen], [t|ging] [r|sie] [o|nach China].
+E 我:r 为:g 你:r 高兴:s = [r|Ich] [s|freue mich] [g|für] [r|dich].
+Q 爸爸:r 为了:g 孩子:r 学习:t 中文:s = Papa lernt für die Kinder Chinesisch.
+Q 大家:r 都:x 为:g 他:r 担心:t = Alle machen sich Sorgen um ihn.
+@yong|用: mit etwas|1|用
+L Das Werkzeug.
+C 我:r 用:g 筷子:s 吃饭:t = Ich:0 esse:3 mit:1 Stäbchen:2
+R [r|Wer] [g|用] [s|Werkzeug] [t|Tun].
+A [g|用] heißt wörtlich „benutzen“: „[g|benutze] [s|Stäbchen], [t|esse]“.
+G Auch Sprachen sind Werkzeug: 用中文说 „auf Chinesisch sagen“.
+X 我:r 吃饭:t 跟:x 筷子:s
+O 我:r 用:g 筷子:s 吃饭:t
+Y 跟 nimmt man für Menschen, 用 für Dinge.
+E 请:x 用:g 中文:s 说:t = Bitte [t|sag] es [g|auf] [s|Chinesisch].
+E 他:r 用:g 手机:s 付钱:t = [r|Er] [t|bezahlt] [g|mit] [s|dem Handy].
+Q 这个:s 用:g 中文:s 怎么:x 说:t = Wie sagt man das auf Chinesisch?
+Q 我:r 用:g 电脑:s 写:t 字:s = Ich schreibe Zeichen mit dem Computer.
+@guanyu|关于, 至于, 根据: was, was angeht, laut|3|关于|至于|根据
+L Worüber und worauf man sich stützt.
+C 这:r 是:t 一-本:x 关于:g 中国:s 的:x 书:s = Das:0 ist:1 ein:2 Buch:6 über:3 China:4
+R [g|关于] über, [g|至于] was … angeht (neues Thema), [g|根据] laut, nach.
+A Genau diese deutschen Wendungen: „[g|über]“, „[g|was … betrifft]“, „[g|laut]“.
+G „Über etwas reden“ geht einfacher ohne 关于: 我们谈工作.
+X 我:r 知道:t 关于:g 他:r
+O 我:r 知道:t 关于:g 他:r 的:x 事:s
+Y Nach 关于 folgt meist 的 und ein Ding.
+E 关于:g 这个-问题:s ， 我:r 不:x 知道:t = [g|Zu] [s|dieser Frage] [t|weiß] [r|ich] nichts.
+E 根据:g 天气-预报:s ， 明天:n 下雪:t = [g|Laut] [s|Wetterbericht] [t|schneit] es [n|morgen].
+Q 这-个-电影:r 是:t 关于:g 战争:s 的:x = Dieser Film handelt vom Krieg.
+Q 至于:g 钱:s 你:r 别:x 担心:t = Was das Geld angeht, mach dir keine Sorgen.
+@chule|除了…以外: außer|2|除了
+L Ausnahme oder Ergänzung. Das zweite Wort entscheidet.
+C 除了:g 中文:s 以外:g ， 他:r 还(hái):g 会:x 英文:s = Außer:0 Chinesisch:1 kann:5 er:3 auch:4 Englisch:6
+R [g|除了] A [g|以外], 还/也: A [g|und dazu]. [g|除了] A [g|以外], 都: alle [g|außer] A.
+A Unser „außer“ hat dieselben zwei Bedeutungen.
+G Achte auf den zweiten Teil: 都 schließt aus, 还 zählt dazu.
+X 除了:g 他:r 以外:g ， 大家:r 还(hái):g 来:t 了:x
+O 除了:g 他:r 以外:g ， 大家:r 都:g 来:t 了:x
+Y „Alle außer ihm“ braucht 都.
+E 除了:g 星期天:n ， 我:r 每-天:n 都:g 上班:t = [g|Außer] [n|sonntags] [t|arbeite] [r|ich] [n|jeden Tag].
+E 除了:g 茶:s ， 我:r 也:g 喜欢:t 咖啡:s = [g|Außer] [s|Tee] [t|mag] [r|ich] [g|auch] [s|Kaffee].
+Q 除了:g 我:r 以外:g 大家:r 都:g 会:x 游泳:t = Außer mir können alle schwimmen.
+Q 除了:g 鱼:s 以外:g 她:r 还(hái):g 买:t 了:x 菜:s = Außer Fisch hat sie auch Gemüse gekauft.

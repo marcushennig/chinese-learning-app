@@ -1,0 +1,387 @@
+## dinge|Dinge und Mengen|Zahlen, Zählwörter, Zeit, Ort und 的
+@@de|1
+@@zaehl|1
+@zhege|这 und 那|1|这|那
+L Dieses hier, jenes dort.
+C 这:x 本:g 书:s 是:t 我:r 的:x = Dieses:0 Buch:2 gehört:3 mir:4
+R [x|这/那] + [g|Zählwort] + [s|Ding]. Mehrzahl: 这些, 那些. Orte: 这儿, 那儿.
+A Wie „dieses“ und „das da“. Nur klemmt das [g|Zählwort] dazwischen.
+G Das Zählwort darf im Gespräch kaum fehlen, auch nicht bei „dieses“.
+X 这:x 书:s 很:x 好:s
+O 这:x 本:g 书:s 很:x 好:s
+Y Mit 本 klingt es natürlich.
+E 那:x 件:g 衣服:s 太:x 贵:s 了:x = [x|Das] [s|Kleidungsstück da] ist zu [s|teuer].
+E 这些:x 书:s 都:x 是:t 他:r 的:x = [x|Diese] [s|Bücher] [t|gehören] alle [r|ihm].
+Q 那:x 个:g 人:s 是:t 谁:g = Wer ist die Person dort?
+Q 这些:x 苹果:s 很:x 好吃:s = Diese Äpfel schmecken gut.
+@zahlen|Große Zahlen mit 万|1|万|千|百
+L Ab zehntausend zählt man in Viererblöcken.
+C 十:s 万:g 块-钱:s = Hunderttausend:0 Yuan:2
+R 十 10, 百 100, 千 1.000, [g|万] 10.000, [g|亿] 100 Millionen. Danach wird multipliziert: 十万 = 10 · 10.000.
+A Wir setzen den Punkt nach drei Stellen, Chinesen denken nach vier: aus 12 3456 wird 十二[g|万]三千四百五十六.
+G „Hunderttausend“ hat kein eigenes Wort wie 百千, es heißt 十万.
+X 一-百-千:s
+O 十:s 万:g
+Y Über 9.999 geht es immer mit 万 weiter.
+E 这-辆-车:r 二十:s 万:g = [r|Dieses Auto] kostet [s|200.000].
+E 上海:o 有:t 两-千-多:s 万:g 人:s = [o|In Shanghai] [t|leben] [s|über 20 Millionen Menschen].
+Q 他:r 一-个-月:n 赚:t 两:s 万:g 块:s = Er verdient 20.000 Yuan im Monat.
+Q 这个-房子:r 三-百:s 万:g = Dieses Haus kostet drei Millionen.
+@erliang|二 oder 两|1|两|二
+L Zwei Wörter für „zwei“.
+C 两:g 个:x 人:s = zwei:0 Personen:2
+R [g|两] vor Zählwörtern, [g|二] beim Zählen, in Nummern, Daten und nach „der …te“: 第二.
+A Ähnlich wie „ein Paar“ und „zwei“: Das eine zählt Dinge ab, das andere ist die nackte Ziffer.
+G Zwei Uhr ist 两点, Februar (Monat zwei) ist 二月.
+X 二:g 个:x 孩子:s
+O 两:g 个:x 孩子:s
+Y Vor 个 steht 两.
+E 现在:n 两:g 点:n = [n|Jetzt] ist es [g|zwei] [n|Uhr].
+E 今天:n 是:t 二:g 月:n 二:g 号:n = [n|Heute] [t|ist] [n|der zweite Februar].
+Q 我:r 要:t 两:g 杯:x 茶:s = Ich nehme zwei Tassen Tee.
+Q 他:r 住:t 在:x 二:g 楼:o = Er wohnt im ersten Stock (chinesisch: Etage zwei).
+@datum|Datum und Uhrzeit|1|月|点|星期
+L Vom Großen zum Kleinen.
+C 三-月:n 八-号:n 下午:n 两-点:n = am_8.:1 März:0 nachmittags:2 um_zwei:3
+R [n|Jahr], [n|Monat], [n|Tag], [n|Tageszeit], [n|Uhrzeit]. Die Zeit steht vor dem Tun.
+A Wie das Computerdatum 2026-03-08: das Größte zuerst.
+G Eine Vokabel für „um“ oder „am“ gibt es nicht.
+X 两-点:n 下午:n 我:r 去:t
+O 下午:n 两-点:n 我:r 去:t
+Y Tageszeit ist größer als Uhrzeit.
+E 我:r 星期一:n 早上:n 八-点-半:n 上班:t = [r|Ich] [t|fange] [n|montags um halb neun] [t|an zu arbeiten].
+E 现在:n 差:x 五-分:n 十-点:n = [n|Es ist fünf vor zehn].
+Q 今天:n 是:t 几-月:n 几-号:n = Welches Datum ist heute?
+Q 我们:r 明天:n 上午:n 十-点:n 见:t = Wir sehen uns morgen Vormittag um zehn. ^ 12304
+@ort|Ortswörter: 上, 里, 旁边|1|上|里|旁边|后面|下面
+L Unsere Präpositionen stehen hier hinten.
+C 猫:r 在:t 桌子:o 下面:g = Die_Katze:0 sitzt:1 unter:3 dem_Tisch:2
+R 在 + [o|Ding] + [g|Lage]: 上 auf, 下 unter, 里 in, 前 vor, 后 hinter, 旁边 neben.
+A Denk an „[o|den Tisch] [g|unten]drunter“: erst das Ding, dann die Lage.
+G Hinter Ländern und Städten steht kein 里.
+X 猫:r 在:t 下面:g 桌子:o
+O 猫:r 在:t 桌子:o 下面:g
+Y Das Ding kommt zuerst, die Lage danach.
+E 书:r 在:t 书包:o 里:g = [r|Das Buch] [t|ist] [g|in] [o|der Tasche].
+E 银行:o 旁边:g 有:t 一-个-饭店:s = [g|Neben] [o|der Bank] [t|ist] [s|ein Restaurant].
+Q 手机:r 在:t 床:o 上:g = Das Handy liegt auf dem Bett.
+Q 学校:o 后面:g 有:t 公园:s = Hinter der Schule ist ein Park.
+@relativ|Relativsätze mit 的|2|的
+L „Das Buch, das ich lese“ andersherum.
+C 我:r 看:t 的:g 书:s = das_Buch:3 das:2 ich:0 lese:1
+R Der ganze Nebensatz kommt vor das Ding: [r|wer] [t|tut] [g|的] [s|Ding].
+A Im Behördendeutsch geht das auch: „das [r|von mir] [t|gelesene] [s|Buch]“.
+G Es gibt kein „der, die, das“ als Bindewort, nur [g|的].
+X 书:s 的:g 我:r 看:t
+O 我:r 看:t 的:g 书:s
+Y Beschreibung zuerst, Ding zuletzt.
+E 昨天:n 来:t 的:g 人:s 是:t 我-哥哥:r = [s|Der Mann], [g|der] [n|gestern] [t|kam], [t|ist] [r|mein Bruder].
+E 这:r 是:t 妈妈:r 做:t 的:g 蛋糕:s = [r|Das] [t|ist] [s|der Kuchen], [g|den] [r|Mama] [t|gebacken hat].
+Q 你:r 买:t 的:g 鱼:s 很:x 新鲜:s = Der Fisch, den du gekauft hast, ist frisch.
+Q 我:r 认识:t 说:t 中文:s 的:g 德国-人:r = Ich kenne Deutsche, die Chinesisch sprechen.
+@deohne|的 ohne Ding: der rote|2|的
+L Das Ding darf wegfallen, wenn es klar ist.
+C 我:r 要:t 红:s 的:g = Ich:0 nehme:1 den:3 roten:2
+R [s|Eigenschaft oder Person] + [g|的] und fertig: 大的, 我的, 新买的.
+A Wie „[g|der] [s|rote]“, „[g|das] [s|neue]“, „[s|meins]“.
+G Ohne 的 fehlt das „der“, und der Satz bricht ab.
+X 我:r 要:t 红:s
+O 我:r 要:t 红:s 的:g
+Y 的 steht für das weggelassene Ding.
+E 这-个-手机:r 是:t 我:s 的:g = [r|Dieses Handy] [t|ist] [s|meins].
+E 有:t 没:x 有:t 便宜:s 一点儿:x 的:g ？ = [t|Gibt es] [g|ein] [s|günstigeres]?
+Q 大:s 的:g 是:t 爸爸:r 的:g = Das große gehört Papa.
+Q 我:r 喜欢:t 甜:s 的:g = Ich mag Süßes.
+@menge|一点儿 und 一些|1|一点儿|一些
+L Ein bisschen und ein paar.
+C 我:r 会:x 说:t 一点儿:g 中文:s = Ich:0 kann:1 ein_bisschen:3 Chinesisch:4 sprechen:2
+R [g|一点儿] vor dem [s|Ding]: ein bisschen. [g|一些]: einige. Hinter einer [s|Eigenschaft] macht 一点儿 „etwas mehr“.
+A [g|ein bisschen] [s|Tee], [g|einige] [s|Freunde]: die Stelle ist dieselbe.
+G Zählwörter wie 个 entfallen: 一些 ist schon Menge genug.
+X 我:r 有:t 一些:g 个:x 朋友:s
+O 我:r 有:t 一些:g 朋友:s
+Y 些 ist selbst ein Zählwort.
+E 请:x 给:t 我:r 一点儿:g 水:s = Bitte [t|gib] [r|mir] [g|etwas] [s|Wasser].
+E 今天:n 冷:s 一点儿:g = [n|Heute] ist es [g|etwas] [s|kälter].
+Q 妈妈:r 买:t 了:x 一些:g 水果:s = Mama hat etwas Obst gekauft.
+Q 请:x 说:t 慢:s 一点儿:g = Bitte sprich etwas langsamer.
+@ungefaehr|Ungefähr: 几, 多, 左右|2|左右|几个|多个|大概
+L Zahlen ohne Genauigkeit.
+C 二十-岁:s 左右:g = etwa:1 zwanzig_Jahre:0
+R [s|Zahl mit Zählwort] + [g|左右]: ungefähr. [g|大概] steht davor. [g|多] nach runden Zahlen: gut, über. [g|几]: ein paar.
+A [g|左右] heißt wörtlich „links rechts“, so wie „[g|plus minus]“.
+G 左右 steht hinter dem Zählwort, 多 bei Zehnern davor: 二十多个.
+X 左右:g 三-点:n
+O 三-点:n 左右:g
+Y 左右 folgt der ganzen Angabe.
+E 我:r 有:t 十:s 几:g 个:x 学生:s = [r|Ich] [t|habe] [g|gut] [s|zehn Schüler].
+E 他:r 三十:s 多:g 岁:s = [r|Er] ist [g|über] [s|dreißig].
+Q 我们:r 五-点:n 左右:g 到:t = Wir kommen gegen fünf an. ^ 1203
+Q 这-本-书:r 大概:g 五十-块:s = Dieses Buch kostet ungefähr fünfzig Yuan.
+@mei2|每…都: jeder|1|每
+L Jeder, alle, immer.
+C 我:r 每-天:n 都:g 学习:t = Ich:0 lerne:3 jeden_Tag:1
+R [n|每 + Zählwort + Ding] und vor dem Tun [g|都].
+A Wie „[n|jeden Tag]“. Das [g|都] („alle“) bestätigt es noch einmal.
+G Verdoppelte Zählwörter sagen dasselbe: 个个, 天天.
+X 我:r 每-天:n 学习:t 都:g
+O 我:r 每-天:n 都:g 学习:t
+Y 都 steht vor dem Verb, nach dem, was es zusammenfasst.
+E 每-个-人:r 都:g 有:t 手机:s = [r|Jeder] [t|hat] [s|ein Handy].
+E 他:r 天天:n 都:g 很:x 忙:s = [r|Er] ist [n|Tag für Tag] [s|beschäftigt].
+Q 奶奶:r 每-天:n 都:g 做饭:t = Oma kocht jeden Tag. ^ 1023
+Q 每-个-孩子:r 都:g 喜欢:t 玩:t = Jedes Kind spielt gern.
+@di|第 und 百分之|2|第|百分之
+L Der Erste und zehn Prozent.
+C 这:r 是:t 我:r 第:g 一-次:s 来:t 中国:o = Das:0 ist:1 mein:2 erstes:3 Mal:4 in_China:6
+R [g|第] vor die Zahl macht „der …te“. [g|百分之] vor die Zahl macht „Prozent“.
+A [g|第]一 ist das [g|-te] von „erste“. [g|百分之]十 heißt wörtlich „von hundert Teilen zehn“.
+G Brüche liest man von unten: 三分之一 ist ein Drittel.
+X 十:s 百分之:g
+O 百分之:g 十:s
+Y Erst das Ganze, dann der Teil.
+E 他:r 是:t 第:g 二:s 个:x 到:t 的:x = [r|Er] [t|kam] als [s|Zwei][g|ter] an.
+E 百分之:g 八十:s 的:x 人:r 同意:t = [s|80] [g|Prozent] [r|der Leute] [t|sind einverstanden].
+Q 今天:n 是:t 第:g 三-天:s = Heute ist der dritte Tag.
+Q 三-分-之-一:s 的:x 学生:r 没:g 来:t = Ein Drittel der Schüler ist nicht gekommen.
+@men|们: Mehrzahl bei Menschen|1|们
+L Mehrzahl gibt es fast nur bei Personen.
+C 孩子:r 们:g 在:x 玩:t = Die_Kinder:0 spielen:3 gerade:2
+R [g|们] hängt an 我, 你, 他 und an Personen. Dinge bleiben immer gleich.
+A Wie „der Lehrer, die Lehrer“: Auch wir haben Wörter ohne Mehrzahlform.
+G Steht eine Zahl davor, fällt 们 weg.
+X 三-个:s 孩子:r 们:g
+O 三-个:s 孩子:r
+Y Die Zahl zeigt die Mehrzahl schon.
+E 朋友:r 们:g 都:x 来:t 了:x = [r|Die Freunde] sind alle [t|gekommen].
+E 书:r 都:x 在:t 桌子-上:o = [r|Die Bücher] [t|liegen] alle [o|auf dem Tisch].
+Q 老师:r 们:g 都:x 很:x 忙:s = Die Lehrer sind alle beschäftigt.
+Q 五-个:s 学生:r 没:x 来:t = Fünf Schüler sind nicht gekommen.
+
+## zeit|Zeit und Ablauf|Fertig, gerade dabei, bald, wie lange
+@@le|1
+@le2|了 am Satzende: neue Lage|1|了[。！？]
+L Etwas ist jetzt anders als vorher.
+C 我:r 累:s 了:g = Ich:0 bin:- jetzt:2 müde:1
+R [g|了] ganz am Ende sagt: Es hat sich geändert.
+A Es ist unser „[g|jetzt]“ oder „[g|geworden]“: Es ist [s|kalt] [g|geworden].
+G Mit 不 heißt es „nicht mehr“: 不去了 „ich gehe doch nicht“.
+X 我:r 了:g 累:s
+O 我:r 累:s 了:g
+Y Das 了 der Veränderung steht am Satzende.
+E 孩子:r 五-岁:s 了:g = [r|Das Kind] ist [g|jetzt] [s|fünf].
+E 我:r 不:x 喝:t 酒:s 了:g = [r|Ich] [t|trinke] [g|keinen] [s|Alkohol] [g|mehr].
+Q 天气:r 冷:s 了:g = Es ist kalt geworden.
+Q 他:r 不:x 来:t 了:g = Er kommt doch nicht.
+@@guo|1
+@zai|在 und 正在: gerade dabei|1|正在|在(看|吃|做|学|玩)
+L Die Verlaufsform.
+C 我:r 在:g 吃饭:t = Ich:0 bin_gerade_am:1 Essen:2
+R [g|在] oder [g|正在] vor das [t|Tun]. Oft steht 呢 am Ende.
+A Wie im Rheinland: „[r|Ich] [g|bin am] [t|Essen].“
+G Verneint mit 没: 我没在看. 了 passt nicht dazu.
+X 我:r 在:g 看:t 了:x 电视:s
+O 我:r 在:g 看:t 电视:s
+Y Etwas kann nicht gleichzeitig laufen und fertig sein.
+E 妈妈:r 正在:g 打电话:t = [r|Mama] [t|telefoniert] [g|gerade].
+E 孩子:r 在:g 睡觉:t 呢:x = [r|Das Kind] [t|schläft] [g|gerade].
+Q 你:r 在:g 做:t 什么:s = Was machst du gerade?
+Q 他们:r 正在:g 开会:t = Sie sind gerade in einer Besprechung.
+@zhe|着: Zustand hält an|2|着
+L Die Tür ist auf, das Licht ist an.
+C 门:r 开:t 着(zhe):g = Die_Tür:0 steht:2 offen:1
+R [t|Tun] + [g|着]: Der Zustand bleibt. Zwei Verben: Das erste mit 着 begleitet das zweite.
+A Wie „[t|geöffnet] [g|sein]“ oder unser „[t|lächel][g|nd]“: [t|lächel][g|nd] sagte er.
+G 在 beschreibt eine laufende Handlung, 着 ein ruhiges Bild.
+X 他:r 着(zhe):g 站:t
+O 他:r 站:t 着(zhe):g
+Y 着 klebt hinter dem Verb.
+E 她:r 穿:t 着(zhe):g 红色:x 的:x 衣服:s = [r|Sie] [t|trägt] [s|etwas Rotes].
+E 他:r 笑:t 着(zhe):g 说:t 没关系:s = [r|Er] [t|sagte] [t|lächel][g|nd]: [s|Macht nichts].
+Q 灯:r 还(hái):x 开:t 着(zhe):g = Das Licht ist noch an.
+Q 我们:r 坐:t 着(zhe):g 聊天:t = Wir sitzen und plaudern.
+@kuaiyao|快要…了: gleich, bald|2|快.{0,8}了|就要.{1,8}了
+L Es steht kurz bevor.
+C 火车:r 快要:g 开:t 了:g = Der_Zug:0 fährt:2 gleich:1 ab:2
+R [g|快 / 快要 / 就要] + [t|Tun] + [g|了].
+A Wie eine Klammer um das Verb: „[g|gleich] [t|geht's] [g|los]“.
+G Mit genauer Zeit nimmt man 就要, nicht 快要.
+X 火车:r 八-点:n 快要:g 开:t 了:g
+O 火车:r 八-点:n 就要:g 开:t 了:g
+Y 快要 bedeutet selbst schon „ungefähr bald“.
+E 快:g 下雨:t 了:g = Es [t|regnet] [g|gleich].
+E 我们:r 明天:n 就要:g 回家:t 了:g = [n|Morgen] [t|fahren] [r|wir] [g|schon] [t|nach Hause].
+Q 生日:r 快:g 到:t 了:g = Der Geburtstag ist bald.
+Q 他:r 下-个-月:n 就要:g 结婚:t 了:g = Er heiratet schon nächsten Monat. ^ 10234
+@dauer|Wie lange: 学了一年|2|了.{1,4}(年|个月|天|小时|分钟)
+L Die Dauer steht hinter dem Tun.
+C 我:r 学:t 了:g 一-年:n 中文:s = Ich:0 habe:2 ein_Jahr:3 Chinesisch:4 gelernt:1
+R [t|Tun] [g|了] [n|Dauer] [s|Was]. Ein zweites 了 am Ende heißt: und es läuft noch.
+A 学[g|了]一年 „habe ein Jahr gelernt“, 学[g|了]一年[g|了] „lerne [g|seit] einem Jahr“.
+G Wann steht vor dem Verb, wie lange dahinter.
+X 我:r 一-年:n 学:t 了:g 中文:s
+O 我:r 学:t 了:g 一-年:n 中文:s
+Y Dauer ist ein Ergebnis, deshalb hinten.
+E 他:r 睡:t 了:g 八-个-小时:n = [r|Er] hat [n|acht Stunden] [t|geschlafen].
+E 我们:r 等:t 了:g 半-个-小时:n 了:g = [r|Wir] [t|warten] [g|schon] [n|eine halbe Stunde].
+Q 我:r 在:x 中国:o 住:t 了:g 一-年:n = Ich habe ein Jahr in China gewohnt.
+Q 她:r 看:t 了:g 两-个-小时:n 书:s = Sie hat zwei Stunden gelesen.
+@mal|Wie oft: 次, 遍, 一下|2|次|遍|一下
+L Die Anzahl steht hinter dem Tun.
+C 我:r 去:t 过:x 三-次:g 上海:o = Ich:0 war:1 dreimal:3 in_Shanghai:4
+R [t|Tun] + [g|Zahl + 次]. [g|遍]: von Anfang bis Ende. [g|一下]: kurz mal.
+A [g|三次] ist „[g|dreimal]“. 一下 ist unser „[g|mal kurz]“.
+G Ein Fürwort drängt sich dazwischen: 见过他两次.
+X 我:r 三-次:g 去:t 过:x 上海:o
+O 我:r 去:t 过:x 三-次:g 上海:o
+Y Häufigkeit steht wie die Dauer hinten.
+E 这个-电影:s 我:r 看:t 了:x 两-遍:g = [s|Diesen Film] habe [r|ich] [g|zweimal ganz] [t|gesehen].
+E 请:x 等:t 一下:g = [t|Warte] [g|mal kurz].
+Q 请:x 再:x 说:t 一-遍:g = Bitte sag es noch einmal.
+Q 我:r 见:t 过:x 他:r 两-次:g = Ich habe ihn zweimal getroffen.
+@vorher|以前, 以后, 的时候|1|以前|以后|的时候
+L Bevor, nachdem, während.
+C 吃饭:t 以前:g 要:x 洗手:t = Vor:1 dem_Essen:0 soll_man:2 Hände_waschen:3
+R Erst das [t|Ereignis], dann [g|以前] (vor), [g|以后] (nach) oder [g|的时候] (als, wenn).
+A Deutsch: „[g|vor] dem [t|Essen]“. Chinesisch: „[t|Essen] [g|vor]“.
+G Der Zeit-Teil steht immer vor dem Hauptsatz.
+X 以前:g 吃饭:t ， 洗手:t
+O 吃饭:t 以前:g ， 洗手:t
+Y Das Zeitwort folgt dem Ereignis.
+E 下班:t 以后:g 我:r 去:t 买菜:t = [g|Nach] der [t|Arbeit] [t|gehe] [r|ich] [t|einkaufen].
+E 我:r 小:s 的-时候:g 住:t 在:x 北京:o = [g|Als] [r|ich] [s|klein] war, [t|wohnte] ich [o|in Peking].
+Q 睡觉:t 以前:g 别:x 看:t 手机:s = Schau vor dem Schlafen nicht aufs Handy.
+Q 他:r 来:t 的-时候:g 我:r 在:x 做饭:t = Als er kam, kochte ich gerade.
+@jiucai|就 und 才: früh und spät|2|就|才
+L Dasselbe Ereignis, zwei Gefühle.
+C 他:r 八-点:n 才:g 来:t = Er:0 kam:3 erst:2 um_acht:1
+R [n|Zeit] + [g|就]: schon, früher als gedacht. [n|Zeit] + [g|才]: erst, später als gedacht.
+A Das sind genau unser „[g|schon]“ und „[g|erst]“.
+G Mit 就 steht oft 了, mit 才 nie.
+X 他:r 八-点:n 才:g 来:t 了:x
+O 他:r 八-点:n 才:g 来:t
+Y 才 verträgt am Ende kein 了.
+E 她:r 六-点:n 就:g 起床:t 了:x = [r|Sie] ist [g|schon] [n|um sechs] [t|aufgestanden].
+E 我:r 昨天:n 十二-点:n 才:g 睡:t = [r|Ich] bin [n|gestern] [g|erst] [n|um zwölf] [t|schlafen gegangen].
+Q 孩子:r 三-岁:n 就:g 会:x 说:t 中文:s 了:x = Das Kind konnte schon mit drei Chinesisch sprechen.
+Q 火车:r 十-点:n 才:g 到:t = Der Zug kam erst um zehn an.
+@yijiu|一…就: sobald|2|一.{1,6}就
+L Kaum das eine, schon das andere.
+C 我:r 一:g 到:t 家:o 就:g 睡觉:t = Sobald:1 ich:0 zu_Hause:3 bin:2 schlafe:5 ich:0
+R [g|一] + [t|Tun 1], [g|就] + [t|Tun 2].
+A „[g|Kaum] [t|zu Hause], [g|schon] [t|eingeschlafen].“
+G Beide Teile müssen da sein, 一 und 就.
+X 一:g 我:r 到:t 家:o 就:g 睡觉:t
+O 我:r 一:g 到:t 家:o 就:g 睡觉:t
+Y 一 steht direkt vor dem Verb, nicht vor der Person.
+E 他:r 一:g 看见:t 我:r 就:g 笑:t 了:x = [g|Sobald] [r|er] [r|mich] [t|sah], [t|lachte] er.
+E 妈妈:r 一:g 说:t ， 我:r 就:g 懂:t 了:x = [g|Kaum] hatte [r|Mama] es [t|gesagt], [t|verstand] [r|ich].
+Q 我:r 一:g 喝:t 酒:s 就:g 头疼:t = Sobald ich Alkohol trinke, bekomme ich Kopfschmerzen.
+Q 孩子:r 一:g 听:t 音乐:s 就:g 跳舞:t = Sobald das Kind Musik hört, tanzt es.
+@xianzai|先…再…然后|1|先|然后
+L Erst dies, dann das.
+C 我们:r 先:g 吃饭:t ， 再:g 去:t 买-东西:t = Wir:0 essen:2 erst:1 dann:3 gehen_wir:4 einkaufen:5
+R [r|Wer] [g|先] [t|Tun 1], [g|再] oder [g|然后] [t|Tun 2]. Zum Schluss [g|最后].
+A „[g|Erst] [t|essen], [g|dann] [t|einkaufen].“ Die Reihenfolge ist gleich.
+G 先 und 再 stehen hinter der Person, 然后 davor.
+X 先:g 我:r 洗手:t
+O 我:r 先:g 洗手:t
+Y 先 gehört direkt vor das Verb.
+E 你:r 先:g 走:t 吧:x = [t|Geh] [r|du] [g|schon mal vor].
+E 他:r 先:g 学:t 中文:s ， 然后:g 去:t 中国:o = [r|Er] [t|lernt] [g|erst] [s|Chinesisch], [g|dann] [t|geht] er [o|nach China].
+Q 我:r 先:g 打电话:t 再:g 来:t = Ich rufe erst an, dann komme ich.
+Q 孩子:r 先:g 做:t 作业:s 再:g 玩:t = Das Kind macht erst Hausaufgaben, dann spielt es.
+@qilai|起来 und 下去: anfangen, weitermachen|3|起来|下去
+L Richtungswörter werden zu Zeitwörtern.
+C 孩子:r 哭:t 起来:g 了:x = Das_Kind:0 fing_an:2 zu_weinen:1
+R [t|Tun] + [g|起来]: fängt an. [t|Tun] + [g|下去]: macht weiter. [t|看/听]起来: sieht aus, klingt.
+A Wie „[g|los]“ und „[g|weiter]“: [g|los][t|lachen], [g|weiter][t|machen].
+G Ein Objekt schiebt sich dazwischen: 下起雨来.
+X 他:r 起来:g 笑:t 了:x
+O 他:r 笑:t 起来:g 了:x
+Y Hinter dem Verb heißt es „anfangen“, davor „aufstehen“.
+E 请:x 说:t 下去:g = Bitte [t|sprich] [g|weiter].
+E 你:r 看:t 起来:g 很:x 累:s = [r|Du] [t|siehst] [s|müde] [t|aus].
+Q 天气:r 热:s 起来:g 了:x = Es wird langsam heiß.
+Q 你:r 要:x 学:t 下去:g = Du musst weiterlernen.
+
+## ergebnis|Ergebnis und Richtung|Was am Ende des Tuns herauskommt
+@@dehao|1
+@jieguo|Ergebnis: 看完, 听懂|2|看完|吃完|听懂|看见|找到|做好|完了
+L Ein Wort für die Handlung, eines für das Ergebnis.
+C 我:r 看:t 完:o 了:g 这-本-书:s = Ich:0 habe:3 dieses_Buch:4 zu_Ende:2 gelesen:1
+R [t|Tun] + [o|Ergebnis]: 完 fertig, 到 geschafft, 见 wahrgenommen, 懂 verstanden, 好 bereit, 错 falsch.
+A Wie unsere Vorsilben: [o|aus][t|lesen], [o|auf][t|essen], [o|ver][t|stehen].
+G 找 heißt suchen, 找到 finden. Das Ergebnis macht ein neues Wort daraus. „Nicht“ heißt hier 没.
+X 我:r 不:x 找:t 到:o 手机:s
+O 我:r 没:x 找:t 到:o 手机:s
+Y Das Ergebnis ist ausgeblieben, also 没.
+E 你:r 听:t 懂:o 了:g 吗:x ？ = Hast [r|du] es [t|gehört] und [o|verstanden]?
+E 这个-字:s 你:r 写:t 错:o 了:g = [s|Dieses Zeichen] hast [r|du] [o|falsch] [t|geschrieben].
+Q 作业:s 做:t 完:o 了:g 吗:x = Sind die Hausaufgaben fertig?
+Q 我:r 没:x 看:t 见:o 他:r = Ich habe ihn nicht gesehen.
+@laiqu|来 und 去: her und hin|1|来|去
+L Kommt es auf dich zu oder geht es weg?
+C 他:r 回:t 来:o 了:g = Er:0 ist:3 zurück:1 gekommen:2
+R [t|Bewegung] + [o|来] (her zum Sprecher) oder [o|去] (weg vom Sprecher).
+A Das sind [o|her] und [o|hin]: [o|her]ein, [o|hin]aus.
+G Ein Ort steht dazwischen: 回家去.
+X 他:r 回:t 去:x 家:o 了:g
+O 他:r 回:t 家:o 去:x 了:g
+Y Der Ort steht direkt hinter der Bewegung.
+E 你:r 上:t 来:o 吧:x = [t|Komm] doch [o|herauf].
+E 爸爸:r 出:t 去:o 了:g = [r|Papa] ist [o|hinaus][t|gegangen].
+Q 请:x 进:t 来:o = Bitte komm herein.
+Q 妈妈:r 回:t 家:o 来:x 了:g = Mama ist nach Hause gekommen.
+@richtung2|跑出来: doppelte Richtung|2|出来|进去|上去|下来|回来|过来
+L Wie, wohin und zu wem, in einem Verb.
+C 猫:r 从:x 房间-里:o 跑:t 出:o 来:o 了:g = Die_Katze:0 kam:5 aus_dem_Zimmer:2 heraus:4 gerannt:3
+R [t|Art] + [o|Weg (上 下 进 出 回 过)] + [o|来/去].
+A Wie „[o|her][o|aus][t|laufen]“: Art, Weg und Blickrichtung. Nur die Reihenfolge ist umgedreht.
+G Orte stehen vor 来/去: 跑进学校去.
+X 他:r 走:t 进:o 来:o 学校:o
+O 他:r 走:t 进:o 学校:o 来:o
+Y 来 und 去 stehen ganz am Ende.
+E 他:r 把:g 书:s 拿:t 出:o 来:o 了:g = [r|Er] hat [s|das Buch] [o|heraus][t|geholt].
+E 孩子们:r 跑:t 上:o 去:o 了:g = [r|Die Kinder] sind [o|hinauf][t|gerannt].
+Q 你:r 走:t 过:o 来:o 吧:x = Komm doch herüber.
+Q 我:r 想:t 起:o 来:o 了:g = Jetzt fällt es mir ein.
+@moeglich|看得懂, 看不懂: möglich oder nicht|2|得懂|不懂|得完|不完|得到|不到|不见
+L Ob das Ergebnis klappt.
+C 我:r 看:t 不:g 懂:o = Ich:0 kann_es:2 nicht:2 lesen:1 und_verstehen:3
+R [t|Tun] + [g|得] + [o|Ergebnis]: klappt. [t|Tun] + [g|不] + [o|Ergebnis]: klappt nicht.
+A Wie „[t|les][g|bar]“ und „[g|un][t|les][g|bar]“: Die Möglichkeit steckt im Wort.
+G Für Erlaubnis geht das nicht, dort nimmt man 不能 oder 不可以.
+X 我:r 不:x 能:x 听:t 懂:o
+O 我:r 听:t 不:g 懂:o
+Y Die obere Form ist verständlich, aber unüblich. Natürlich ist 听不懂.
+E 你:r 听:t 得(de):g 懂:o 吗:x ？ = [g|Kannst] [r|du] es [o|verstehen]?
+E 菜:s 太:x 多:s 了:x ， 我:r 吃:t 不:g 完:o = [s|Zu viel Essen], [r|ich] [g|schaffe] es [g|nicht].
+Q 我:r 找:t 不:g 到:o 我:x 的:x 手机:s = Ich kann mein Handy nicht finden.
+Q 这-本-书:s 你:r 看:t 得(de):g 懂:o 吗:x = Kannst du dieses Buch lesen und verstehen?
+@grad|好极了, 累死了: Stärke hinten|2|极了|死了|得不得了
+L Wie sehr? Das kommt zum Schluss.
+C 我:r 累:s 死:g 了:g = Ich:0 bin:- tod:2 müde:1
+R [s|Eigenschaft] + [g|极了 / 死了 / 得很 / 得不得了].
+A Wie „[g|tod][s|müde]“ oder „[s|müde] [g|ohne Ende]“.
+G Steht die Stärke hinten, steht vorn kein 很.
+X 很:x 好:s 极:g 了:g
+O 好:s 极:g 了:g
+Y Einmal verstärken genügt.
+E 今天:n 热:s 死:g 了:g = [n|Heute] ist es [g|mörderisch] [s|heiß].
+E 她:r 高兴:s 得(de):x 不得了:g = [r|Sie] ist [g|überglück][s|lich].
+Q 这个-菜:r 好吃:s 极:g 了:g = Dieses Gericht schmeckt fantastisch.
+Q 孩子们:r 饿:s 死:g 了:g = Die Kinder sind am Verhungern.
+@zustand|高兴得跳起来: so …, dass|3|得(跳|哭|说|睡|走|吃)
+L Hinter 得 darf ein ganzer Satz stehen.
+C 他:r 高兴:s 得(de):g 跳:t 起来:t 了:x = Er:0 war_so:2 froh:1 dass_er:2 hochsprang:3
+R [s|Eigenschaft oder Tun] + [g|得] + [t|Folge].
+A [g|得] ist hier „[g|so …, dass]“: [g|so] [s|froh], [g|dass] er [t|sprang].
+G Vor der Eigenschaft steht dann kein 很.
+X 他:r 很:x 高兴:s 得(de):g 跳:t 起来:t 了:x
+O 他:r 高兴:s 得(de):g 跳:t 起来:t 了:x
+Y Wie sehr, sagt schon die Folge.
+E 我:r 累:s 得(de):g 不:x 想:t 说话:t = [r|Ich] bin [g|so] [s|müde], [g|dass] ich nicht [t|reden will].
+E 她:r 笑:t 得(de):g 肚子:s 疼:t = [r|Sie] [t|lachte], [g|bis] [s|der Bauch] [t|wehtat].
+Q 我:r 忙:s 得(de):g 没:x 时间:s 吃饭:t = Ich bin so beschäftigt, dass ich keine Zeit zum Essen habe.
+Q 他:r 累:s 得(de):g 睡:t 着(zháo):o 了:x = Er war so müde, dass er einschlief.

@@ -1,0 +1,307 @@
+## satz|Satzbau|Wer, wann, wo, was: das Gerüst
+@@satz|1
+@shi|是: A ist B|1|是
+L Verbindet zwei Dinge wie ein Gleichheitszeichen.
+C 我:r 是:t 德国-人:s = Ich:0 bin:1 Deutscher:2
+R [r|A] [t|是] [s|B]. 是 ändert sich nie, egal wer oder wann.
+A Vor einem Nomen ist [t|是] unser „sein“: [r|ich] [t|bin] [s|Lehrer].
+G Vor Eigenschaften wie „müde“ oder „groß“ steht kein 是, sondern 很.
+X 我:r 是:t 忙:s
+O 我:r 很:x 忙:s
+Y 是 verbindet Nomen mit Nomen. „Ich bin beschäftigt“ braucht es nicht.
+E 这:r 是:t 我-妈妈:s = [r|Das] [t|ist] [s|meine Mama].
+E 他:r 不:g 是:t 老师:s = [r|Er] [t|ist] [g|kein] [s|Lehrer].
+Q 她:r 是:t 我:x 的:x 老师:s = Sie ist meine Lehrerin.
+Q 我们:r 不:g 是:t 学生:s = Wir sind keine Schüler.
+@hen|Eigenschaften mit 很|1|很
+L „Ich bin müde“ kommt ohne „bin“ aus.
+C 今天:r 很:g 冷:s = Heute:0 ist_es:1 kalt:2
+R [r|Wer] [g|很] [s|Eigenschaft]. Das 很 füllt die Lücke, in der bei uns „ist“ steht.
+A Denk dir [g|很] als schwaches „ist“: [r|heute] [g|ist] es [s|kalt].
+G Betont gesprochen heißt 很 „sehr“. Unbetont ist es nur Füllwort. Bei „nicht“ fällt es weg.
+X 我:r 是:x 很:g 累:s
+O 我:r 很:g 累:s
+Y Eigenschaften sind im Chinesischen selbst das Verb.
+E 这个-菜:r 很:g 好吃:s = [r|Dieses Gericht] [g|ist] [s|lecker].
+E 我:r 不:g 累:s = [r|Ich] bin [g|nicht] [s|müde].
+Q 妈妈:r 今天:n 很:g 忙:s = Mama ist heute beschäftigt. ^ 1023
+Q 你:r 的:x 中文:r 很:g 好:s = Dein Chinesisch ist gut.
+@you|有: haben und es gibt|1|有
+L Ein Verb für zwei deutsche Ausdrücke.
+C 桌子-上:o 有:t 一-本-书:s = Auf_dem_Tisch:0 liegt:1 ein_Buch:2
+R [r|Person] [t|有] [s|Ding] heißt „hat“. [o|Ort] [t|有] [s|Ding] heißt „dort gibt es“.
+A Wie im Süddeutschen und Österreichischen: „[o|Da] [t|hat] es [s|ein Buch].“
+G Verneint wird nur mit 没: 没有.
+X 我:r 不:g 有:t 钱:s
+O 我:r 没:g 有:t 钱:s
+Y 有 ist das einzige Verb, das 不 nie verträgt.
+E 我:r 有:t 两-个-孩子:s = [r|Ich] [t|habe] [s|zwei Kinder].
+E 学校-里:o 有:t 很多-学生:s = [o|In der Schule] [t|gibt es] [s|viele Schüler].
+Q 你:r 有:t 时间:s 吗:g = Hast du Zeit?
+Q 冰箱-里:o 没:g 有:t 牛奶:s = Im Kühlschrank ist keine Milch.
+@zaiort|在: sich befinden|1|在
+L Sagt, wo etwas ist.
+C 爸爸:r 在:t 公司:o = Papa:0 ist:1 in_der_Firma:2
+R [r|Wer] [t|在] [o|Ort]. 在 ist hier selbst das Verb, ein „ist“ kommt nicht dazu.
+A [t|在] ist „ist in“ in einem Wort: [r|Papa] [t|ist in] [o|der Firma].
+G 有 stellt etwas Neues vor, 在 sucht etwas Bekanntes.
+X 爸爸:r 是:x 在:t 公司:o
+O 爸爸:r 在:t 公司:o
+Y Das „ist“ steckt schon in 在.
+E 我:r 的:x 手机:r 在:t 哪儿:o ？ = [o|Wo] [t|ist] [r|mein Handy]?
+E 孩子们:r 不:g 在:t 家:o = [r|Die Kinder] [t|sind] [g|nicht] [o|zu Hause].
+Q 银行:r 在:t 学校:o 旁边:o = Die Bank ist neben der Schule.
+Q 奶奶:r 现在:n 在:t 医院:o = Oma ist gerade im Krankenhaus. ^ 1023
+@thema|Thema nach vorn|2|(这|那).{1,4}我
+L Worüber du sprichst, kommt zuerst.
+C 这-本-书:s ， 我:r 看:t 过:g 了:x = Dieses_Buch:0 habe:3 ich:1 schon:3 gelesen:2
+R Das [s|Thema] darf ganz nach vorn. Der Rest bleibt ein normaler Satz.
+A Das können wir auch: „[s|Dieses Buch] habe [r|ich] [t|gelesen].“
+G Im Deutschen tauschen Verb und Person den Platz. Im Chinesischen bleibt [r|ich] vor dem [t|Tun].
+X 这-本-书:s 看:t 过:g 我:r
+O 这-本-书:s 我:r 看:t 过:g
+Y Nur das Thema wandert, sonst nichts.
+E 中文:s ， 他:r 说:t 得:x 很-好:x = [s|Chinesisch] [t|spricht] [r|er] sehr gut.
+E 那个-人:s 我:r 不:g 认识:t = [s|Den dort] [t|kenne] [r|ich] [g|nicht].
+Q 这个-菜:s 我:r 没:g 吃:t 过:g = Dieses Gericht habe ich noch nie gegessen.
+Q 啤酒:s 他:r 不:g 喝:t = Bier trinkt er nicht.
+@zwei|Jemandem etwas geben|2|给我|告诉|送
+L Erst die Person, dann die Sache.
+C 妈妈:r 给:t 我:r 一-本-书:s = Mama:0 gibt:1 mir:2 ein_Buch:3
+R [t|给, 送, 告诉, 教, 问]: danach kommt [r|wem], dann [s|was].
+A Genau wie bei uns: [t|geben] [r|wem] [s|was].
+G Chinesisch kennt kein „mir“ und „dir“. 我 heißt ich, mich und mir. Die Stelle im Satz entscheidet.
+X 妈妈:r 给:t 一-本-书:s 我:r
+O 妈妈:r 给:t 我:r 一-本-书:s
+Y Bei 给 kommt die Person immer zuerst.
+E 他:r 告诉:t 我:r 一-件-事:s = [r|Er] [t|erzählt] [r|mir] [s|etwas].
+E 朋友:r 送:t 她:r 一-个-蛋糕:s = [r|Ein Freund] [t|schenkt] [r|ihr] [s|einen Kuchen].
+Q 老师:r 教:t 我们:r 中文:s = Die Lehrerin bringt uns Chinesisch bei.
+Q 请:x 给:t 我:r 一-杯-水:s = Bitte gib mir ein Glas Wasser.
+@befehl|Auffordern mit 请|1|请
+L Bitten und Befehle ohne besondere Verbform.
+C 请:g 坐:t = Bitte:0 setz_dich:1
+R [g|请] und dann das [t|Tun]. Ohne 请 klingt es knapper, mit 吧 am Ende freundlicher.
+A [g|请] ist unser „bitte“, steht aber immer vor dem Verb.
+G Hinter dem Satz geht 请 nicht.
+X 坐:t 请:g
+O 请:g 坐:t
+Y „Setz dich, bitte“ gibt es nur mit 请 am Anfang.
+E 请:g 你:r 说:t 慢:x 一点儿:x = [g|Bitte] [t|sprich] etwas langsamer.
+E 请:g 喝:t 茶:s = [g|Bitte], [t|trink] [s|Tee].
+Q 请:g 进:t 来:o = Bitte komm herein.
+Q 请:g 等:t 我:r 一下:x = Bitte warte kurz auf mich.
+@ohne|Sätze ohne „ich“ und „es“|2|下雨|没关系
+L Was klar ist, bleibt weg.
+C 下雨:t 了:g = Es:- regnet:0 jetzt:1
+R Person und Sache fallen weg, wenn man sie aus dem Gespräch kennt. Beim Wetter gibt es gar kein [r|Wer].
+A Wie in Nachrichten: „[t|Komme] [n|später].“ Im Chinesischen ist das auch in ganzen Sätzen üblich.
+G Unser „es“ hat keine Übersetzung.
+X 它:r 下雨:t 了:g
+O 下雨:t 了:g
+Y Beim Wetter ist niemand da, der regnet.
+E 吃:t 了:g 吗:x ？ 吃:t 了:g 。 = [t|Hast du gegessen]? [t|Ja].
+E 太:x 晚:s 了:g ， 走:t 吧:x = Es ist zu [s|spät], [t|gehen] wir.
+Q 今天:n 下雪:t 了:g = Heute hat es geschneit.
+Q 不:g 知道:t = Weiß ich nicht.
+
+## fragen|Fragen|Ja oder nein, wer, was, wie viel
+@@ma|1
+@wfrage|Fragewörter|1|什么|谁|哪
+L Das Fragewort steht dort, wo die Antwort steht.
+C 你:r 吃:t 什么:g = Was:2 isst:1 du:0
+R Setze [g|谁, 什么, 哪儿, 几, 怎么] genau an die Stelle der Antwort. Sonst ändert sich nichts.
+A Wie beim Nachfragen: „[r|Du] [t|isst] [g|WAS]?“
+G Das Fragewort springt nie an den Anfang.
+X 什么:g 你:r 吃:t ？
+O 你:r 吃:t 什么:g ？
+Y Antwort: 我吃面。 Also steht auch 什么 hinter 吃.
+E 他:r 是:t 谁:g ？ = [g|Wer] [t|ist] [r|er]?
+E 你:r 什么-时候:g 回家:t ？ = [g|Wann] [t|gehst] [r|du] [t|nach Hause]?
+Q 你们:r 去:t 哪儿:g = Wohin geht ihr?
+Q 你:r 喜欢:t 哪:g 个:x = Welches magst du?
+@vbuv|去不去: Frage mit Ja und Nein|1|是不是|有没有|好不好|去不去
+L Biete beide Antworten an.
+C 你:r 去:t 不:g 去:t = Gehst:1 du:0 oder_nicht:2
+R [t|Verb] [g|不] [t|Verb]. Bei 有 und bei Vergangenem nimmt man 没: 有没有.
+A Wie „[t|Gehst] du oder [g|gehst du nicht]?“, nur kürzer und ganz höflich.
+G 吗 kommt nicht dazu.
+X 你:r 去:t 不:g 去:t 吗:x ？
+O 你:r 去:t 不:g 去:t ？
+Y Die Frage steckt schon in der Verdopplung.
+E 你:r 有:t 没:g 有:t 时间:s ？ = [t|Hast] [r|du] [s|Zeit]?
+E 这个:r 好:t 不:g 好:t ？ = [t|Ist] [r|das] [t|gut]?
+Q 他:r 是:t 不:g 是:t 老师:s = Ist er Lehrer?
+Q 你:r 想:t 不:g 想:t 喝:t 茶:s = Möchtest du Tee trinken?
+@ne|呢: Und du?|1|呢
+L Gibt die Frage zurück.
+C 我:r 很-好:s ， 你:r 呢:g = Mir_geht_es:0 gut:1 und:3 dir:2
+R [r|Person oder Sache] + [g|呢] heißt „Und …?“.
+A [g|呢] ist das „[g|und]“ in „[g|Und] [r|du]?“, nur steht es hinten.
+G 呢 passt auch an Fragen mit Fragewort und macht sie weicher. Zu 吗 passt es nicht.
+X 呢:g 你:r ？
+O 你:r 呢:g ？
+Y Alle Satzteilchen stehen am Ende.
+E 我:r 喝:t 茶:s ， 你:r 呢:g ？ = [r|Ich] [t|trinke] [s|Tee]. [g|Und] [r|du]?
+E 我:r 的:x 手机:r 呢:g ？ = [g|Wo ist denn] [r|mein Handy]?
+Q 妈妈:r 在:t 家:o 爸爸:r 呢:g = Mama ist zu Hause, und Papa?
+Q 你:r 在:g 做:t 什么:s 呢:g = Was machst du gerade?
+@haishi|还是: Tee oder Kaffee?|1|还是
+L „Oder“ in Fragen.
+C 你:r 喝:t 茶:s 还是:g 咖啡:s = Trinkst:1 du:0 Tee:2 oder:3 Kaffee:4
+R [s|A] [g|还是] [s|B]? 吗 braucht es nicht.
+A Wie „[g|oder]“: [s|Tee] [g|oder] [s|Kaffee]?
+G In Aussagen heißt „oder“ [g|或者].
+X 我:r 喝:t 茶:s 还是:g 咖啡:s
+O 我:r 喝:t 茶:s 或者:g 咖啡:s
+Y 还是 fragt, 或者 lässt beides offen.
+E 你:r 今天:n 去:t 还是:g 明天:n 去:t ？ = [t|Gehst] [r|du] [n|heute] [g|oder] [n|morgen]?
+E 他:r 是:t 老师:s 还是:g 医生:s ？ = [t|Ist] [r|er] [s|Lehrer] [g|oder] [s|Arzt]?
+Q 你:r 要:t 大:s 的:x 还是:g 小:s 的:x = Willst du das große oder das kleine?
+Q 我们:r 坐:t 火车:s 还是:g 飞机:s = Nehmen wir den Zug oder das Flugzeug?
+@ba2|吧: Vorschlag und Vermutung|1|吧
+L Macht den Satz weich: „Gehen wir!“ oder „…, oder?“
+C 我们:r 走:t 吧:g = Lass_uns:2 gehen:1
+R Ans Satzende [g|吧]. Bei „wir“ und „du“ ein Vorschlag, bei anderen Sätzen eine Vermutung.
+A [g|吧] ist „[g|doch mal]“ oder „[g|…, oder?]“: Du bist Deutscher[g|, oder?]
+G 吧 vermutet die Antwort schon. Wer nichts weiß, fragt mit 吗.
+X 吧:g 我们:r 走:t
+O 我们:r 走:t 吧:g
+Y 吧 steht am Satzende.
+E 你:r 是:t 德国-人:s 吧:g ？ = [r|Du] [t|bist] [s|Deutscher][g|, oder]?
+E 休息:t 一下:x 吧:g = [t|Ruh dich] [g|doch] kurz [t|aus].
+Q 我们:r 一起:x 吃饭:t 吧:g = Lass uns zusammen essen.
+Q 你:r 很:x 累:s 吧:g = Du bist bestimmt müde, oder?
+@zenme|怎么 und 为什么|2|怎么|为什么
+L Wie geht das, und warum?
+C 你:r 怎么:g 去:t 公司:o = Wie:1 kommst:2 du:0 in_die_Firma:3
+R Vor dem [t|Tun]: [g|怎么] fragt nach der Art, [g|为什么] nach dem Grund.
+A [g|怎么] ist wie, [g|为什么] wörtlich „für was“, also warum.
+G 怎么 kann auch erstaunt „wieso“ heißen: 你怎么不吃？ „Wieso isst du nicht?“
+X 你:r 去:t 公司:o 怎么:g ？
+O 你:r 怎么:g 去:t 公司:o ？
+Y Die Antwort 坐地铁 stünde auch vor 去.
+E 这个-字:s 怎么:g 写:t ？ = [g|Wie] [t|schreibt] man [s|dieses Zeichen]?
+E 他:r 为什么:g 没:x 来:t ？ = [g|Warum] ist [r|er] nicht [t|gekommen]?
+Q 你:r 为什么:g 学:t 中文:s = Warum lernst du Chinesisch?
+Q 火车站:o 怎么:g 走:t = Wie kommt man zum Bahnhof?
+@duoda|多大, 多长, 多少|1|多大|多长|多少|多远|几
+L Wie alt, wie lang, wie viel?
+C 你-儿子:r 多:g 大:s = Wie:1 alt:2 ist:- dein_Sohn:0
+R [g|多] + [s|Eigenschaft] heißt „wie …“. Für Mengen: [g|几] bis etwa zehn, [g|多少] für alles.
+A Genau wie bei uns: [g|wie] [s|lang], [g|wie] [s|weit].
+G Nach 几 steht ein Zählwort, nach 多少 kann es fehlen.
+X 你:r 有:t 几:g 孩子:s ？
+O 你:r 有:t 几:g 个:x 孩子:s ？
+Y 几 verhält sich wie eine Zahl.
+E 上海:r 离:x 北京:o 多:g 远:s ？ = [g|Wie] [s|weit] ist [r|Shanghai] von [o|Peking] entfernt?
+E 这个:r 多少:g 钱:s ？ = [g|Wie viel] [s|Geld] kostet [r|das]?
+Q 你们:r 有:t 几:g 个:x 孩子:s = Wie viele Kinder habt ihr?
+Q 他:r 多:g 高:s = Wie groß ist er?
+@irgend|谁都, 什么都: alle und niemand|3|什么都|谁都|哪儿都
+L Fragewort plus 都 heißt „alles“ oder „nichts“.
+C 他:r 什么:g 都:g 吃:t = Er:0 isst:3 alles:1
+R [g|Fragewort] + [g|都] + [t|Tun]: alles, jeder, überall. Mit 不 oder 没: nichts, niemand, nirgends.
+A Wie „[g|was auch immer]“, „[g|wer auch immer]“.
+G Das Fragewort steht dann vor dem Verb, nicht dahinter.
+X 他:r 都:g 吃:t 什么:g
+O 他:r 什么:g 都:g 吃:t
+Y 都 fasst zusammen, was vor ihm steht.
+E 谁:g 都:g 喜欢:t 她:r = [g|Alle] [t|mögen] [r|sie].
+E 我:r 今天:n 哪儿:g 都:g 不:x 去:t = [r|Ich] [t|gehe] [n|heute] [g|nirgendwohin].
+Q 我:r 什么:g 都:g 不:x 想:t 吃:t = Ich möchte gar nichts essen.
+Q 谁:g 都:g 知道:t 这-件-事:s = Diese Sache weiß jeder.
+@rhetorik|不是…吗 und 难道|3|不是.{1,12}吗|难道
+L Fragen, die keine Antwort wollen.
+C 你:r 不是:g 吃:t 过:x 了:x 吗:g = Hast_du:0 nicht:1 schon:3 gegessen:2
+R [g|不是] … [g|吗]? erinnert an Bekanntes. [g|难道] … [g|吗]? zeigt Unglauben.
+A Wie „[g|Hast du nicht] schon gegessen?“ und „[g|Willst du etwa sagen], …?“
+G Gemeint ist das Gegenteil: 不是…吗 heißt „doch, es ist so“.
+X 你:r 难道:g 不:x 知道:t
+O 你:r 难道:g 不:x 知道:t 吗:g ？
+Y 难道 leitet immer eine Frage ein.
+E 今天:n 不是:g 星期天:s 吗:g ？ = Ist [n|heute] [g|nicht] [s|Sonntag]?
+E 难道:g 他:r 忘:t 了:x 吗:g ？ = Hat [r|er] es [g|etwa] [t|vergessen]?
+Q 你:r 不是:g 在:t 上海:o 吗:g = Bist du nicht in Shanghai?
+Q 难道:g 你:r 不:x 想:t 去:t 吗:g = Willst du etwa nicht hin? ^ 102345
+
+## koennen|Nicht, können, wollen, müssen|Verneinen und was man will oder darf
+@@mei|1
+@bie|别: Tu das nicht!|1|别|不要
+L Ein Wort für jedes Verbot.
+C 别:g 说话:t = Rede:1 nicht:0
+R [g|别] oder [g|不要] vor das [t|Tun].
+A Wie „[g|Nicht] [t|reden]!“, das wir zu Kindern sagen.
+G 不 allein verbietet nichts: 你不说话 heißt „du redest nicht“.
+X 不:g 说话:t ！
+O 别:g 说话:t ！
+Y Für Verbote gibt es das eigene Wort 别.
+E 别:g 忘:t 了:x 带:t 手机:s = [t|Vergiss] [g|nicht], [s|das Handy] [t|mitzunehmen].
+E 你:r 别:g 担心:t = [t|Mach dir] [g|keine] [t|Sorgen].
+Q 别:g 告诉:t 妈妈:r = Sag es Mama nicht.
+Q 你们:r 别:g 吃:t 太-多-糖:s = Esst nicht zu viele Süßigkeiten.
+@huineng|会, 能, 可以|1|会|能|可以
+L Drei Wörter für „können“.
+C 我:r 会:g 说:t 中文:s = Ich:0 kann:1 Chinesisch:3 sprechen:2
+R [g|会]: gelernt. [g|能]: es ist möglich. [g|可以]: es ist erlaubt.
+A Drei deutsche Fragen helfen: [g|Hast du es gelernt?] 会. [g|Klappt es gerade?] 能. [g|Darfst du?] 可以.
+G Autofahren hat man gelernt (会), aber nach dem Bier geht es nicht (不能).
+X 我:r 学:t 过:x ， 我:r 能:g 游泳:t
+O 我:r 学:t 过:x ， 我:r 会:g 游泳:t
+Y Was man gelernt hat, steht mit 会. 能 klingt hier schief.
+E 我:r 今天:n 不:x 能:g 来:t = [r|Ich] [g|kann] [n|heute] nicht [t|kommen].
+E 这儿:o 可以:g 拍照:t 吗:x ？ = [g|Darf] man [o|hier] [t|fotografieren]?
+Q 你:r 会:g 开车:t 吗:x = Kannst du Auto fahren?
+Q 我:r 可以:g 坐:t 这儿:o 吗:x = Darf ich hier sitzen?
+@huizukunft|会: Es wird so kommen|2|会
+L Das zweite 会 sagt voraus.
+C 明天:n 会:g 下雨:t = Morgen:0 wird_es:1 regnen:2
+R [g|会] vor dem [t|Tun] heißt auch „wird wahrscheinlich“. Oft steht am Ende 的 zur Bekräftigung.
+A Wie unser „[g|werden]“: Es [g|wird] [t|regnen].
+G Für feste Pläne nimmt man 要 oder einfach die Zeitangabe.
+X 明天:n 下雨:t 会:g
+O 明天:n 会:g 下雨:t
+Y Hilfsverben stehen vor dem Verb.
+E 他:r 不:x 会:g 来:t 的:x = [r|Er] [g|wird] nicht [t|kommen].
+E 你:r 会:g 喜欢:t 这-本-书:s 的:x = [s|Dieses Buch] [g|wird] [r|dir] [t|gefallen].
+Q 她:r 会:g 高兴:s 的:x = Sie wird sich freuen.
+Q 今天:n 晚上:n 会:g 很:x 冷:s = Heute Abend wird es kalt.
+@yaoxiang|要 und 想|1|要|想
+L Fester Wille oder Wunsch.
+C 我:r 想:g 喝:t 茶:s = Ich:0 möchte:1 Tee:3 trinken:2
+R [g|想] + [t|Tun]: möchte. [g|要] + [t|Tun]: will, werde. [g|要] + [s|Ding]: ich nehme.
+A Der Unterschied ist der zwischen [g|möchte] (想) und [g|will] (要).
+G „Ich will nicht“ heißt 不想. 不要 ist ein Verbot oder „Nein danke“.
+X 我:r 不要:g 去:t
+O 我:r 不:x 想:g 去:t
+Y Mit 不要 klingt es wie ein Befehl oder sehr trotzig.
+E 我:r 明天:n 要:g 去:t 北京:o = [r|Ich] [g|werde] [n|morgen] [o|nach Peking] [t|fahren].
+E 我:r 要:t 一-杯-咖啡:s = [r|Ich] [t|nehme] [s|einen Kaffee].
+Q 你:r 想:g 去:t 哪儿:o = Wohin möchtest du?
+Q 他:r 要:g 买:t 一-辆-车:s = Er will ein Auto kaufen.
+@dei|得, 应该, 必须: müssen und sollen|2|应该|必须|得走
+L Von Rat bis Pflicht.
+C 我:r 得(děi):g 走:t 了:x = Ich:0 muss:1 jetzt:3 gehen:2
+R [g|应该] sollte, [g|得 (děi)] muss, [g|必须] muss unbedingt.
+A Wie bei uns eine Treppe: [g|sollte], [g|muss], [g|muss unbedingt].
+G „Muss nicht“ heißt 不用. 不得 (děi) sagt man nicht.
+X 你:r 不:x 得(děi):g 来:t
+O 你:r 不用:g 来:t
+Y Für „nicht nötig“ gibt es das eigene Wort 不用.
+E 你:r 应该:g 多:x 休息:t = [r|Du] [g|solltest] dich mehr [t|ausruhen].
+E 我们:r 必须:g 六-点:n 到:t = [r|Wir] [g|müssen] [n|um sechs] [t|da sein].
+Q 你:r 不用:g 等:t 我:r = Du brauchst nicht auf mich zu warten.
+Q 孩子:r 应该:g 早:n 睡觉:t = Kinder sollten früh schlafen.
+@yuanyi|敢, 肯, 愿意|3|敢|肯|愿意
+L Sich trauen, bereit sein, gern tun.
+C 他:r 不:x 敢:g 说:t = Er:0 traut_sich:2 nicht:1 zu_sprechen:3
+R [g|敢] wagen, [g|肯] bereit sein, [g|愿意] gern wollen. Alle stehen vor dem [t|Tun].
+A Wie „[g|sich trauen] zu [t|sprechen]“, aber ohne „sich“ und ohne „zu“.
+G 肯 steht meist mit 不: 不肯 heißt „weigert sich“.
+X 他:r 敢:g 不:x 说:t
+O 他:r 不:x 敢:g 说:t
+Y 不 gehört vor 敢, sonst heißt es „er wagt es, nicht zu sprechen“.
+E 孩子:r 不:x 肯:g 吃:t 菜:s = [r|Das Kind] [g|weigert sich], [s|Gemüse] zu [t|essen].
+E 我:r 愿意:g 帮:t 你:r = [r|Ich] [t|helfe] [r|dir] [g|gern].
+Q 你:r 敢:g 吃:t 吗:x = Traust du dich, das zu essen?
+Q 她:r 愿意:g 跟:x 我们:r 去:t = Sie möchte gern mit uns gehen.

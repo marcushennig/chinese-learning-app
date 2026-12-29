@@ -1,0 +1,356 @@
+## klein|Kleine Wörter|Auch, noch, wieder, zu, mal eben
+@yedou|也 und 都: auch und alle|1|也|都
+L Zwei Wörter mit festem Platz.
+C 我们:r 都:g 喜欢:t 茶:s = Wir:0 mögen:2 alle:1 Tee:3
+R [r|Wer] [g|也] und [g|都] [t|Tun]. Zusammen immer in dieser Reihenfolge: 也都.
+A [g|也] ist „[g|auch]“, [g|都] ist „[g|alle, beide]“.
+G Sie stehen nie am Satzanfang und nie hinter dem Verb.
+X 也:g 我:r 去:t
+O 我:r 也:g 去:t
+Y „Auch ich“ gibt es so nicht. Erst die Person, dann 也.
+E 他:r 也:g 是:t 医生:s = [r|Er] [t|ist] [g|auch] [s|Arzt].
+E 我-爸爸-妈妈:r 都:g 在:t 德国:o = [r|Meine Eltern] [t|sind] [g|beide] [o|in Deutschland].
+Q 我:r 也:g 不:x 知道:t = Ich weiß es auch nicht.
+Q 孩子们:r 都:g 会:x 说:t 中文:s = Die Kinder können alle Chinesisch sprechen.
+@zaiyou|还, 再, 又: noch und wieder|2|还|再|又
+L Deutsch hat „wieder“, Chinesisch trennt Zukunft und Vergangenheit.
+C 他:r 又:g 来:t 了:x = Er:0 ist:3 wieder:1 gekommen:2
+R [g|又]: schon wieder passiert. [g|再]: noch einmal, in der Zukunft. [g|还]: immer noch, außerdem.
+A „[g|schon wieder]“ ist 又, „[g|noch mal]“ ist 再, „[g|immer noch]“ ist 还.
+G Entscheidend ist, ob es schon geschehen ist.
+X 明天:n 我:r 又:g 来:t
+O 明天:n 我:r 再:g 来:t
+Y Morgen ist noch nicht passiert, also 再.
+E 他:r 还(hái):g 在:x 睡觉:t = [r|Er] [t|schläft] [g|noch].
+E 请:x 再:g 说:t 一-遍:x = Bitte [t|sag] es [g|noch] einmal.
+Q 你:r 又:g 忘:t 了:x = Du hast es schon wieder vergessen.
+Q 我们:r 下-次:n 再:g 去:t = Wir gehen nächstes Mal wieder hin. ^ 1023
+@tai|太, 非常, 真, 有点儿: wie sehr|1|太.{1,4}了|非常|真|有点儿
+L Von „etwas“ bis „viel zu“.
+C 这-件-衣服:r 太:g 贵:s 了:g = Dieses_Kleidungsstück:0 ist:- zu:1 teuer:2
+R [g|有点儿] ein wenig (unangenehm), [g|很], [g|真] wirklich, [g|非常] äußerst, [g|太…了] zu oder total.
+A 太[s|好]了 ist Lob („super!“), 太[s|贵]了 ist Klage („zu teuer!“). Wie unser „zu schön!“.
+G 有点儿 steht vor der Eigenschaft und klagt. 一点儿 steht dahinter und vergleicht.
+X 我:r 一点儿:g 累:s
+O 我:r 有点儿:g 累:s
+Y Vor der Eigenschaft steht 有点儿.
+E 你:r 的:x 孩子:r 真:g 可爱:s = [r|Dein Kind] ist [g|wirklich] [s|süß].
+E 今天:n 有点儿:g 冷:s = [n|Heute] ist es [g|etwas] [s|kalt].
+Q 我:r 今天:n 非常:g 高兴:s = Ich bin heute äußerst froh. ^ 1023
+Q 这个-菜:r 有点儿:g 咸:s = Dieses Gericht ist etwas salzig.
+@zhi|只, 就, 才: nur|2|只|才
+L Weniger als gedacht.
+C 我:r 只:g 有:t 十-块-钱:s = Ich:0 habe:2 nur:1 zehn_Yuan:3
+R [r|Wer] [g|只] [t|Tun] [s|Menge]. [g|才] vor einer Menge heißt „erst, bloß“.
+A „[g|nur] [s|zehn]“, aber „nur“ klebt am Verb: „ich [g|nur] [t|habe] zehn“.
+G 只 steht nicht vor dem Ding.
+X 我:r 有:t 只:g 十-块-钱:s
+O 我:r 只:g 有:t 十-块-钱:s
+Y Diese Wörter stehen immer vor dem Verb.
+E 他:r 只:g 会:x 说:t 德文:s = [r|Er] kann [g|nur] [s|Deutsch] [t|sprechen].
+E 她:r 才:g 三-岁:s = [r|Sie] ist [g|erst] [s|drei].
+Q 我们:r 只:g 学:t 了:x 一-年:n = Wir haben nur ein Jahr gelernt.
+Q 冰箱-里:o 只:g 有:t 牛奶:s = Im Kühlschrank ist nur Milch.
+@chang|常常, 总是, 从来不: wie oft|1|常常|经常|总是|从来|有时候
+L Von immer bis nie.
+C 我:r 常常:g 在-家:o 吃饭:t = Ich:0 esse:3 oft:1 zu_Hause:2
+R [g|总是] immer, [g|常常 / 经常] oft, [g|有时候] manchmal, [g|从来不] nie. Alle vor dem [t|Tun].
+A Dieselbe Skala wie bei uns.
+G „Nie“ besteht aus zwei Wörtern: 从来不 (grundsätzlich) oder 从来没…过 (bisher).
+X 我:r 从来:g 抽烟:t
+O 我:r 从来:g 不:g 抽烟:t
+Y 从来 braucht ein 不 oder 没.
+E 他:r 总是:g 很:x 忙:s = [r|Er] ist [g|immer] [s|beschäftigt].
+E 我:r 从来:g 没:g 去:t 过:x 日本:o = [r|Ich] war [g|noch nie] [o|in Japan].
+Q 奶奶:r 经常:g 给:x 我们:r 打电话:t = Oma ruft uns oft an.
+Q 有时候:g 我:r 听:t 不:x 懂:o = Manchmal verstehe ich es nicht. ^ 10234
+@verdopp|看看: mal eben|1|看看|试试|想想|听听|等等
+L Verb doppelt, Ton locker.
+C 我:r 看:t 看:g = Ich:0 schaue:1 mal:2
+R [t|Verb] [g|Verb]. Einsilbig auch mit 一: 看一看. Zweisilbig: 休息休息.
+A Wie „[g|mal]“: [t|schau] [g|mal], [t|probier] [g|mal].
+G Nicht bei laufenden Handlungen, also nicht mit 在 oder 着.
+X 我:r 在:x 看:t 看:g 书:s
+O 我:r 在:x 看:t 书:s
+Y „Mal eben“ und „gerade dabei“ widersprechen sich.
+E 你:r 试:t 试:g 这-件-衣服:s = [t|Probier] [g|mal] [s|dieses Kleidungsstück] [t|an].
+E 我们:r 休息:t 休息:g 吧:x = [t|Ruhen] [r|wir] uns [g|ein bisschen] [t|aus].
+Q 让:x 我:r 想:t 想:g = Lass mich mal überlegen.
+Q 你:r 听:t 听:g 这个-音乐:s = Hör dir mal diese Musik an.
+@adjdopp|高高兴兴: verdoppelte Eigenschaften|3|高高兴兴|慢慢|干干净净|漂漂亮亮
+L Lebendiger beschrieben.
+C 孩子们:r 高高兴兴:s 地(de):g 回家:t 了:x = Die_Kinder:0 gingen:3 ganz:- fröhlich:1 nach_Hause:3
+R Einsilbig: 慢慢. Zweisilbig: AABB, also 高兴 zu 高高兴兴. Danach 的 vor dem Ding, 地 vor dem Tun.
+A Wie „[s|klitzeklein]“ oder „[s|ganz, ganz langsam]“.
+G 很 fällt weg, denn die Verdopplung verstärkt schon.
+X 很:x 慢慢:s 地(de):g 走:t
+O 慢慢:s 地(de):g 走:t
+Y Doppelt verstärkt klingt falsch.
+E 房间:r 干干净净:s 的:g = [r|Das Zimmer] ist [s|blitzsauber].
+E 她:r 有:t 大大:s 的:g 眼睛:s = [r|Sie] [t|hat] [s|ganz große] [s|Augen].
+Q 你:r 慢慢:s 吃:t = Iss ganz in Ruhe.
+Q 大家:r 高高兴兴:s 地(de):g 唱歌:t = Alle singen fröhlich.
+@di4|地: Wie man etwas tut|2|地(说|走|笑|看|吃|学|问)
+L Das dritte „de“, vor dem Verb.
+C 他:r 高兴:s 地(de):g 说:t = Er:0 sagte:3 froh:1
+R [s|Eigenschaft] [g|地] [t|Tun]. Die drei „de“: [g|的] vor dem Ding, [g|地] vor dem Tun, [g|得] hinter dem Tun.
+A Englisch hat dafür „-ly“: happi[g|ly]. Deutsch lässt das Wort unverändert: er sagte es [s|froh].
+G 地 beschreibt, wie jemand vorgeht. 得 bewertet das Ergebnis.
+X 他:r 说:t 高兴:s 地(de):g
+O 他:r 高兴:s 地(de):g 说:t
+Y Mit 地 steht die Art vor dem Verb.
+E 妈妈:r 生气:s 地(de):g 看:t 着(zhe):x 我:r = [r|Mama] [t|sieht] [r|mich] [s|wütend] [t|an].
+E 请:x 认真:s 地(de):g 听:t = Bitte [t|hör] [s|aufmerksam] [t|zu].
+Q 学生们:r 安静:s 地(de):g 看:t 书:s = Die Schüler lesen leise.
+Q 她:r 慢慢:s 地(de):g 走:t 过:o 来:o = Sie kommt langsam herüber.
+@teilchen|啊, 嘛, 呗: Ton am Satzende|3|啊|嘛|呗
+L Was wir mit der Stimme und mit „doch“ sagen.
+C 今天:n 是:t 星期天:s 嘛:g = Heute:0 ist:1 doch:3 Sonntag:2
+R [g|啊] lebhaft, [g|嘛] „ist doch klar“, [g|呗] „na dann eben“.
+A Unsere Abtönungswörter: [g|doch], [g|ja], [g|halt], [g|eben].
+G Diese Teilchen gehören in Gespräche und Chats, nicht in formelle Texte.
+X 嘛:g 今天:n 是:t 星期天:s
+O 今天:n 是:t 星期天:s 嘛:g
+Y Sie stehen immer am Ende.
+E 你:r 真:x 聪明:s 啊:g ！ = [r|Du] bist [g|ja] [s|klug]!
+E 不:x 会:x 就:x 学:t 呗:g = Wenn du es nicht kannst, [t|lern] es [g|halt].
+Q 好:x 漂亮:s 啊:g = Wie schön!
+Q 他:r 是:t 孩子:s 嘛:g = Er ist eben ein Kind.
+
+## verbinden|Sätze verbinden|Weil, obwohl, wenn, je nachdem
+@yinwei|因为…所以: weil|1|因为|所以
+L Grund und Folge, oft beide genannt.
+C 因为:g 下雨:t ， 所以:g 我:r 不:x 去:t = Weil:0 es_regnet:1 gehe:5 ich:3 nicht:4
+R [g|因为] Grund, [g|所以] Folge. Eines von beiden darf fehlen.
+A „[g|Weil] es regnet, [g|deshalb] gehe ich nicht.“ Im Deutschen ist das doppelt, im Chinesischen normal.
+G Die Wortstellung ändert sich nicht, das Verb wandert nirgendwohin.
+X 所以:g 下雨:t ， 我:r 不:x 去:t
+O 因为:g 下雨:t ， 我:r 不:x 去:t
+Y 因为 leitet den Grund ein, 所以 die Folge.
+E 因为:g 太:x 累:s 了:x ， 所以:g 他:r 睡:t 了:x = [g|Weil] er so [s|müde] war, [t|schlief] [r|er] ein.
+E 我:r 病:s 了:x ， 所以:g 没:x 来:t = [r|Ich] war [s|krank], [g|deshalb] bin ich nicht [t|gekommen].
+Q 因为:g 很:x 贵:s 所以:g 我:r 没:x 买:t = Weil es teuer war, habe ich es nicht gekauft.
+Q 他:r 很:x 忙:s 所以:g 不:x 来:t = Er ist beschäftigt, deshalb kommt er nicht.
+@suiran|虽然…但是: obwohl|2|虽然|但是|可是
+L Obwohl … aber.
+C 虽然:g 很:x 累:s ， 但是:g 我:r 很:x 高兴:s = Obwohl:0 ich:4 müde:2 bin:1 freue_ich_mich:6
+R [g|虽然] Tatsache, [g|但是 / 可是] Gegenteil.
+A „[g|Zwar] bin ich müde, [g|aber] ich freue mich.“ Das passt genauer als „obwohl“.
+G 但是 darf man nicht vergessen, 虽然 schon.
+X 虽然:g 很:x 贵:s ， 我:r 买:t
+O 虽然:g 很:x 贵:s ， 但是:g 我:r 买:t
+Y Ohne 但是 fehlt die Wende.
+E 中文:r 虽然:g 难:s ， 但是:g 很:x 有意思:s = [r|Chinesisch] ist [g|zwar] [s|schwer], [g|aber] [s|interessant].
+E 我:r 想:x 去:t ， 可是:g 没:x 时间:s = [r|Ich] möchte [t|hin], [g|aber] habe keine [s|Zeit].
+Q 虽然:g 下雨:t 但是:g 他:r 来:t 了:x = Obwohl es regnet, ist er gekommen.
+Q 他:r 虽然:g 很:x 小:s 但是:g 很:x 聪明:s = Er ist zwar klein, aber klug.
+@ruguo|如果…就: wenn|2|如果|要是
+L Bedingung und Folge.
+C 如果:g 明天:n 下雨:t ， 我:r 就:g 不:x 去:t = Wenn:0 es_morgen:1 regnet:2 gehe:6 ich:3 nicht:5
+R [g|如果] Bedingung, [r|wer] [g|就] Folge. Mündlich [g|要是]. Am Ende der Bedingung kann 的话 stehen.
+A „[g|Wenn] …, [g|dann] …“ Das 就 ist unser „[g|dann]“.
+G 就 steht hinter der Person, nicht davor.
+X 如果:g 下雨:t ， 就:g 我:r 不:x 去:t
+O 如果:g 下雨:t ， 我:r 就:g 不:x 去:t
+Y 就 gehört vor das Verb.
+E 要是:g 你:r 有:t 时间:s ， 就:g 来:t 吧:x = [g|Wenn] [r|du] [s|Zeit] [t|hast], [t|komm] doch.
+E 如果:g 我:r 是:t 你:r ， 我:r 就:g 买:t = [g|Wenn] [r|ich] [r|du] [t|wäre], [t|würde] ich es [t|kaufen].
+Q 如果:g 太:x 贵:s 我们:r 就:g 不:x 买:t = Wenn es zu teuer ist, kaufen wir es nicht.
+Q 如果:g 你:r 累:s 就:g 休息:t 吧:x = Wenn du müde bist, ruh dich aus.
+@zhiyao|只要…就, 只有…才|3|只要|只有.{1,12}才
+L „Es genügt, dass“ oder „nur wenn“.
+C 只要:g 努力:s ， 你:r 就:g 能:x 学-会:t = Wenn_du:0 dich_nur_anstrengst:1 kannst:4 du_es:2 lernen:5
+R [g|只要] … [g|就]: genügt. [g|只有] … [g|才]: unbedingt nötig.
+A Mathematisch: [g|只要] ist hinreichend, [g|只有] ist notwendig.
+G Die Paare nicht mischen: 只要 mit 就, 只有 mit 才.
+X 只有:g 努力:s ， 就:g 能:x 学-会:t
+O 只有:g 努力:s ， 才:g 能:x 学-会:t
+Y Zu „nur wenn“ gehört 才.
+E 只要:g 你:r 来:t ， 我:r 就:g 高兴:s = [g|Hauptsache], [r|du] [t|kommst], [g|dann] bin [r|ich] [s|froh].
+E 只有:g 妈妈:r 才:g 知道:t = [g|Nur] [r|Mama] [t|weiß] es.
+Q 只要:g 不:x 下雨:t 我们:r 就:g 去:t = Solange es nicht regnet, gehen wir.
+Q 只有:g 多:x 练习:t 才:g 能:x 说:t 好:o = Nur mit viel Übung kann man gut sprechen.
+@budan|不但…而且: nicht nur, sondern auch|2|不但|而且
+L Das Zweite legt noch etwas drauf.
+C 她:r 不但:g 会:x 说:t ， 而且:g 会:x 写:t = Sie:0 kann:2 nicht_nur:1 sprechen:3 sondern_auch:4 schreiben:6
+R [r|Wer] [g|不但] A, [g|而且] B. Mündlich auch 不仅 und 还.
+A Wort für Wort „[g|nicht nur], [g|sondern auch]“.
+G Bei zwei verschiedenen Personen steht 不但 vor der Person.
+X 不但:g 他:r 高:s ， 而且:g 帅:s
+O 他:r 不但:g 高:s ， 而且:g 帅:s
+Y Bei gleicher Person kommt sie zuerst.
+E 这个-菜:r 不但:g 便宜:s ， 而且:g 好吃:s = [r|Dieses Gericht] ist [g|nicht nur] [s|billig], [g|sondern auch] [s|lecker].
+E 不但:g 我:r 喜欢:t ， 孩子们:r 也:g 喜欢:t = [g|Nicht nur] [r|ich] [t|mag] es, [r|die Kinder] [g|auch].
+Q 今天:n 不但:g 冷:s 而且:g 下雪:t = Heute ist es nicht nur kalt, es schneit auch.
+Q 他:r 不但:g 会:x 中文:s 而且:g 会:x 日文:s = Er kann nicht nur Chinesisch, sondern auch Japanisch.
+@yibian|一边…一边, 又…又: gleichzeitig|2|一边|又.{1,3}又
+L Zwei Dinge auf einmal.
+C 他:r 一边:g 吃饭:t 一边:g 看:t 电视:s = Er:0 isst:2 und:1 sieht:4 dabei:3 fern:5
+R [g|一边] [t|Tun 1] [g|一边] [t|Tun 2]. Für Eigenschaften: [g|又] A [g|又] B.
+A „[g|sowohl] … [g|als auch]“ bei Eigenschaften, „[g|und dabei]“ beim Tun.
+G Eigenschaften gehen nicht mit 一边.
+X 这个:r 一边:g 便宜:s 一边:g 好:s
+O 这个:r 又:g 便宜:s 又:g 好:s
+Y Eigenschaften verbindet man mit 又…又.
+E 我:r 喜欢:t 一边:g 走:t 一边:g 听:t 音乐:s = [r|Ich] [t|höre] gern [s|Musik] [g|beim] [t|Gehen].
+E 孩子:r 又:g 哭:t 又:g 闹:t = [r|Das Kind] [t|weint] [g|und] [t|tobt].
+Q 妈妈:r 一边:g 做饭:t 一边:g 打电话:t = Mama kocht und telefoniert dabei.
+Q 苹果:r 又:g 大:s 又:g 甜:s = Die Äpfel sind groß und süß.
+@huozhe|或者, 不是…就是: entweder oder|2|或者|不是.{1,8}就是
+L Auswahl in Aussagen.
+C 我们:r 坐:t 火车:s 或者:g 飞机:s = Wir:0 nehmen:1 den_Zug:2 oder:3 das_Flugzeug:4
+R A [g|或者] B: beides ist möglich. [g|不是] A [g|就是] B: eines von beiden ist es sicher. [g|不是] A [g|而是] B: nicht A, sondern B.
+A „[g|oder]“, „[g|entweder … oder]“, „[g|nicht …, sondern]“.
+G In Fragen steht 还是, nicht 或者.
+X 我们:r 坐:t 火车:s 还是:g 飞机:s
+O 我们:r 坐:t 火车:s 或者:g 飞机:s
+Y Mit 还是 würde daraus eine Frage.
+E 周末:n 他:r 不是:g 睡觉:t ， 就是:g 看:t 手机:s = [n|Am Wochenende] [t|schläft] [r|er] [g|entweder], [g|oder] er [t|schaut] [s|aufs Handy].
+E 这:r 不是:g 茶:s ， 而是:g 咖啡:s = [r|Das] ist [g|kein] [s|Tee], [g|sondern] [s|Kaffee].
+Q 你:r 可以:x 今天:n 或者:g 明天:n 来:t = Du kannst heute oder morgen kommen.
+Q 他:r 不是:g 不:x 想:x 来:t 而是:g 没:x 时间:s = Es ist nicht so, dass er nicht kommen will, er hat keine Zeit.
+@buguan|不管…都: egal, ob|3|不管|无论
+L Es kommt immer dasselbe heraus.
+C 不管:g 多:x 忙:s ， 他:r 都:g 学习:t = Egal:0 wie:1 beschäftigt:2 er:3 lernt:5 immer:4
+R [g|不管 / 无论] + Fragewort oder A 还是 B, [r|wer] [g|都] [t|Tun].
+A „[g|Egal], [g|wie] …“, „[g|ob] A [g|oder] B“.
+G Der erste Teil braucht eine echte Auswahl. Eine einzelne Tatsache genügt nicht.
+X 不管:g 下雨:t ， 我:r 都:g 去:t
+O 不管:g 下:t 不:x 下雨:t ， 我:r 都:g 去:t
+Y „Ob oder ob nicht“ ist eine Auswahl, „es regnet“ nicht.
+E 不管:g 谁:r 问:t ， 我:r 都:g 不:x 说:t = [g|Egal], [r|wer] [t|fragt], [r|ich] [t|sage] nichts.
+E 无论:g 去:t 哪儿:o ， 她:r 都:g 带:t 书:s = [g|Wohin auch immer] sie [t|geht], [r|sie] [t|hat] [s|ein Buch] dabei.
+Q 不管:g 你:r 说:t 什么:s 他:r 都:g 不:x 听:t = Egal, was du sagst, er hört nicht zu.
+Q 无论:g 冷:s 还是:x 热:s 他:r 都:g 跑步:t = Ob kalt oder heiß, er läuft.
+@jishi|即使…也: selbst wenn|3|即使|就算|哪怕
+L Auch im äußersten Fall.
+C 即使:g 下雪:t ， 我:r 也:g 去:t = Selbst_wenn:0 es_schneit:1 gehe:4 ich:2 trotzdem:3
+R [g|即使] Annahme, [r|wer] [g|也] [t|Tun]. Mündlich [g|就算] oder [g|哪怕].
+A „[g|Selbst wenn] …, [g|auch dann] …“
+G 虽然 nennt eine Tatsache, 即使 eine Annahme.
+X 即使:g 他:r 是:t 德国-人:s ， 但是:g 会:x 中文:s
+O 虽然:g 他:r 是:t 德国-人:s ， 但是:g 会:x 中文:s
+Y Dass er Deutscher ist, steht fest, also 虽然.
+E 就算:g 很:x 贵:s ， 我:r 也:g 要:x 买:t = [g|Selbst wenn] es [s|teuer] ist, [t|kaufe] [r|ich] es.
+E 即使:g 失败:t ， 也:g 没:x 关系:s = [g|Selbst wenn] es [t|schiefgeht], macht es nichts.
+Q 即使:g 没:x 有:t 钱:s 他:r 也:g 很:x 快乐:s = Selbst ohne Geld ist er fröhlich.
+Q 就算:g 很:x 累:s 妈妈:r 也:g 做饭:t = Selbst wenn sie müde ist, kocht Mama.
+@jiran|既然, 于是, 因此: da ja, also, folglich|3|既然|于是|因此
+L Feinere Folgerungen.
+C 既然:g 你:r 来:t 了:x ， 就:g 坐:t 吧:x = Da:0 du:1 nun_da_bist:2 setz_dich:5 doch:6
+R [g|既然] Bekanntes, [g|就] Folgerung. [g|于是]: daraufhin (Geschichte). [g|因此]: folglich (formell).
+A „[g|Da] du [g|ja schon mal] hier bist …“
+G 因为 erklärt etwas Neues, 既然 baut auf Bekanntem auf.
+X 于是:g 下雨:t ， 我们:r 回家:t
+O 下雨:t 了:x ， 于是:g 我们:r 回家:t
+Y 于是 leitet ein, was danach geschah.
+E 既然:g 不:x 喜欢:t ， 就:g 别:x 买:t = [g|Wenn] du es [g|doch] nicht [t|magst], [t|kauf] es nicht.
+E 他:r 没:x 接:t ， 于是:g 我:r 发:t 了:x 短信:s = [r|Er] ging nicht [t|ran], [g|also] [t|schickte] [r|ich] [s|eine Nachricht].
+Q 既然:g 大家:r 都:x 同意:t 就:g 这样:x 做:t 吧:x = Da alle einverstanden sind, machen wir es so.
+Q 天:r 黑:s 了:x 于是:g 他们:r 回家:t 了:x = Es wurde dunkel, daraufhin gingen sie nach Hause.
+@chufei|除非 und 否则: es sei denn, sonst|3|除非|否则|不然
+L Die eine Bedingung, die alles ändert.
+C 快:x 走:t ， 否则:g 会:x 迟到:t = Geh:1 schnell:0 sonst:2 kommst_du:3 zu_spät:4
+R A, [g|否则 / 不然] B: sonst. [g|除非] A, [g|否则] B: nur wenn A, sonst B.
+A [g|否则] ist „[g|sonst]“, [g|除非] ist „[g|es sei denn]“.
+G 不然 klingt mündlich, 否则 eher schriftlich.
+X 否则:g 快:x 走:t ， 会:x 迟到:t
+O 快:x 走:t ， 否则:g 会:x 迟到:t
+Y „Sonst“ steht vor der Folge.
+E 除非:g 你:r 去:t ， 否则:g 我:r 不:x 去:t = [t|Ich gehe] nicht, [g|es sei denn], [r|du] [t|gehst].
+E 多:x 穿:t 点儿:x ， 不然:g 会:x 感冒:t = [t|Zieh] dich wärmer [t|an], [g|sonst] [t|erkältest] du dich.
+Q 早:x 点儿:x 睡:t 不然:g 明天:n 会:x 很:x 累:s = Geh früher schlafen, sonst bist du morgen müde.
+Q 别:x 说话:t 否则:g 老师:r 会:x 生气:t = Sei still, sonst wird die Lehrerin wütend.
+@yuqi|与其…不如, 宁可: lieber|3|与其|不如|宁可
+L Abwägen und sich entscheiden.
+C 与其:g 看:t 电视:s ， 不如:g 看:t 书:s = Statt:0 fern:2 zu_sehen:1 lieber:3 ein_Buch:5 lesen:4
+R [g|与其] A, [g|不如] B: statt A lieber B. [g|宁可] A, 也不 B: lieber A als B.
+A „[g|Statt] … [g|lieber] …“
+G Nach 与其 steht das Schlechtere, nach 宁可 das Gewählte.
+X 宁可:g 等:t ， 不如:g 走:t
+O 与其:g 等:t ， 不如:g 走:t
+Y Zu 不如 gehört 与其, davor steht das Schlechtere.
+E 不如:g 我们:r 明天:n 去:t = [t|Gehen] [r|wir] doch [g|lieber] [n|morgen].
+E 我:r 宁可:g 走路:t ， 也:g 不:g 坐:t 他:r 的:x 车:s = [r|Ich] [t|gehe] [g|lieber] zu Fuß, [g|als] in [r|seinem] [s|Auto] zu [t|fahren].
+Q 与其:g 买:t 不如:g 自己:r 做:t = Statt es zu kaufen, mach es lieber selbst.
+Q 我:r 宁可:g 不:x 吃:t 也:g 不:g 吃:t 这个:s = Lieber esse ich nichts als das.
+
+## schrift|Schriftsprache|Wörter aus Zeitung, Schildern und Reden
+@zhi1|之: das alte 的|3|之
+L Klassisch, kurz, überall in Schildern und Titeln.
+C 成功:s 之:g 路:s = der_Weg:2 zum:1 Erfolg:0
+R A [g|之] B wie A [g|的] B. Fest in 之一 (eines von), 之前 (vor), 之后 (nach).
+A Wie unser altes Genitiv in „des Pudels Kern“: noch verständlich, aber feierlich.
+G Im Gespräch bleibt es bei 的, außer in festen Wendungen.
+X 我:r 之:g 手机:s
+O 我:r 的:g 手机:s
+Y Für Alltägliches klingt 之 komisch.
+E 上海:r 是:t 中国:o 最大-的-城市:s 之一:g = [r|Shanghai] [t|ist] [g|eine] [s|der größten Städte] [o|Chinas].
+E 三-天:n 之后:g 他:r 回:t 来:o 了:x = [n|Drei Tage] [g|danach] [t|kam] [r|er] [o|zurück].
+Q 他:r 是:t 我:r 最好:s 的:x 朋友:s 之一:g = Er ist einer meiner besten Freunde.
+Q 吃饭:t 之前:g 请:x 洗手:t = Bitte vor dem Essen die Hände waschen.
+@er|而: und, aber, während|3|而
+L Ein Bindeglied für Gegensatz und Steigerung.
+C 哥哥:r 喜欢:t 茶:s ， 而:g 我:r 喜欢:t 咖啡:s = Mein_Bruder:0 mag:1 Tee:2 während:3 ich:4 Kaffee:6 mag:5
+R A, [g|而] B: „während, hingegen“. Zwischen Eigenschaften: „und dabei“. 为…而: um … willen.
+A „…, [g|während] ich …“ oder „[g|hingegen]“.
+G Zwei Dinge verbindet 而 nicht. Dafür nimmt man 和.
+X 茶:s 而:g 咖啡:s
+O 茶:s 和:x 咖啡:s
+Y 而 verbindet Aussagen und Eigenschaften, keine Dinge.
+E 这-个-房间:r 大:s 而:g 明亮:s = [r|Dieses Zimmer] ist [s|groß] [g|und] [s|hell].
+E 他们:r 为:g 和平:s 而:g 努力:t = [r|Sie] [t|setzen sich] [g|für] [s|den Frieden] [t|ein].
+Q 南方:o 很:x 热:s 而:g 北方:o 很:x 冷:s = Im Süden ist es heiß, im Norden hingegen kalt.
+Q 不是:x 我:r 而:g 是:x 他:r = Nicht ich, sondern er.
+@yu2|于: in, an, als|3|位于|于|大于|小于
+L Das schriftliche 在, 从 und 比.
+C 他:r 生:t 于:g 北京:o = Er:0 wurde:- in:2 Peking:3 geboren:1
+R [t|Verb] [g|于] [o|Ort oder Zeit]. Nach Eigenschaften „als“: 大于 größer als.
+A Wie „[t|geboren] [g|zu] [o|Frankfurt]“ in Urkunden.
+G Es steht hinter dem Verb, 在 davor.
+X 他:r 于:g 北京:o 生:t
+O 他:r 生:t 于:g 北京:o
+Y Mit 于 folgt der Ort dem Verb.
+E 公司:r 位:t 于:g 上海:o = [r|Die Firma] [t|befindet sich] [g|in] [o|Shanghai].
+E 五:s 大:s 于:g 三:s = [s|Fünf] ist [s|größer] [g|als] [s|drei].
+Q 学校:r 位:t 于:g 市-中心:o = Die Schule liegt im Stadtzentrum.
+Q 他:r 生:t 于:g 一-九-八-零-年:n = Er wurde 1980 geboren.
+@suo|所: was man tut|3|所(有|说|做|知|需|写|见)
+L Macht aus dem Tun ein Ding.
+C 他:r 所:g 说:t 的:g 话:s = die_Worte:4 die:3 er:0 sagt:2
+R [r|Wer] [g|所] [t|Tun] [g|的] ([s|Ding]). Auch nach 被: 被他所感动.
+A „[g|das], [g|was] [r|er] [t|sagt]“.
+G Man kann 所 weglassen, der Satz wird dann nur weniger förmlich.
+X 所:g 他:r 说:t 的:g 话:s
+O 他:r 所:g 说:t 的:g 话:s
+Y 所 steht direkt vor dem Verb.
+E 这:r 是:t 我:r 所:g 知道:t 的:g = [r|Das] [t|ist], [g|was] [r|ich] [t|weiß].
+E 我们:r 所:g 需要:t 的:g 时间:s 不:x 多:s = [s|Die Zeit], [g|die] [r|wir] [t|brauchen], ist nicht [s|lang].
+Q 这:r 是:t 他:r 所:g 做:t 的:g 事:s = Das ist die Sache, die er getan hat.
+Q 我:r 所:g 认识:t 的:g 人:s 都:x 来:t 了:x = Alle Leute, die ich kenne, sind gekommen.
+@yi3|以 und 以便: mittels, damit|3|以便|以免|以
+L Zweck und Mittel in formellen Texten.
+C 请:x 早:x 来:t ， 以便:g 准备:t = Bitte:0 früh:1 kommen:2 damit_man:3 vorbereiten_kann:4
+R [g|以便] damit, [g|以免] damit nicht. [g|以] A [t|Tun]: mittels A.
+A „[g|zwecks] Vorbereitung“, „[g|um] … [g|zu]“.
+G Mündlich sagt man 好 oder 为了.
+X 以便:g 迟到:t ， 请:x 早:x 来:t
+O 请:x 早:x 来:t ， 以免:g 迟到:t
+Y Was man vermeiden will, steht nach 以免.
+E 请:x 小心:s ， 以免:g 受伤:t = Bitte [s|vorsichtig], [g|damit] Sie sich [g|nicht] [t|verletzen].
+E 他:r 以:g 最快-的-速度:s 跑:t 过:o 来:o = [r|Er] [t|rannte] [g|mit] [s|höchster Geschwindigkeit] [o|herüber].
+Q 请:x 带:t 伞:s 以免:g 下雨:t = Bitte einen Schirm mitnehmen, falls es regnet.
+Q 请:x 写:t 电话:s 以便:g 联系:t = Bitte Telefon angeben, damit wir Sie erreichen.
+@jiang|将 und 则: schriftlich für 把, 会, 就|3|将|则
+L So klingen Nachrichten und Durchsagen.
+C 会议:r 将:g 于:x 明天:n 开始:t = Die_Sitzung:0 wird:1 morgen:3 beginnen:4
+R [g|将] + [t|Tun]: wird. [g|将] + [s|Ding] + [t|Tun]: wie 把. [g|则]: dann, hingegen (wie 就).
+A Wie „[r|Die Sitzung] [g|wird] [n|morgen] [t|beginnen]“.
+G Beim Lesen genügt die Frage: Folgt ein Verb (wird) oder ein Ding (把)?
+X 我:r 将:g 吃饭:t 了:x
+O 我:r 要:g 吃饭:t 了:x
+Y Im Alltag sagt man 要.
+E 火车:r 将:g 在:x 五-分钟-后:n 到:t = [r|Der Zug] [g|wird] [n|in fünf Minuten] [t|eintreffen].
+E 请:x 将:g 手机:s 关:t 上:o = Bitte [s|das Handy] [o|aus][t|schalten].
+Q 比赛:r 将:g 在:x 上海:o 举行:t = Der Wettkampf wird in Shanghai stattfinden.
+Q 请:x 将:g 垃圾:s 带:t 走:o = Bitte den Müll mitnehmen.

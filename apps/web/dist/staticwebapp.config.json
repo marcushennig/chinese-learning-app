@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "route": "/login", "redirect": "/.auth/login/aad?post_login_redirect_uri=/" },
+    { "route": "/logout", "redirect": "/.auth/logout?post_logout_redirect_uri=/" },
+    { "route": "/api/*", "allowedRoles": ["learner"] },
+    { "route": "/sw.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/assets/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } }
+  ],
+  "navigationFallback": { "rewrite": "/index.html", "exclude": ["/assets/*", "/*.{png,js,csv,webmanifest}"] },
+  "globalHeaders": {
+    "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "x-content-type-options": "nosniff", "referrer-policy": "no-referrer"
+  },
+  "platform": { "apiRuntime": "node:22" }
+}
