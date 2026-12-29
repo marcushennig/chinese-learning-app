@@ -1,5 +1,5 @@
 # Hanzi, Version 2
-
+d
 Persönliche Web-App zum Auffrischen von Chinesisch: Zeichen erkennen, nach Gehör tippen, Texte lesen, Grammatik verstehen, Fortschritt messen.
 
 ## Vom Mac aus, mit Git (empfohlen)
