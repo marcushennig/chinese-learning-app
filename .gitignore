@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+local.settings.json
+
+# Caches and logs
+__pycache__/
+*.pyc
+*.log
+*.tsbuildinfo
+coverage/
+
+# Azurite local storage emulator
+__azurite*
+__blobstorage__/
+__queuestorage__/
+
+# dist/ is committed on purpose: infra/deploy.sh and the browser extension use it
