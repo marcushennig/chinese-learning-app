@@ -1,1 +1,1 @@
-{"name":"hanzi-extension","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"esbuild":"^0.28.2"}}
+{"name":"hanzi-extension","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node build.mjs","test":"npm run build && node --test src/*.test.mjs"},"devDependencies":{"esbuild":"^0.28.2"}}

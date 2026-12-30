@@ -52,9 +52,14 @@ export function status(st: St, z: string): Status {
 }
 export type Info = { z: string; py: string; de: string; en: string; lv: number }
 export function look(z: string, d: Dict, lex?: Lex | null): Info {
-  const w = d.byZ.get(z); if (w) return { z, py: w.py, de: w.de || w.en, en: w.en, lv: w.lv }
-  const x = lex?.get(z); if (x) return { z, py: tones(x.py), de: x.de, en: x.de, lv: 0 }
-  return { z, py: [...z].map((c) => d.charPy.get(c) ?? (lex?.get(c) ? tones(lex.get(c)!.py) : '?')).join(' '), de: '', en: '', lv: 0 }
+  const fallback = () => [...z].map((c) => d.charPy.get(c) || (lex?.get(c)?.py ? tones(lex.get(c)!.py) : '?')).join(' ')
+  const w = d.byZ.get(z), x = lex?.get(z)
+  if (w) return { z, py: w.py.trim() || (x?.py ? tones(x.py) : fallback()), de: w.de || w.en, en: w.en, lv: w.lv }
+  if (x) return { z, py: x.py.trim() ? tones(x.py) : fallback(), de: x.de, en: x.de, lv: 0 }
+  return { z, py: fallback(), de: '', en: '', lv: 0 }
+}
+export function readingTokens(text: string, d: Dict, lex?: Lex | null): [string, string][] {
+  return segment(text, d, lex).map(({ t, w }) => [t, w ? look(t, d, lex).py.trim() || '?' : ''])
 }
 /** Anteil der Wörter im Text, die sicher sitzen, und die verschiedenen neuen Wörter. */
 export function cover(toks: Tok[], st: St) {

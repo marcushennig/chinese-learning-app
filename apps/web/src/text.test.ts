@@ -5,7 +5,7 @@ import { DAY, extend, gramDue, makeDict, queue, defaults, replay, type Ev } from
 import { sample } from './demo'
 import { LESSONS, rich, toks, TOPICS, WORD } from './lessons'
 import { STORIES } from './stories'
-import { candidates, cover, look, parseLex, segment, sentenceAt, status, tones } from './text'
+import { candidates, cover, look, parseLex, readingTokens, segment, sentenceAt, status, tones } from './text'
 const d = makeDict(JSON.parse(readFileSync('src/data/dict.json', 'utf8'))), lex = parseLex(readFileSync('public/lex.csv', 'utf8')), seg = (s: string) => segment(s, d, lex).filter((t) => t.w).map((t) => t.t).join('|')
 const T = Date.UTC(2026, 11, 28, 4); let n = 0
 const ev = (e: object, t = T) => ({ id: `${n++}`, t, ...e }) as Ev
@@ -31,12 +31,20 @@ test('Familienwörter zählen nur Unbekanntes', () => {
   expect(c.find((q) => q.z === '火锅')?.n).toBe(2); expect(c.some((q) => q.z === '吃')).toBe(false); expect(c.find((q) => q.z === '宝宝')?.sure).toBe(false)
 })
 test('Satz um ein Wort', () => { const t = segment('你好。我买鱼！再见。', d, lex); expect(sentenceAt(t, t.findIndex((x) => x.t === '鱼'))).toBe('我买鱼！') })
+test('Beispielsätze erhalten Pinyin, Satzzeichen bleiben unverändert', () => {
+  expect(readingTokens('我买鱼，ABC！', d, lex)).toEqual([['我', 'wǒ'], ['买', 'mǎi'], ['鱼', 'yú'], ['，ABC！', '']])
+  const empty = makeDict({ words: [], phrases: [], sentences: [] })
+  expect(readingTokens('龘。', empty)).toEqual([['龘', '?'], ['。', '']])
+  extend(empty, [ev({ k: 'know', z: '龘', py: '', de: '' })])
+  expect(readingTokens('龘。', empty)).toEqual([['龘', '?'], ['。', '']])
+  expect(look('龘', empty, new Map([['龘', { py: 'da2', de: 'Drache' }]])).py).toBe('dá')
+})
 describe('Grammatik', () => {
   test('jede Lektion gehört zu genau einem Thema', () => { const ids = TOPICS.flatMap((t) => t.ids); expect(new Set(ids).size).toBe(ids.length); expect(ids.length).toBe(LESSONS.length); for (const g of Object.values(WORD)) expect(ids, g).toContain(g) })
   test.each(LESSONS.map((l) => [l.id, l] as const))('%s ist vollständig', (_i, l) => {
     const c = toks(l.cn); expect(c.length).toBe(l.labels.length)
     for (const [a, b] of l.links) { expect(c[a]).toBeDefined(); expect(l.de[b]).toBeDefined() }
-    for (const s of [l.cn, l.bad, l.good, ...l.exs.map((e) => e[0]), ...l.quiz.map((q) => q.q)]) for (const t of toks(s)) { expect(t.z).toMatch(/^[\u4e00-\u9fff]+$/); expect(t.y.split('\u00a0').length).toBeGreaterThan(0) }
+    for (const s of [l.cn, l.bad, l.good, ...l.exs.map((e) => e[0]), ...l.quiz.map((q) => q.q)]) for (const t of toks(s)) { expect(t.z).toMatch(/^[\u4e00-\u9fff]+$/); expect(t.y.trim(), `${l.id}: ${t.z}`).not.toBe(''); expect(t.y, `${l.id}: ${t.z}`).not.toContain('?') }
     for (const s of [l.rule, l.hook ?? '', l.limit, ...l.ana, ...l.exs.map((e) => e[1])]) expect(rich(s).every((x) => typeof x !== 'string' || !/[[\]|]/.test(x)), s).toBe(true)
     for (const q of l.quiz) for (const a of q.alts ?? []) expect([...a].sort().join('')).toBe(toks(q.q).map((_, i) => i).join(''))
     expect(toks(l.good).map((t) => t.z + t.e).join('') + toks(l.cn).map((t) => t.z).join('')).toMatch(l.find)
@@ -48,6 +56,14 @@ describe('Grammatik', () => {
 })
 test('Geschichten: jede Zeile übersetzt, alles im Wörterbuch', () => {
   for (const s of STORIES) { expect(s.zh.length).toBe(s.de.length); for (const t of segment(s.zh.join('\n'), d, lex)) if (t.w) expect(look(t.t, d, lex).de, `${s.id} ${t.t}`).not.toBe('') }
+})
+test('Beispieltexte haben Pinyin', () => {
+  for (const s of d.sents) for (const [z, py] of s.toks) if (/[\u4e00-\u9fff]/.test(z)) { expect(py, s.zh).toBeTruthy(); expect(py, s.zh).not.toContain('?') }
+  for (const dictionary of [null, lex]) {
+    const missing = [...d.phrases.map(([text]) => text), ...STORIES.flatMap((s) => [s.title, ...s.zh])]
+      .flatMap((text) => readingTokens(text, d, dictionary).filter(([z, py]) => /[\u4e00-\u9fff]/.test(z) && (!py || py.includes('?'))).map(([z]) => `${z}: ${text}`))
+    expect(missing, `${missing.length} fehlende Aussprachen: ${missing.slice(0, 20).join('; ')}`).toEqual([])
+  }
 })
 test('Buttons bleiben in jeder Farbe lesbar', () => {
   for (const h of [...COLORS.map((c) => c[0]), '#000000', '#FFFFFF', '#777777', '#FF0000', '#00FF00', '#0000FF', '#808000']) {

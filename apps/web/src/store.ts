@@ -1,20 +1,31 @@
 import Dexie, { type Table } from 'dexie'
 import { useSyncExternalStore } from 'react'
+import { NetworkError, readSession, validAccount, type Account } from './account'
 import { parseLex, type Lex } from './text'
 import { defaults, extend, makeDict, replay, type Dict, type Ev, type Settings, type St } from './core'
 
 type Row = Ev & { synced: 0 | 1 }
 class Db extends Dexie {
   ev!: Table<Row, string>; kv!: Table<{ k: string; v: unknown }, string>
-  constructor() { super('hanzi'); this.version(1).stores({ ev: 'id, t, synced', kv: 'k' }) }
+  constructor(name: string) { super(name); this.version(1).stores({ ev: 'id, t, synced', kv: 'k' }) }
 }
 type Omitted<T> = T extends unknown ? Omit<T, 'id' | 't'> : never
 export type NewEv = Omitted<Ev>
 export type Sync = { state: 'off' | 'out' | 'ok' | 'busy' | 'error'; user?: string; at?: number; open: number; msg?: string }
-type Snap = { ready: boolean; d: Dict; evs: Ev[]; st: St; set: Settings; sync: Sync; volatile: boolean; rev: number }
+type Snap = { ready: boolean; authError?: string; offlineAuthUnavailable?: boolean; d: Dict; evs: Ev[]; st: St; set: Settings; sync: Sync; volatile: boolean; rev: number }
 
 export const DEMO = import.meta.env.MODE === 'demo'
 let db: Db | null = null, snap = { ready: false, rev: 0 } as Snap
+let account: Account | null = null, offlineAuthUnavailable = false
+const ACCOUNT_KEY = 'hanzi.account'
+function remembered(): Account | null {
+  try { const raw = localStorage.getItem(ACCOUNT_KEY), value = raw && JSON.parse(raw); return validAccount(value) ? value : null }
+  catch (e) { offlineAuthUnavailable = true; console.warn('Offline-Anmeldung nicht verfügbar:', e); return null }
+}
+function remember(value: Account | null) {
+  try { if (value) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(value)); else localStorage.removeItem(ACCOUNT_KEY) }
+  catch (e) { offlineAuthUnavailable = true; console.warn('Offline-Anmeldung nicht verfügbar:', e) }
+}
 const subs = new Set<() => void>()
 const put = (p: Partial<Snap>) => { snap = { ...snap, ...p, rev: snap.rev + 1 }; subs.forEach((f) => f()) }
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => snap)
@@ -22,11 +33,26 @@ const uuid = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toStr
 const order = (a: Ev, b: Ev) => a.t - b.t || (a.id < b.id ? -1 : 1)
 
 export async function boot() {
+  if (!DEMO) {
+    try {
+      const session = await readSession()
+      if (session.state !== 'signed-in') {
+        remember(null)
+        return put({ authError: session.state === 'uninvited' ? 'Dieses Microsoft-Konto ist nicht eingeladen.' : 'Bitte melde dich mit einem eingeladenen Microsoft-Konto an.' })
+      }
+      account = session.account
+      remember(account)
+    } catch (e) {
+      if (e instanceof NetworkError) account = remembered()
+      if (!account) return put({ authError: e instanceof NetworkError ? 'Keine Verbindung. Die erste Anmeldung braucht Internet.' : 'Der Anmeldestatus konnte nicht geprüft werden.' })
+    }
+    addEventListener('storage', (e) => { if (e.key === ACCOUNT_KEY) location.reload() })
+  }
   const raw = (await import('./data/dict.json')).default as unknown as Parameters<typeof makeDict>[0]
   const d = makeDict(raw)
   let evs: Ev[] = [], set = defaults, at: number | undefined, volatile = false, open = 0
   try {
-    const x = new Db()
+    const x = new Db(DEMO ? 'hanzi-demo' : `hanzi-user-${account!.id}`)
     // Manche Browser lassen das Öffnen ohne Fehler hängen. Dann ohne Speicher starten.
     const rows = await Promise.race([x.open().then(() => x.ev.toArray()), new Promise<never>((_, no) => setTimeout(() => no(new Error('Zeitlimit')), DEMO ? 2500 : 10000))])
     db = x; open = rows.filter((r) => !r.synced).length
@@ -36,7 +62,7 @@ export async function boot() {
     navigator.storage?.persist?.().catch(() => {})
   } catch { db = null; volatile = true }
   const st = replay(evs, d); set = { ...set, ...st.set }
-  put({ ready: true, d, evs, st, set, volatile, sync: { state: DEMO ? 'off' : 'out', at, open } })
+  put({ ready: true, authError: undefined, offlineAuthUnavailable, d, evs, st, set, volatile, sync: { state: DEMO ? 'off' : 'busy', user: account?.name, at, open } })
   if (!DEMO) { void sync(); addEventListener('online', () => void sync()); document.addEventListener('visibilitychange', () => { void sync() }) }
 }
 
@@ -64,20 +90,27 @@ async function merge(list: Ev[], synced: 0 | 1) {
 
 let running = false
 export async function sync() {
-  if (running || DEMO || !snap.ready) return
+  if (running || DEMO || !snap.ready || !account) return
   running = true
   try {
-    const me = await fetch('/.auth/me', { cache: 'no-store' }).then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null)).catch(() => undefined)
-    if (me === undefined) return put({ sync: { ...snap.sync, state: snap.sync.at ? 'error' : 'out', msg: 'Kein Netz. Wird später gesichert.' } })
-    const user = me?.clientPrincipal?.userDetails as string | undefined
-    if (!user) return put({ sync: { ...snap.sync, state: 'out', user: undefined, msg: undefined } })
+    const session = await readSession()
+    if (session.state !== 'signed-in') {
+      remember(null); account = null
+      return put({ ready: false, authError: session.state === 'uninvited' ? 'Dieses Microsoft-Konto ist nicht eingeladen.' : 'Bitte melde dich erneut an.' })
+    }
+    if (session.account.id !== account.id) { remember(session.account); location.reload(); return }
+    const user = session.account.name
     put({ sync: { ...snap.sync, state: 'busy', user } })
     let since = ((await db?.kv.get('cursor'))?.v as number | undefined) ?? 0
     for (;;) {
       const pend = db ? await db.ev.where('synced').equals(0).limit(500).toArray() : []; let size = 0
       const cut = pend.findIndex((e) => (size += JSON.stringify(e).length) > 400_000), mine = cut > 0 ? pend.slice(0, cut) : pend
-      const r = await fetch('/api/sync', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ since, events: mine.map(({ synced: _s, ...e }) => e) }) })
-      if (r.status === 401 || r.status === 403) return put({ sync: { ...snap.sync, state: 'error', user, msg: 'Dieses Konto ist noch nicht eingeladen.' } })
+      const r = await fetch('/api/sync', { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ expectedUser: account.id, since, events: mine.map(({ synced: _s, ...e }) => e) }) })
+      if (r.status === 409 || r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) { location.reload(); return }
+      if (r.status === 401 || r.status === 403) {
+        remember(null); account = null
+        return put({ ready: false, authError: 'Die Anmeldung ist abgelaufen oder dieses Konto ist nicht eingeladen.' })
+      }
       if (!r.ok) throw new Error(`Server antwortet mit ${r.status}`)
       const body = (await r.json()) as { events: Ev[]; cursor: number; more: boolean }
       await merge(body.events, 1)
@@ -87,19 +120,31 @@ export async function sync() {
     }
     const at = Date.now(); await db?.kv.put({ k: 'syncedAt', v: at })
     put({ sync: { state: 'ok', user, at, open: (await db?.ev.where('synced').equals(0).count()) ?? 0 } })
-  } catch (e) { put({ sync: { ...snap.sync, state: 'error', msg: e instanceof Error ? e.message : 'Abgleich fehlgeschlagen' } }) } finally { running = false }
+  } catch (e) { put({ sync: { ...snap.sync, state: 'error', msg: e instanceof NetworkError ? 'Kein Netz. Wird später gesichert.' : e instanceof Error ? e.message : 'Abgleich fehlgeschlagen' } }) } finally { running = false }
 }
+
+export function logout() { remember(null); location.assign('/logout') }
 
 type Claude = { use(n: 'downloads'): Promise<null | { save(o: { filename: string; data: Blob | string }): Promise<unknown> }>; use(n: 'sample'): Promise<null | Sample> }
 export type Sample = { (q: string, o?: object): Promise<{ text: string }> }
 export const host = () => (window as unknown as { claude?: Claude }).claude
 async function download(name: string, type: string, text: string) {
-  if (DEMO) { const d = await host()?.use('downloads'); if (!d) throw new Error('Speichern ist hier nicht möglich.'); await d.save({ filename: name, data: new Blob([text], { type }) }); return }
+  const h = DEMO ? host() : undefined
+  if (h) { const d = await h.use('downloads'); if (!d) throw new Error('Speichern ist hier nicht möglich.'); await d.save({ filename: name, data: new Blob([text], { type }) }); return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 const stamp = () => new Date().toISOString().slice(0, 10)
 export const exportJson = () => download(`hanzi-${stamp()}.json`, 'application/json', JSON.stringify({ app: 'hanzi', version: 1, events: snap.evs }))
+export async function exportLegacy() {
+  if (!(await Dexie.exists('hanzi'))) throw new Error('Kein alter Lernstand auf diesem Gerät gefunden.')
+  const legacy = new Db('hanzi')
+  try {
+    const rows = await legacy.ev.toArray()
+    if (!rows.length) throw new Error('Der alte Lernstand enthält keine Einträge.')
+    await download(`hanzi-alt-${stamp()}.json`, 'application/json', JSON.stringify({ app: 'hanzi', version: 1, events: rows.map(({ synced: _s, ...e }) => e) }))
+  } finally { legacy.close() }
+}
 export async function exportCsv() {
   const q = (s: unknown) => `"${String(s ?? '').replace(/"/g, '""')}"`
   const rows = snap.evs.filter((e) => e.k === 'rev' || e.k === 'typ').map((e) => e.k === 'rev'

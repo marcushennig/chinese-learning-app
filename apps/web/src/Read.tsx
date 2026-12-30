@@ -4,8 +4,8 @@ import { joinPy, type Dict, type TextX } from './core'
 import { LESSONS, WORD } from './lessons'
 import { loadLex, log, saveSet, say, useApp, type NewEv } from './store'
 import { STORIES } from './stories'
-import { candidates, cover, look, segment, sentenceAt, sentences, status, type Cand, type Lex } from './text'
-import { D, Head, I, mean, Say, Seg, type Go, type View } from './ui'
+import { candidates, cover, look, readingTokens, segment, sentenceAt, sentences, status, type Cand, type Lex } from './text'
+import { D, Head, I, mean, Ruby, Say, Seg, type Go, type View } from './ui'
 
 let ready: Lex | null = null, lines: Map<string, [string, string]> | null = null
 /** Kurzer Beispielsatz aus den Geschichten, in dem das Wort wirklich als Wort vorkommt. */
@@ -24,6 +24,13 @@ export const allTexts = (texts: Map<string, TextX>): Item[] => [
   ...STORIES.map((s) => ({ x: s.id, title: s.title, sub: s.titleDe, body: s.zh.join('\n'), de: s.de.join('\n'), src: 'app' as const })),
 ]
 const SRC = { ai: 'KI-Text', own: 'Eigener Text', web: 'Webseite', app: 'Geschichte' }
+
+export function ReadTitle({ text, lex }: { text: string; lex: Lex | null }) {
+  const a = useApp()
+  const toks = readingTokens(text, a.d, lex).map(([z, py]): [string, string] =>
+    [z, a.set.pin === 'all' || (a.set.pin === 'new' && status(a.st, z) !== 'known') ? py : ''])
+  return <Ruby className="hz" toks={toks} />
+}
 
 export function ReadView({ go }: { go: Go }) {
   const a = useApp(), { lex, err } = useLex(), [mode, setMode] = useState<'' | 'ai' | 'paste'>(''), [theme, setTheme] = useState(''), [val, setVal] = useState(''), [title, setTitle] = useState(''), [busy, setBusy] = useState(''), [bad, setBad] = useState('')
@@ -50,7 +57,7 @@ export function ReadView({ go }: { go: Go }) {
       {!isUrl && <input id="ptitle" className="field" aria-label="Titel" placeholder="Titel (freiwillig)" maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} />}<button className="main" disabled={!!busy || !val.trim()}>{busy || (isUrl ? 'Seite laden' : 'Text lesen')}</button></form>}
     {bad && <p className="err sm" role="alert">{bad}</p>}{err && <p className="mu sm">{err}</p>}
     <button className="note" style={{ textAlign: 'left' }} onClick={() => go({ v: 'family' })}>Familienwörter aus Chats oder Aufnahmen übernehmen</button>
-    <div>{rows.map(({ t, c }) => <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}><span className="grow"><span className="hz" style={{ fontSize: 20 }}>{t.title}</span><span className="sm mu" style={{ display: 'block' }}>{t.sub ? `${t.sub}, ` : ''}{SRC[t.src]}{done.has(t.x) ? ', gelesen' : ''}</span></span><span className="sm" style={{ textAlign: 'right' }}><span className="mono">{Math.round(c.ratio * 100)} %</span><span className="mu" style={{ display: 'block' }}>{c.fresh.length} neu</span></span></button>)}</div></main>
+    <div>{rows.map(({ t, c }) => <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}><span className="grow"><span style={{ fontSize: 20 }}><ReadTitle text={t.title} lex={lex} /></span><span className="sm mu" style={{ display: 'block' }}>{t.sub ? `${t.sub}, ` : ''}{SRC[t.src]}{done.has(t.x) ? ', gelesen' : ''}</span></span><span className="sm" style={{ textAlign: 'right' }}><span className="mono">{Math.round(c.ratio * 100)} %</span><span className="mu" style={{ display: 'block' }}>{c.fresh.length} neu</span></span></button>)}</div></main>
 }
 
 /** Der eigentliche Lesetext, auch in der Lerneinheit benutzt. */
@@ -64,7 +71,7 @@ export function Reader({ x, onDone, go, from, doneLabel = 'Fertig gelesen' }: { 
   const act = (e: NewEv) => void log([e]), sent = sel ? sentenceAt(flat, sel.i) : ''
   const tell = async () => { const s = sent; setEx((q) => ({ ...q, [s]: 'Wird erklärt …' })); try { const r = await explain(s); setEx((q) => ({ ...q, [s]: [r.de, r.wort && `Wörtlich: ${r.wort}`, r.tipp].filter(Boolean).join('\n') })) } catch (e) { setEx((q) => ({ ...q, [s]: e instanceof Error ? e.message : 'Nicht verfügbar' })) } }
   let n = 0
-  return <><div className="row" style={{ alignItems: 'flex-start' }}><div className="grow"><h1 className="hz" style={{ fontSize: 25 }}>{t.title}</h1>{t.sub && <div className="sm mu">{t.sub}</div>}{t.u && /^https?:/.test(t.u) && <a className="sm lc" href={t.u} target="_blank" rel="noreferrer">Zur Webseite</a>}</div><button className="ico lc" aria-label="Text vorlesen" onClick={() => say(t.body)}><I d={D.say} /></button></div>
+  return <><div className="row" style={{ alignItems: 'flex-start' }}><div className="grow"><h1 style={{ fontSize: 25 }}><ReadTitle text={t.title} lex={lex} /></h1>{t.sub && <div className="sm mu">{t.sub}</div>}{t.u && /^https?:/.test(t.u) && <a className="sm lc" href={t.u} target="_blank" rel="noreferrer">Zur Webseite</a>}</div><button className="ico lc" aria-label="Text vorlesen" onClick={() => say(t.body)}><I d={D.say} /></button></div>
     <div className="row sm mu" style={{ flexWrap: 'wrap' }}><span className="mono" style={{ color: 'var(--tx)' }}>{Math.round(c.ratio * 100)} % bekannt</span><span className="row" style={{ gap: 6 }}><i className="k-l" />lerne ich</span><span className="row" style={{ gap: 6 }}><i className="k-n" />neu</span></div>
     <Seg v={a.set.pin} set={(pin) => void saveSet({ pin })} o={[['all', 'Pinyin'], ['new', 'Nur neue'], ['off', 'Aus']]} />
     {err && <p className="sm mu">{err}</p>}

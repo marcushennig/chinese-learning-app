@@ -16,6 +16,7 @@ __pycache__/
 *.log
 *.tsbuildinfo
 coverage/
+apps/web/dist-demo/
 
 # Azurite local storage emulator
 __azurite*

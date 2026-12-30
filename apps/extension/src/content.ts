@@ -2,8 +2,12 @@
 import { joinPy } from '../../web/src/core'
 declare const chrome: any
 const ID = 'hanzi-leser', HAN = /[\u4e00-\u9fff]/, w = window as any
-const send = <T,>(m: object): Promise<T> => chrome.runtime.sendMessage(m)
-if (w[ID]) { w[ID](); delete w[ID] } else void start()
+const send = async <T,>(m: object): Promise<T> => {
+  const result = await chrome.runtime.sendMessage(m)
+  if (result?.error) throw new Error(result.error)
+  return result as T
+}
+if (w[ID]) { w[ID](); delete w[ID] } else void start().catch((e) => { w[ID]?.(); delete w[ID]; alert(e instanceof Error ? e.message : 'Hanzi Leser ist nicht verfügbar.') })
 
 async function start() {
   const undo: (() => void)[] = []; w[ID] = () => undo.forEach((f) => f())
@@ -26,12 +30,13 @@ function tip(undo: (() => void)[]) {
   const show = async (e: HTMLElement) => {
     cur = e; const z = e.textContent!, i = await send<{ py: string; de: string; lv: number }>({ k: 'look', z }); if (cur !== e) return
     const el = (t: string, c: string, x: string) => { const n = document.createElement(t); n.className = c; n.textContent = x; return n }, btn = (x: string, know: boolean, off: boolean) => { const n = el('button', '', x) as HTMLButtonElement; n.disabled = off
-      n.onclick = async () => { const block = e.closest('p,li,h1,h2,h3,td,div')?.textContent ?? '', at = block.indexOf(z), s = (block.slice(0, at).split(/[。！？\n]/).at(-1)! + z + (block.slice(at + z.length).match(/^[^。！？\n]*[。！？]?/)?.[0] ?? '')).trim(); const r = await send<string>({ k: 'act', z, know, s, u: location.href }); document.querySelectorAll<HTMLElement>('hz-w').forEach((q) => { if (q.textContent === z) q.dataset.s = r }); hide() }; return n }
+      n.onclick = async () => { try { const block = e.closest('p,li,h1,h2,h3,td,div')?.textContent ?? '', at = block.indexOf(z), s = (block.slice(0, at).split(/[。！？\n]/).at(-1)! + z + (block.slice(at + z.length).match(/^[^。！？\n]*[。！？]?/)?.[0] ?? '')).trim(); const r = await send<string>({ k: 'act', z, know, s, u: location.href }); document.querySelectorAll<HTMLElement>('hz-w').forEach((q) => { if (q.textContent === z) q.dataset.s = r }); hide() } catch (error) { alert(error instanceof Error ? error.message : 'Aktion fehlgeschlagen.') } }; return n }
     b.replaceChildren(el('div', 'z', z), el('div', '', joinPy(i.py)), el('div', 'm', `${i.de || 'Nicht im Wörterbuch'}${i.lv ? ` (HSK ${i.lv === 7 ? '7–9' : i.lv})` : ''}`), btn(e.dataset.s === 'learn' ? 'Wird gelernt' : 'Lernen', false, e.dataset.s === 'learn'), btn('Kenne ich', true, e.dataset.s === 'known'))
     host.style.display = 'block'; const r = e.getBoundingClientRect(); host.style.left = `${Math.max(8, Math.min(r.left, innerWidth - 300)) + scrollX}px`; const h = b.offsetHeight; host.style.top = `${(r.bottom + h + 12 > innerHeight && r.top > h ? r.top - h - 6 : r.bottom + 6) + scrollY}px`
   }
-  const over = (ev: Event) => { const e = (ev.target as HTMLElement).closest?.('hz-w') as HTMLElement | null; clearTimeout(timer); if (e && e !== cur) timer = window.setTimeout(() => void show(e), 350) }
-  const click = (ev: Event) => { const e = (ev.target as HTMLElement).closest?.('hz-w') as HTMLElement | null; if (e && !e.closest('a,button')) void show(e); else if (ev.target !== host) hide() }
+  const open = (e: HTMLElement) => void show(e).catch((error) => { hide(); alert(error instanceof Error ? error.message : 'Hanzi Leser ist nicht verfügbar.') })
+  const over = (ev: Event) => { const e = (ev.target as HTMLElement).closest?.('hz-w') as HTMLElement | null; clearTimeout(timer); if (e && e !== cur) timer = window.setTimeout(() => open(e), 350) }
+  const click = (ev: Event) => { const e = (ev.target as HTMLElement).closest?.('hz-w') as HTMLElement | null; if (e && !e.closest('a,button')) open(e); else if (ev.target !== host) hide() }
   const key = (ev: KeyboardEvent) => { if (ev.key === 'Escape') hide() }
   document.addEventListener('mouseover', over); document.addEventListener('click', click); document.addEventListener('keydown', key)
   undo.push(() => { clearTimeout(timer); document.removeEventListener('mouseover', over); document.removeEventListener('click', click); document.removeEventListener('keydown', key) })

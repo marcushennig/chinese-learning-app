@@ -24,8 +24,8 @@ export const Head = ({ t, sub, back, right }: { t: string; sub?: string; back?: 
 
 export function Seg<T extends string | number>({ v, set, o }: { v: T; set: (v: T) => void; o: [T, string][] }) { return <div className="seg" role="group">{o.map(([k, l]) => <button key={k} aria-pressed={k === v} onClick={() => set(k)}>{l}</button>)}</div> }
 
-export const Ruby = ({ toks, bad }: { toks: [string, string][]; bad?: Set<number> }) => { let i = 0; return <span className="hz sent">{toks.map(([z, py], k) => py
-  ? <span className="tok" key={k}><ruby>{[...z].map((c) => { const b = bad?.has(i++); return <span key={i} className={b ? 'bad' : ''}>{c}</span> })}<rt>{joinPy(py)}</rt></ruby></span> : <span key={k}>{z}</span>)}</span> }
+export const Ruby = ({ toks, bad, className = 'hz sent' }: { toks: [string, string][]; bad?: Set<number>; className?: string }) => { let i = 0; return <span className={className}>{toks.map(([z, py], k) => py
+  ? <span className="tok" key={k}><ruby>{[...z].map((c) => { const b = bad?.has(i); return <span key={i++} className={b ? 'bad' : ''}>{c}</span> })}<rt>{joinPy(py)}</rt></ruby></span> : <span key={k}>{z}</span>)}</span> }
 
 
 /** Führt eine Aktion aus und zeigt Warten und Fehler an. */

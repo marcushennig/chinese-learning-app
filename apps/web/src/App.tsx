@@ -3,11 +3,11 @@ import { story } from './ai'
 import { accent, COLORS, ink, isHex } from './color'
 import { align, charRecall, DAY, dayOf, f, forecast, joinPy, level, plain, problems, queue, recall, strip, type Err, type Fc, type Lvl, type Sent, type Word } from './core'
 import parts from './data/parts.json'
-import { DEMO, exportCsv, exportJson, importJson, loadSample, log, previewSet, reset, saveSet, say, sync, useApp, type NewEv } from './store'
+import { DEMO, exportCsv, exportJson, exportLegacy, importJson, loadSample, log, logout, previewSet, reset, saveSet, say, sync, useApp, type NewEv } from './store'
 import { Calib, date, Forget, Hist, LevelChart } from './charts'
 import { Build, GramView, LessonBody, LessonView, TopicView, useSuggest } from './Gram'
-import { allTexts, Family, Reader, ReadView, storyLine, TextView, useLex } from './Read'
-import { cover, segment } from './text'
+import { allTexts, Family, Reader, ReadTitle, ReadView, storyLine, TextView, useLex } from './Read'
+import { cover, readingTokens, segment } from './text'
 import { D, de, ERR, Head, I, lvl, mean, Ruby, Say, Seg, type View } from './ui'
 
 export function App() {
@@ -16,7 +16,7 @@ export function App() {
   useEffect(() => { document.body.className = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#11171B' : '#F3F6F6') }, [theme])
   const col = a.ready && isHex(a.set.btn) ? a.set.btn : '#F2B84B', vars = useMemo(() => ({ '--btn': col, '--btnT': ink(col), '--acc': accent(col, theme === 'dark') }) as CSSProperties, [col, theme])
   const go = (v: View) => { setView(v); scrollTo(0, 0) }
-  if (!a.ready) return <div className="app"><div className="col"><p className="mu">Wörterbuch wird geladen …</p></div></div>
+  if (!a.ready) return <div className="app"><div className="col">{a.authError ? <><h1>Anmeldung</h1><p>{a.authError}</p><a className="lc" href="/login">Mit Microsoft anmelden</a></> : <p className="mu">Wörterbuch wird geladen …</p>}</div></div>
   const full = view.v === 'learn' || view.v === 'place' || view.v === 'text', tab = view.v === 'word' ? 'dict' : view.v === 'lesson' || view.v === 'topic' ? 'gram' : view.v === 'family' ? 'read' : view.v
   return <div className={`app ${theme}`} style={vars}>
     {view.v === 'home' && <Home go={go} />}
@@ -127,8 +127,8 @@ function Card({ w, rep, answer }: { w: Word; rep: boolean; answer: (g: 1 | 2 | 3
     {step !== 'ask' && <><div className="row" style={{ gap: 4 }}><span style={{ fontSize: 24, fontWeight: 500 }}>{joinPy(w.py)}</span><Say t={w.z} /></div>
       <div style={{ fontSize: 19, textAlign: 'center' }}>{mean(w, a.set.en)}</div>
       {n > 1 && <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', marginTop: 8 }}>{[...w.z].map((ch, k) => <span key={k} style={{ background: 'var(--s2)', borderRadius: 12, padding: '8px 12px' }} className="row"><span className="hz" style={{ fontSize: 26 }}>{ch}</span><span className="sm" style={{ maxWidth: 110 }}>{w.py.split(' ')[k]}<span className="mu" style={{ display: 'block' }}>{(a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : '').split(/[;,]/)[0]}</span></span></span>)}</div>}
-      {fo && <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}><span className="hz" style={{ fontSize: 21 }}>{fo.s}</span><div className="sm mu">Hier hast du das Wort gefunden</div></div>}
-      {(s || ph) && <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}>{s ? <Ruby toks={s.toks} /> : <span className="hz" style={{ fontSize: 23 }}>{ph![0]}</span>}<div className="sm mu">{s ? s.de : ph![1]}</div></div>}
+      {fo && <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}><Ruby toks={readingTokens(fo.s, a.d, lex)} /><div className="sm mu">Hier hast du das Wort gefunden</div></div>}
+      {(s || ph) && <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}><Ruby toks={s ? s.toks : readingTokens(ph![0], a.d, lex)} /><div className="sm mu">{s ? s.de : ph![1]}</div></div>}
       {c?.last_review && !rep && <div style={{ width: '100%', marginTop: 'auto' }}><Forget t={(now - +c.last_review) / DAY} S={c.stability} now={now} /></div>}</>}
   </section>
     {step === 'ask' && <button className="main" autoFocus onClick={show}>Aufdecken</button>}
@@ -174,7 +174,7 @@ function DictView({ go }: { go: (v: View) => void }) {
 }
 
 function WordView({ z, from, go }: { z: string; from: View; go: (v: View) => void }) {
-  const a = useApp(), w = a.d.byZ.get(z), c = a.st.rec.get(z), k = [...z].length === 1 ? a.st.skill.get(z) : undefined, now = Date.now()
+  const a = useApp(), { lex } = useLex(), w = a.d.byZ.get(z), c = a.st.rec.get(z), k = [...z].length === 1 ? a.st.skill.get(z) : undefined, now = Date.now()
   const t = c?.last_review ? (now - +c.last_review) / DAY : 0, r = recall(c, now), S2 = c ? f.next(c, new Date(now), 3).card.stability : 0
   const inW = a.d.words.filter((q) => q.z !== z && q.z.includes(z)).sort((x, y) => x.fr - y.fr).slice(0, 5), ss = a.d.sents.filter((s) => s.zh.includes(z)).slice(0, 2), ph = a.d.phrases.filter((p, i, l) => p[0].includes(z) && strip(p[0]) !== z && l.findIndex((q) => strip(q[0]) === strip(p[0])) === i).slice(0, 3)
   const here: View = { v: 'word', z, from }, wait = a.st.added.includes(z)
@@ -191,7 +191,7 @@ function WordView({ z, from, go }: { z: string; from: View; go: (v: View) => voi
     {[...z].length > 1 && <section><h2>Zeichen</h2>{[...z].map((ch, i) => <button key={i} className="item" onClick={() => go({ v: 'word', z: ch, from: here })}><span className="hz" style={{ fontSize: 24, minWidth: 50 }}>{ch}</span><span className="grow">{w?.py.split(' ')[i]}<span className="sm mu" style={{ display: 'block' }}>{a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : ''}</span></span></button>)}</section>}
     {inW.length > 0 && <section><h2>In Wörtern</h2>{inW.map((q) => <button key={q.z} className="item" onClick={() => go({ v: 'word', z: q.z, from: here })}><span className="hz" style={{ fontSize: 23, minWidth: 80 }}>{q.z}</span><span className="grow">{joinPy(q.py)}<span className="sm mu" style={{ display: 'block' }}>{mean(q, a.set.en)}</span></span></button>)}</section>}
     <Mini z={z} go={go} here={here} />
-    {(ss.length > 0 || ph.length > 0) && <section className="stack"><h2>Beispiele</h2>{ss.map((s) => <div key={s.zh}><div className="row"><span className="grow"><Ruby toks={s.toks} /></span><Say t={s.zh} /></div><div className="sm mu">{s.de}</div></div>)}{ph.map(([p, g]) => <div key={p}><span className="hz" style={{ fontSize: 21 }}>{p}</span><div className="sm mu">{g}</div></div>)}</section>}
+    {(ss.length > 0 || ph.length > 0) && <section className="stack"><h2>Beispiele</h2>{ss.map((s) => <div key={s.zh}><div className="row"><span className="grow"><Ruby toks={s.toks} /></span><Say t={s.zh} /></div><div className="sm mu">{s.de}</div></div>)}{ph.map(([p, g]) => <div key={p}><Ruby toks={readingTokens(p, a.d, lex)} /><div className="sm mu">{g}</div></div>)}</section>}
   </main>
 }
 
@@ -199,7 +199,7 @@ function WordView({ z, from, go }: { z: string; from: View; go: (v: View) => voi
 function Mini({ z, go, here }: { z: string; go: (v: View) => void; here: View }) {
   const a = useApp(), { lex } = useLex(), [msg, setMsg] = useState(''), hit = allTexts(a.st.texts).filter((t) => t.body.includes(z)).slice(0, 3)
   const make = async () => { setMsg('Mini-Text wird geschrieben …'); try { const s = await story(a.d, a.st, lex, { focus: [...z].slice(0, 4), mini: true }), x = `t${Date.now().toString(36)}`; await log([{ k: 'text', x, title: s.titleDe ? `${s.title} | ${s.titleDe}` : s.title, body: s.zh.join('\n'), src: 'ai', ...(s.de.length ? { de: s.de.join('\n') } : {}) }]); go({ v: 'text', x, from: here }) } catch (e) { setMsg(e instanceof Error ? e.message : 'Nicht verfügbar') } }
-  return <section><h2>In Texten</h2>{hit.map((t) => <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: here })}><span className="grow hz" style={{ fontSize: 19 }}>{t.title}</span><span className="sm mu">{t.sub}</span></button>)}<button className="sec" style={{ width: '100%', marginTop: 10 }} disabled={msg.endsWith('…')} onClick={() => void make()}>Mini-Text mit {z} schreiben</button>{msg && <p className="sm mu" role="status">{msg}</p>}</section>
+  return <section><h2>In Texten</h2>{hit.map((t) => <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: here })}><span className="grow" style={{ fontSize: 19 }}><ReadTitle text={t.title} lex={lex} /></span><span className="sm mu">{t.sub}</span></button>)}<button className="sec" style={{ width: '100%', marginTop: 10 }} disabled={msg.endsWith('…')} onClick={() => void make()}>Mini-Text mit {z} schreiben</button>{msg && <p className="sm mu" role="status">{msg}</p>}</section>
 }
 function Stats({ go }: { go: (v: View) => void }) {
   const a = useApp(), { l, fc } = useLevel(), [min, setMin] = useState(a.set.minutes), pr = problems(a.st), e = a.st.errs, tot = e.m + e.s + e.c
@@ -233,8 +233,9 @@ function More({ go }: { go: (v: View) => void }) {
   return <main className="col"><Head t="Einstellungen" back={() => go({ v: 'home' })} />
     <section className="card"><h2>Lernen</h2><div className="stack"><span className="sm mu">Zeit am Tag</span><Seg v={s.minutes} set={(minutes) => void saveSet({ minutes })} o={[[15, '15 min'], [25, '25 min'], [40, '40 min']]} /></div><div className="stack"><span className="sm mu">Neue Wörter am Tag</span><Seg v={s.newPerDay} set={(newPerDay) => void saveSet({ newPerDay })} o={[[4, '4'], [8, '8'], [12, '12'], [20, '20']]} /></div><div className="stack"><span className="sm mu">Bedeutungen</span><Seg v={s.en ? 'en' : 'de'} set={(x) => void saveSet({ en: x === 'en' })} o={[['de', 'Deutsch'], ['en', 'Englisch']]} /></div></section>
     <section className="card"><h2>Darstellung</h2><Seg v={s.theme} set={(theme) => void saveSet({ theme })} o={[['dark', 'Dunkel'], ['light', 'Hell'], ['auto', 'Wie Gerät']]} /><div className="stack"><span className="sm mu">Farbe der Buttons</span><div className="swatches" role="group" aria-label="Farbe der Buttons">{COLORS.map(([h, l]) => <button key={h} aria-label={l} title={l} aria-pressed={s.btn.toLowerCase() === h.toLowerCase()} style={{ background: h }} onClick={() => void saveSet({ btn: h })} />)}<Pick v={s.btn} /></div><button className="main" type="button" onClick={() => say('好')}>So sehen Buttons aus</button></div></section>
-    <section className="card"><h2>Sicherung</h2>{a.sync.state === 'off' ? <p className="sm mu">In dieser Vorschau gibt es keinen Abgleich.</p> : a.sync.user ? <><p className="sm">Angemeldet als {a.sync.user}</p><Backup /><div className="row"><button className="sec grow" onClick={() => void sync()}>Jetzt sichern</button><a className="sm mu" href="/logout">Abmelden</a></div></> : <Backup />}
+    <section className="card"><h2>Sicherung</h2>{a.sync.state === 'off' ? <p className="sm mu">In dieser Vorschau gibt es keinen Abgleich.</p> : a.sync.user ? <><p className="sm">Angemeldet als {a.sync.user}</p><Backup /><div className="row"><button className="sec grow" onClick={() => void sync()}>Jetzt sichern</button><button className="sm mu" onClick={logout}>Abmelden</button></div>{a.offlineAuthUnavailable && <p className="sm err">Die Offline-Anmeldung ist in diesem Browser nicht verfügbar.</p>}</> : <Backup />}
       <div className="row"><button className="sec grow" onClick={() => void Promise.resolve(exportJson()).catch((e) => setMsg(e.message ?? 'Speichern abgelehnt'))}>Datei sichern</button><label className="sec grow" style={{ display: 'grid', placeItems: 'center', cursor: 'pointer' }}>Datei laden<input type="file" accept="application/json,.json" hidden onChange={async (e) => { const x = e.target.files?.[0]; if (!x) return; try { setMsg(`${await importJson(x)} Einträge übernommen`) } catch (q) { setMsg(q instanceof Error ? q.message : 'Datei konnte nicht gelesen werden') } e.target.value = '' }} /></label></div>{msg && <p className="sm" role="status">{msg}</p>}</section>
+    {!DEMO && <section className="card"><h2>Alter Lernstand</h2><p className="sm mu">Daten aus der früheren Version bleiben getrennt. Nur wenn sie zu diesem Konto gehören, sichere sie als Datei und lade sie oben.</p><button className="sec" onClick={() => void exportLegacy().catch((e) => setMsg(e instanceof Error ? e.message : 'Alter Lernstand konnte nicht gesichert werden.'))}>Alten Lernstand sichern</button></section>}
     <button className="sec" onClick={() => go({ v: 'place' })}>Einstufung wiederholen</button>
     {DEMO && <section className="card"><h2>Vorschau</h2><div className="row"><button className="sec grow" onClick={() => void loadSample().then(() => go({ v: 'home' }))}>Beispieldaten laden</button><button className="sec grow err" onClick={() => void reset().then(() => go({ v: 'home' }))}>Alles zurücksetzen</button></div><p className="sm mu">Beides löscht, was du hier bisher gelernt hast.</p></section>}
     <p className="sm mu">HSK-Liste: drkameleon/complete-hsk-vocabulary (MIT), Englisch: CC-CEDICT (CC BY-SA), Deutsch: HanDeDict (CC BY-SA), angepasst. Bausteine: Make Me a Hanzi (LGPL). Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht von Muttersprachlern geprüft.</p></main>
