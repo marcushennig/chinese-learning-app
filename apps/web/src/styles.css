@@ -1054,6 +1054,8 @@ th.r + th.r {
 }
 .writebox svg.draw {
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
   cursor: crosshair;
 }
 .writebox path {

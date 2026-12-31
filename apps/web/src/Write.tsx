@@ -80,8 +80,13 @@ export function Write({ z }: { z: string }) {
               setInk(drawn.current)
             }
           }}
-          onPointerUp={lift}
+          onPointerUp={(e) => {
+            // Bewegungen kommen gebündelt an, das Ende des Strichs manchmal erst mit dem Loslassen.
+            if (down.current) drawn.current = [...drawn.current, at(e)]
+            lift()
+          }}
           onPointerCancel={lift}
+          onLostPointerCapture={lift}
         >
           <path className="guide" d="M512 0V1024M0 512H1024" />
           <g transform="translate(0 900) scale(1 -1)">

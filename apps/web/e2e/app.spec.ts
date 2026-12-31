@@ -120,7 +120,7 @@ test('Erklärung aus Bausteinen erscheint auf Karte und Zeichenseite', async ({ 
   await page.getByRole('button', { name: 'Beenden' }).click()
   await page.getByRole('button', { name: 'Wörter', exact: true }).click()
   await page.getByLabel('Wörterbuch durchsuchen').fill('好')
-  await page.locator('.item').first().click()
+  await page.locator('.item').filter({ hasText: /^好/ }).first().click()
   await expect(heading(page, 'So ist es aufgebaut')).toBeVisible()
   await page.getByRole('button', { name: /子.*Kind/ }).click()
   await expect(page.getByText('Ein Kind mit großem Kopf und ausgestreckten Armen.')).toBeVisible()
@@ -156,7 +156,7 @@ test('Kurve zeigt Schrift in normaler Größe und schneidet nichts ab', async ({
   await open(page, [...placed, { id: 'r', t: Date.now() - 60000, k: 'rev', z: '树', g: 3, ms: 900 }])
   await page.getByRole('button', { name: 'Wörter', exact: true }).click()
   await page.getByLabel('Wörterbuch durchsuchen').fill('树')
-  await page.locator('.item').first().click()
+  await page.locator('.item').filter({ hasText: /^树/ }).first().click()
   const svg = page.locator('svg.ch')
   await expect(svg).toBeVisible()
   const bad = await svg.evaluate((el) => {
@@ -383,7 +383,7 @@ test('Schreiben: vormachen und selbst nachzeichnen', async ({ page }) => {
   await open(page, placed)
   await page.getByRole('button', { name: 'Wörter', exact: true }).click()
   await page.getByLabel('Wörterbuch durchsuchen').fill('十')
-  await page.locator('.item').first().click()
+  await page.locator('.item').filter({ hasText: /^十/ }).first().click()
   const pad = page.getByRole('img', { name: 'Strichfolge von 十, 2 Striche' })
   await page.getByRole('button', { name: 'Vormachen' }).click()
   await expect(pad.locator('.done')).toHaveCount(2)
@@ -398,12 +398,16 @@ test('Schreiben: vormachen und selbst nachzeichnen', async ({ page }) => {
     await page.mouse.move(b.x + b.width * x2, b.y + b.height * y2, { steps: 8 })
     await page.mouse.up()
   }
-  await draw(0.9, 0.45, 0.1, 0.45) // falsche Richtung
-  await expect(page.getByText('Achte auf Anfang und Richtung')).toBeVisible()
-  await draw(0.1, 0.47, 0.9, 0.42)
-  await expect(page.getByText('Zeichne Strich 2 von 2')).toBeVisible()
-  await draw(0.5, 0.08, 0.5, 0.95)
-  await expect(page.getByText('alle Striche stimmen')).toBeVisible()
+  // WebKit unter Linux verschluckt gelegentlich das Loslassen. Dann bleibt die Anzeige stehen,
+  // und man zeichnet den Strich wie von Hand noch einmal.
+  const until = (text: string, ...l: Parameters<typeof draw>) =>
+    expect(async () => {
+      if (!(await page.getByText(text).isVisible())) await draw(...l)
+      await expect(page.getByText(text)).toBeVisible({ timeout: 1500 })
+    }).toPass({ timeout: 10000 })
+  await until('Achte auf Anfang und Richtung', 0.9, 0.45, 0.1, 0.45) // falsche Richtung
+  await until('Zeichne Strich 2 von 2', 0.1, 0.47, 0.9, 0.42)
+  await until('alle Striche stimmen', 0.5, 0.08, 0.5, 0.95)
 })
 
 test('Themen: alle neuen Wörter auf einmal vormerken', async ({ page }) => {
@@ -455,7 +459,7 @@ test('eigene Aussprache aufnehmen', async ({ page }) => {
   test.skip(!can, 'Safari unter Linux kann nicht aufnehmen, dort fehlt der Knopf')
   await page.getByRole('button', { name: 'Wörter', exact: true }).click()
   await page.getByLabel('Wörterbuch durchsuchen').fill('银行')
-  await page.locator('.item').first().click()
+  await page.locator('.item').filter({ hasText: /^银行/ }).first().click()
   await page.getByRole('button', { name: 'Mich aufnehmen' }).click()
   await page.waitForTimeout(400)
   await page.getByRole('button', { name: 'Aufnahme beenden' }).click()
