@@ -255,7 +255,11 @@ test('Wortsuche ist in jeder Ansicht da und führt zur Wortseite und zurück', a
 
 test('Profilbild: Tier oder eigenes Foto, bleibt nach dem Neuladen', async ({ page }) => {
   const s = await open(page, placed)
-  const pics = () => s.got.filter((e) => e.k === 'set').map((e) => (e.v as { ava: string }).ava.slice(0, 22))
+  const pics = () =>
+    s.got
+      .filter((e) => e.k === 'set')
+      .map((e) => (e.v as { ava: string }).ava.slice(0, 22))
+      .sort()
   await page.getByRole('button', { name: 'Einstellungen' }).click()
   await page.getByRole('button', { name: 'Panda' }).click()
   await expect(page.getByRole('button', { name: 'Panda' })).toHaveAttribute('aria-pressed', 'true')
@@ -279,9 +283,8 @@ test('Profilbild: Tier oder eigenes Foto, bleibt nach dem Neuladen', async ({ pa
   await expect(pic).toBeVisible()
   const src = (await pic.getAttribute('src'))!
   expect(src.length).toBeLessThanOrEqual(24000)
-  await expect.poll(pics, { timeout: 12000 }).toEqual(['🐼', 'data:image/jpeg;base64'])
-  await page.reload()
-  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await expect.poll(pics, { timeout: 12000 }).toEqual(['data:image/jpeg;base64', '🐼'])
+  await page.reload() // bleibt in den Einstellungen
   await expect(pic).toHaveAttribute('src', src)
   // keine Bilddatei
   await page

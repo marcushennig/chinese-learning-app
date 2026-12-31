@@ -7,7 +7,7 @@ import { Avatar } from './Profile'
 import { allTexts, useLex } from './Read'
 import { DEMO, loadSample, log, useApp } from './store'
 import { cover, segment } from './text'
-import { D, ERR, Head, I, lvl, type Go } from './ui'
+import { D, ERR, Head, lvl, type Go } from './ui'
 
 const Row = ({ z, py, t, s }: { z: string; py: string; t: string; s: string }) => (
   <div className="item">
