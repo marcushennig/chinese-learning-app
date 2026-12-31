@@ -79,15 +79,64 @@ Richte im Portal unter „Kostenverwaltung“ ein Budget von 1 € mit Mail-Bena
 
 ## Anmeldung und mehrere Nutzer
 
-Die App ist online nur für eingeladene Microsoft-Konten zugänglich. Beim ersten Mal braucht jede Person Internet und muss ihren Einladungslink annehmen. Danach in der App unter „Einstellungen“ abmelden; für einen Kontowechsel mit dem anderen Microsoft-Konto wieder anmelden. Jede Person hat ihren eigenen Lernstand und Abgleich.
+Die App ist online nur für eingeladene Microsoft- oder GitHub-Konten zugänglich. Beides ist kostenlos; GitHub erlaubt Konten erst ab 13 Jahren und ist in China oft langsam. Beim ersten Mal braucht jede Person Internet und muss ihren Einladungslink annehmen, siehe [Jemanden einladen](#jemanden-einladen). Für einen Kontowechsel in der App unter „Einstellungen“ abmelden und mit dem anderen Konto wieder anmelden (bei GitHub vorher auch auf github.com abmelden). Jedes Konto ist ein eigener Nutzer: Wer von Microsoft zu GitHub wechselt, nimmt den Lernstand über eine Sicherungsdatei mit. Jede Person hat ihren eigenen Lernstand und Abgleich.
 
-**Profilbild:** Unter „Einstellungen → Profilbild“ wählt jede Person ein Tier oder ein eigenes Foto, unabhängig vom Bild des Microsoft-Kontos. Fotos werden auf dem Gerät zugeschnitten und verkleinert, ohne Aufnahmeort, und wie andere Einstellungen abgeglichen. Ein neues Bild oder „Bild entfernen“ löscht das alte Foto auf dem Server und beim nächsten Abgleich auf den anderen Geräten. Nur in Sicherungsdateien, die du vorher gespeichert hast, bleibt es enthalten.
+**Profilbild:** Unter „Einstellungen → Profilbild“ wählt jede Person ein Tier oder ein eigenes Foto, unabhängig vom Bild des Microsoft- oder GitHub-Kontos. Fotos werden auf dem Gerät zugeschnitten und verkleinert, ohne Aufnahmeort, und wie andere Einstellungen abgeglichen. Ein neues Bild oder „Bild entfernen“ löscht das alte Foto auf dem Server und beim nächsten Abgleich auf den anderen Geräten. Nur in Sicherungsdateien, die du vorher gespeichert hast, bleibt es enthalten.
 
 **Rangliste:** Unter „Statistik“ kann jede Person freiwillig mitmachen. Nur Teilnehmer sehen einander, und zwar Name, Profilbild, Antworten und Lerntage der Woche, sichere Zeichen und HSK-Stand, nie die Mailadresse. „Nicht mehr mitmachen“ löscht den Eintrag auf dem Server. Wer 60 Tage nicht da war, wird nicht mehr angezeigt. Die Werte berechnet die App jeder Person selbst; der Server prüft nur ihre Form.
 
-Weitere Personen lädst du im [Azure-Portal](https://portal.azure.com) bei der Static Web App unter **Settings → Role Management → Invite** ein: Provider **Microsoft Entra ID**, die E-Mail-Adresse des Microsoft-Kontos und Rolle `learner` eintragen. Den erzeugten Link selbst an die Person schicken. Hier lassen sich Rollen auch entziehen. Das Skript erstellt nur die erste Einladung; der Gratis-Tarif erlaubt bis zu 25 Nutzer mit eingeladenen Rollen.
+### Jemanden einladen
 
-Die App kann nach erfolgreicher Anmeldung und vollständigem Laden auch offline mit dem zuletzt angemeldeten Konto genutzt werden. Änderungen werden bei der nächsten Verbindung gesichert. Läuft die Anmeldung ab, kannst du weiterlernen; die Startseite bittet dich dann, dich neu anzumelden. Eine entzogene Berechtigung wird erst online erkannt. Abmelden braucht eine Verbindung, damit auch die Microsoft-Sitzung beendet wird. Lokale Daten bleiben nach dem Abmelden auf dem Gerät; die Kontentrennung ist kein Schutz gegen andere Personen mit Zugriff auf dasselbe Browserprofil oder Gerät.
+Du brauchst dafür diesen Projektordner und die Azure CLI (`brew install azure-cli`, dann einmal `az login`). Ohne beides geht es [über das Azure-Portal](#ohne-terminal-im-azure-portal).
+
+**1. Konto klären.** Die Person braucht eines dieser kostenlosen Konten:
+
+| Konto | Du brauchst von der Person | Gut zu wissen |
+| --- | --- | --- |
+| Microsoft | die E-Mail-Adresse des Kontos | Auch für Kinder: Eltern legen das Konto unter [account.microsoft.com/family](https://account.microsoft.com/family) an und müssen je nach Alter zustimmen. Eine vorhandene E-Mail-Adresse genügt. |
+| GitHub | den Benutzernamen, nicht die E-Mail-Adresse | Erst ab 13 Jahren. In China oft langsam oder nicht erreichbar. |
+
+**2. Einladungslink erstellen.** Im Projektordner, mit der Adresse oder dem Namen der Person:
+
+```bash
+RG=hanzi-asia bash infra/invite.sh kind@beispiel.de         # Microsoft-Konto
+RG=hanzi-asia bash infra/invite.sh github BENUTZERNAME      # GitHub-Konto
+```
+
+`RG` ist die Ressourcengruppe aus der Einrichtung. Heißt sie `hanzi`, kannst du `RG=…` weglassen.
+
+**3. Link verschicken.** Azure verschickt nichts selbst. Der Link gilt 7 Tage und nur für das angegebene Konto. Zum Beispiel so:
+
+> Ich habe dich zu meiner Chinesisch-App eingeladen. Öffne zuerst diesen Link und melde dich mit deinem Konto … an: LINK
+> Danach findest du die App hier: ADRESSE DER APP
+
+**4. Annehmen.** Die Person öffnet den Link auf ihrem Gerät, meldet sich mit genau diesem Konto an und stimmt zu. Ist im Browser noch ein anderes Konto angemeldet, hilft ein privates Fenster.
+
+**5. App einrichten.** Auf dem iPhone die Adresse der App in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wählen und sich in der App vom Home-Bildschirm noch einmal anmelden. Am Computer genügt der Browser. Danach beginnt die Person mit der Einstufung.
+
+#### Ohne Terminal: im Azure-Portal
+
+Im [Azure-Portal](https://portal.azure.com) die Static Web App öffnen, dann **Settings → Role Management → Invite**. Als Provider **Microsoft Entra ID** mit der E-Mail-Adresse oder **GitHub** mit dem Benutzernamen eintragen, als Rolle genau `learner`. Den erzeugten Link selbst verschicken, weiter mit Schritt 4.
+
+#### Wenn es nicht klappt
+
+| Problem | Lösung |
+| --- | --- |
+| „Dieses Konto ist nicht eingeladen“ | Die Anmeldeseite nennt das Konto, mit dem die Person angemeldet ist. Passt es nicht zur Einladung, das Konto wechseln oder genau dieses Konto einladen. |
+| Es wird immer wieder das alte GitHub-Konto benutzt | Zusätzlich auf [github.com](https://github.com/logout) abmelden. |
+| Der Link ist abgelaufen | Schritt 2 wiederholen. |
+| „Keine Hanzi-App in der Gruppe gefunden“ | `az login` ausführen und `RG` prüfen. |
+
+#### Was Eingeladene dürfen
+
+- Alle nutzen dieselbe App, aber jede Person hat ihren eigenen Lernstand. Andere sehen nur, was jemand in der Rangliste freiwillig teilt.
+- Sind [KI-Texte](#ki-texte-einschalten-freiwillig) eingeschaltet, dürfen alle Eingeladenen sie nutzen. Die Kosten trägst du.
+- Der Gratis-Tarif erlaubt bis zu 25 Personen mit eingeladener Rolle.
+- **Zugang entziehen:** im Portal unter **Role Management** die Rolle `learner` entfernen, nicht den Nutzereintrag löschen (Grund siehe unten).
+
+### Offline, Abmelden und Löschen
+
+Die App kann nach erfolgreicher Anmeldung und vollständigem Laden auch offline mit dem zuletzt angemeldeten Konto genutzt werden. Änderungen werden bei der nächsten Verbindung gesichert. Läuft die Anmeldung ab, kannst du weiterlernen; die Startseite bittet dich dann, dich neu anzumelden. Eine entzogene Berechtigung wird erst online erkannt. Abmelden braucht eine Verbindung, damit auch die Sitzung auf dem Server beendet wird. Lokale Daten bleiben nach dem Abmelden auf dem Gerät; die Kontentrennung ist kein Schutz gegen andere Personen mit Zugriff auf dasselbe Browserprofil oder Gerät.
 
 Entziehst du die Rolle, bleibt der gespeicherte Lernstand bestehen. Lösche den Nutzereintrag nicht leichtfertig: Azure vergibt beim erneuten Einladen eine neue Nutzer-ID; der bisherige cloudgespeicherte Lernstand erscheint dann nicht automatisch. Für eine vollständige Löschung müssen zusätzlich die Daten im Speicher und auf den Geräten entfernt werden.
 
@@ -101,7 +150,7 @@ Ohne Schlüssel funktioniert alles außer „KI-Text schreiben“, „Satz erkl�
 bash infra/deploy.sh deine@mail.de --ki
 ```
 
-Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüssel, aber nur mit `--ki`. Der Schlüssel liegt nur in den Einstellungen der Web-App auf Azure, nie auf dem Handy. Nur dein eingeladenes Konto darf die KI nutzen, höchstens 40-mal am Tag (`AI_DAILY_LIMIT=60 bash infra/deploy.sh … --ki` ändert das, `AI_MODEL` in den Azure-Einstellungen wechselt das Modell). An die KI gehen das Thema, einzelne Sätze und Wortlisten, keine Chats.
+Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüssel, aber nur mit `--ki`. Der Schlüssel liegt nur in den Einstellungen der Web-App auf Azure, nie auf dem Handy. Alle eingeladenen Personen dürfen die KI nutzen, jede höchstens 40-mal am Tag (`AI_DAILY_LIMIT=60 bash infra/deploy.sh … --ki` ändert das, `AI_MODEL` in den Azure-Einstellungen wechselt das Modell). An die KI gehen das Thema, einzelne Sätze und Wortlisten, keine Chats.
 
 ## Chinesische Webseiten lesen
 

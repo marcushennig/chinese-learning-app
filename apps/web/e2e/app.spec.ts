@@ -93,6 +93,55 @@ test('abgelaufene Anmeldung unterbricht die Lerneinheit nicht', async ({ page })
   await expect.poll(() => s.got.filter((e) => e.k === 'rev').length).toBe(1)
 })
 
+test('GitHub-Konto meldet sich nach Ablauf wieder bei GitHub an', async ({ page }) => {
+  const s = await open(page, placed)
+  await page.route('**/.auth/me', (r) =>
+    r.fulfill({
+      json: {
+        clientPrincipal:
+          s.state === 'in'
+            ? {
+                userId: 'g1',
+                userDetails: 'octocat',
+                identityProvider: 'github',
+                userRoles: ['authenticated', 'learner'],
+              }
+            : null,
+      },
+    }),
+  )
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('hanzi.account'))).toContain('github')
+  s.state = 'out'
+  await page.reload()
+  await expect(page.locator('a[href^="/.auth/login/"]')).toHaveAttribute('href', /login\/github\?/)
+})
+
+test('Anmeldeseite bietet beide Anbieter und erklärt eine fehlende Einladung', async ({ page }) => {
+  await page.route('**/.auth/me', (r) =>
+    r.fulfill({
+      json: {
+        clientPrincipal: {
+          userId: 'g2',
+          userDetails: 'fremd',
+          identityProvider: 'github',
+          userRoles: ['authenticated'],
+        },
+      },
+    }),
+  )
+  await page.goto('/login.html')
+  await expect(page.getByRole('link', { name: 'Mit Microsoft anmelden' })).toHaveAttribute(
+    'href',
+    /login\/aad/,
+  )
+  await expect(page.getByRole('link', { name: 'Mit GitHub anmelden' })).toHaveAttribute(
+    'href',
+    /login\/github/,
+  )
+  await expect(page.locator('#uninvited')).toContainText('mit GitHub als „fremd“')
+})
+
 test('Grammatik, Lesen und Statistik lassen sich öffnen', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
