@@ -1,4 +1,4 @@
-// Profilbild: ein Tier oder ein eigenes Foto. Es gehört zum Lernstand, nicht zum Microsoft-Konto.
+// Profilbild: ein Tier oder ein eigenes Foto. Es gehört zum Lernstand, nicht zum Anmeldekonto.
 export const AVATARS: [string, string, string][] = [
   ['🐼', 'Panda', '#CFE3D4'],
   ['🐯', 'Tiger', '#FFE0B0'],

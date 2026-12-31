@@ -34,19 +34,32 @@
         font-weight: 600;
         text-decoration: none;
       }
+      .second {
+        background: none;
+        color: #f2b84b;
+        box-shadow: inset 0 0 0 1.5px #f2b84b;
+      }
+      #uninvited {
+        padding: 14px;
+        border-radius: 12px;
+        background: #3a2420;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>Hanzi</h1>
       <p>
-        Diese App ist nur für eingeladene Personen. Bitte nimm zuerst deinen Einladungslink mit deinem
-        Microsoft-Konto an.
+        Diese App ist nur für eingeladene Personen. Bitte nimm zuerst deinen Einladungslink an und melde dich
+        danach mit demselben Konto an.
       </p>
+      <p id="uninvited" role="alert" hidden></p>
       <a class="login" href="/.auth/login/aad?post_login_redirect_uri=/">Mit Microsoft anmelden</a>
+      <a class="login second" href="/.auth/login/github?post_login_redirect_uri=/">Mit GitHub anmelden</a>
       <p>
         Mit dem falschen Konto angemeldet?
-        <a href="/.auth/logout?post_logout_redirect_uri=/login">Abmelden und Konto wechseln</a>
+        <a href="/.auth/logout?post_logout_redirect_uri=/login">Abmelden und Konto wechseln</a>. Für ein
+        anderes GitHub-Konto melde dich zusätzlich auf <a href="https://github.com/logout">github.com</a> ab.
       </p>
       <p id="storage-error" role="alert"></p>
     </main>

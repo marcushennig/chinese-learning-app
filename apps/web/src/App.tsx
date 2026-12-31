@@ -72,7 +72,7 @@ export function App() {
               <h1>Anmeldung</h1>
               <p>{a.authError}</p>
               <a className="lc" href="/login">
-                Mit Microsoft anmelden
+                Zur Anmeldung
               </a>
             </>
           ) : (

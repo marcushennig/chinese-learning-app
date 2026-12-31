@@ -1,4 +1,4 @@
-import { LOGIN, useApp } from './store'
+import { login, useApp } from './store'
 
 export function Backup() {
   const { sync: s, volatile } = useApp()
@@ -14,7 +14,7 @@ export function Backup() {
       <p className="note">
         Deine Anmeldung ist abgelaufen. Du kannst weiterlernen
         {s.open ? `, ${s.open} Einträge liegen nur auf diesem Gerät` : ''}.{' '}
-        <a className="lc" href={LOGIN}>
+        <a className="lc" href={login()}>
           Neu anmelden
         </a>
       </p>

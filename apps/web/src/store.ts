@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { useSyncExternalStore } from 'react'
-import { NetworkError, readSession, validAccount, type Account } from './account'
+import { loginUrl, NetworkError, readSession, validAccount, type Account } from './account'
 import { oldPhotos, setsPicture, usable, valid, withoutPhoto } from '../../api/src/events.js'
 import { monday, score, type RankRow } from './rank'
 import { extraSentences } from './sentences'
@@ -107,8 +107,8 @@ async function start() {
         return put({
           authError:
             session.state === 'uninvited'
-              ? 'Dieses Microsoft-Konto ist nicht eingeladen.'
-              : 'Bitte melde dich mit einem eingeladenen Microsoft-Konto an.',
+              ? 'Dieses Konto ist nicht eingeladen.'
+              : 'Bitte melde dich mit einem eingeladenen Konto an.',
         })
       }
       remember(account)
@@ -245,7 +245,7 @@ export async function sync() {
   try {
     const session = await readSession()
     if (session.state === 'signed-out') return expired()
-    if (session.state !== 'signed-in') return lock('Dieses Microsoft-Konto ist nicht eingeladen.')
+    if (session.state !== 'signed-in') return lock('Dieses Konto ist nicht eingeladen.')
     if (session.account.id !== account.id) {
       remember(session.account)
       location.reload()
@@ -276,7 +276,7 @@ export async function sync() {
       }
       if (r.status === 401 || r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400))
         return expired()
-      if (r.status === 403) return lock('Dieses Microsoft-Konto ist nicht eingeladen.')
+      if (r.status === 403) return lock('Dieses Konto ist nicht eingeladen.')
       if (!r.ok) throw new Error(`Server antwortet mit ${r.status}`)
       const body = (await r.json()) as {
         events: Ev[]
@@ -355,7 +355,7 @@ const sampleRanks = (): RankRow[] => {
 }
 
 /** Direkt zur Anmeldung. Die Seite /login würde das gemerkte Konto auf diesem Gerät vergessen. */
-export const LOGIN = '/.auth/login/aad?post_login_redirect_uri=/'
+export const login = () => loginUrl(account)
 export function logout() {
   remember(null)
   location.assign('/logout')
