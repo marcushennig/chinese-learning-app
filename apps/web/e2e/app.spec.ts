@@ -335,10 +335,11 @@ const knows = [
 
 test('Töne hören: Aufnahme wird geladen, Antwort gezählt', async ({ page }) => {
   const s = await open(page, knows)
-  const file = page.waitForResponse((r) => /\/audio\/syl\/\w+\.mp3$/.test(r.url()))
+  const file = page.waitForRequest((r) => /\/audio\/syl\/\w+\.mp3$/.test(r.url()))
   await page.getByRole('button', { name: 'Töne hören' }).click()
   const r = await file
-  expect([200, 206]).toContain(r.status())
+  // Safari unter Linux meldet für Töne keinen Status, deshalb die Datei selbst abrufen
+  expect((await page.request.get(r.url())).status()).toBe(200)
   await expect(heading(page, 'Welchen Ton hörst du?')).toBeVisible()
   const tone = /(\d)\.mp3$/.exec(r.url())![1]
   await page.getByRole('button', { name: new RegExp(`${tone}\\. Ton`) }).click()
@@ -387,8 +388,10 @@ test('Schreiben: vormachen und selbst nachzeichnen', async ({ page }) => {
   await page.getByRole('button', { name: 'Vormachen' }).click()
   await expect(pad.locator('.done')).toHaveCount(2)
   await page.getByRole('button', { name: 'Selbst schreiben' }).click()
-  await pad.scrollIntoViewIfNeeded()
+  // WebKit scrollt bei SVG-Elementen an die falsche Stelle, beim Kasten darum herum stimmt es.
+  await page.locator('.writebox').evaluate((e) => e.scrollIntoView({ block: 'center' }))
   const b = (await pad.boundingBox())!
+  expect(b.y).toBeGreaterThan(0)
   const draw = async (x1: number, y1: number, x2: number, y2: number) => {
     await page.mouse.move(b.x + b.width * x1, b.y + b.height * y1)
     await page.mouse.down()
@@ -448,6 +451,8 @@ test('eigene Aussprache aufnehmen', async ({ page }) => {
     }
   })
   await open(page, placed)
+  const can = await page.evaluate(() => typeof MediaRecorder !== 'undefined')
+  test.skip(!can, 'Safari unter Linux kann nicht aufnehmen, dort fehlt der Knopf')
   await page.getByRole('button', { name: 'Wörter', exact: true }).click()
   await page.getByLabel('Wörterbuch durchsuchen').fill('银行')
   await page.locator('.item').first().click()

@@ -11,6 +11,7 @@ export function Write({ z }: { z: string }) {
     [miss, setMiss] = useState(0),
     [ink, setInk] = useState<P[]>([]),
     down = useRef(false),
+    drawn = useRef<P[]>([]), // vollständig, auch wenn das Zeichnen auf dem Bildschirm nachhinkt
     box = useRef<SVGSVGElement>(null)
   useEffect(() => {
     let on = true
@@ -46,8 +47,8 @@ export function Write({ z }: { z: string }) {
   const lift = () => {
     if (!down.current) return
     down.current = false
-    if (ink.length > 1) {
-      if (fits(ink, g.m[n])) {
+    if (drawn.current.length > 1) {
+      if (fits(drawn.current, g.m[n])) {
         setN(n + 1)
         setMiss(0)
       } else setMiss(miss + 1)
@@ -70,12 +71,13 @@ export function Write({ z }: { z: string }) {
             if (mode !== 'draw' || n >= total) return
             e.currentTarget.setPointerCapture(e.pointerId)
             down.current = true
-            setInk([at(e)])
+            drawn.current = [at(e)]
+            setInk(drawn.current)
           }}
           onPointerMove={(e) => {
             if (down.current) {
-              const p = at(e)
-              setInk((l) => [...l, p])
+              drawn.current = [...drawn.current, at(e)]
+              setInk(drawn.current)
             }
           }}
           onPointerUp={lift}
