@@ -42,7 +42,17 @@ Du brauchst ein Azure-Konto mit Abonnement, ein GitHub-Konto und [Homebrew](http
    git push -u origin main
    ```
 
-Ab jetzt testet, baut und lädt GitHub jede Änderung auf `main` selbst hoch. Den Verlauf siehst du im Repo unter „Actions“. Schlägt ein Test fehl, bleibt die alte Version online. Der Ablauf steht in `.github/workflows/deploy.yml`.
+Ab jetzt testet, baut und lädt GitHub jede Änderung auf `main` selbst hoch. Den Verlauf siehst du im Repo unter „Actions“. Schlägt ein Test fehl, bleibt die alte Version online. Der Ablauf steht in `.github/workflows/deploy.yml`. Fehlt das GitHub-Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, bricht er vor dem Hochladen ab; Schritt 3 legt es an.
+
+### Versionen
+
+Jede Veröffentlichung bekommt eine eigene Nummer, etwa `2.0.17`: Die ersten beiden Zahlen stehen in `apps/web/package.json`, die letzte ist die Nummer des GitHub-Laufs. Weil auch Läufe für Pull Requests zählen, können Nummern fehlen. Nach dem Hochladen prüft GitHub, ob die neue Version wirklich online ist, und legt unter „Releases“ einen Eintrag mit den Änderungen an.
+
+Die App zeigt ihre Version unter „Einstellungen → Über die App“ und bietet dort eine neuere an. Ein Bau auf dem eigenen Computer heißt `2.0.0-lokal`. Für einen größeren Schritt die Nummer erhöhen und mit einchecken:
+
+```bash
+cd apps/web && npm version minor --no-git-tag-version   # 2.0.0 -> 2.1.0
+```
 
 Schlüssel gehören nie ins Repo. Der API-Schlüssel liegt in Azure, der Upload-Schlüssel in den GitHub-Secrets. Auch Aufnahmen und Familienchats nicht einchecken. Danach weiter mit Schritt 5 im nächsten Abschnitt (iPhone).
 
@@ -199,4 +209,4 @@ Grammatik ändern: Texte in `tools/grammar/1.txt` bis `4.txt` bearbeiten, dann `
 
 ## Quellen
 
-HSK-Liste: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). Englisch: CC-CEDICT (CC BY-SA). Deutsch: [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA), bereinigt und teilweise korrigiert. Zeichenbausteine: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL). Beispielsätze: [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), in vereinfachte Zeichen umgewandelt, Satznummern in `apps/web/public/examples.csv`. Zeichenerklärungen, eigene Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht von Muttersprachlern geprüft.
+HSK-Liste: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). Englisch: CC-CEDICT (CC BY-SA). Deutsch: [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA), bereinigt und teilweise korrigiert. Zeichenbausteine: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL). Strichfolgen: Make Me a Hanzi und Arphic über [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) (Arphic Public License). Aufnahmen: [Audio-CMN](https://github.com/hugolpz/audio-cmn/) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Beispielsätze: [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), in vereinfachte Zeichen umgewandelt, Satznummern in `apps/web/public/examples.csv`. Zeichenerklärungen, eigene Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht von Muttersprachlern geprüft.

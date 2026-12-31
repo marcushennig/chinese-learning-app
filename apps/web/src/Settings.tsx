@@ -21,6 +21,7 @@ import {
   useApp,
 } from './store'
 import { Head, Seg, type View } from './ui'
+import { label, newer, update, VERSION, type Version } from './version'
 
 /** Freie Farbwahl: während des Ziehens nur Vorschau, gespeichert wird beim Schließen. */
 function Pick({ v }: { v: string }) {
@@ -43,6 +44,38 @@ function Pick({ v }: { v: string }) {
         onInput={(e) => previewSet({ btn: e.currentTarget.value })}
       />
     </label>
+  )
+}
+function About() {
+  const [neu, setNeu] = useState<Version | null>(null),
+    [busy, setBusy] = useState(false)
+  useEffect(() => {
+    let on = true
+    if (!DEMO) void newer().then((v) => on && setNeu(v))
+    return () => {
+      on = false
+    }
+  }, [])
+  return (
+    <section className="card">
+      <h2>Über die App</h2>
+      <p className="sm">{label(VERSION)}</p>
+      {neu && (
+        <>
+          <p className="sm">Version {neu.version} ist da.</p>
+          <button
+            className="sec"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true)
+              void update()
+            }}
+          >
+            {busy ? 'Wird geladen …' : 'Jetzt aktualisieren'}
+          </button>
+        </>
+      )}
+    </section>
   )
 }
 function Reminder() {
@@ -334,6 +367,7 @@ export function More({ go }: { go: (v: View) => void }) {
         <button className="sec" onClick={() => go({ v: 'place' })}>
           {a.st.rated.size ? 'Einstufung fortsetzen' : 'Einstufung wiederholen'}
         </button>
+        <About />
         {DEMO && (
           <section className="card">
             <h2>Vorschau</h2>

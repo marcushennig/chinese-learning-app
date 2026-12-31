@@ -457,3 +457,20 @@ test('eigene Aussprache aufnehmen', async ({ page }) => {
   await page.getByRole('button', { name: 'Meine Aufnahme' }).click()
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
+
+test('Version steht in den Einstellungen, eine neue wird angeboten', async ({ page }) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  const mine = JSON.parse(readFileSync('dist/version.json', 'utf8')).version as string
+  await expect(page.getByText(`Version ${mine}`)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Jetzt aktualisieren' })).toHaveCount(0)
+  await page.route('**/version.json', (r) =>
+    r.fulfill({ json: { version: '99.0.1', commit: 'abc1234', date: '2027-01-01' } }),
+  )
+  await page.reload()
+  await expect(page.getByText('Version 99.0.1 ist da.')).toBeVisible()
+  const again = page.waitForEvent('load')
+  await page.getByRole('button', { name: 'Jetzt aktualisieren' }).click()
+  await again
+  await expect(page.getByText(`Version ${mine}`)).toBeVisible()
+})

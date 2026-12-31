@@ -1,12 +1,27 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import pkg from './package.json' with { type: 'json' }
+
+// GitHub gibt APP_VERSION und APP_COMMIT vor. Ohne sie bleibt der Bau auf jedem Rechner gleich.
+const version = {
+  version: process.env.APP_VERSION || `${pkg.version}-lokal`,
+  commit: (process.env.APP_COMMIT ?? '').slice(0, 7),
+  date: process.env.APP_VERSION ? new Date().toISOString().slice(0, 10) : '',
+}
 export default defineConfig(({ mode }) => ({
   base: mode === 'demo' ? './' : '/',
   test: { include: ['src/**/*.test.ts'] },
   build: { outDir: mode === 'demo' ? 'dist-demo' : 'dist', chunkSizeWarningLimit: 1500 },
+  define: { __VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
+    {
+      name: 'version',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(version) })
+      },
+    },
     mode !== 'demo' &&
       VitePWA({
         registerType: 'autoUpdate',

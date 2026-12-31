@@ -21,7 +21,13 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm test
-      - run: npm run build
+      - name: App bauen
+        run: |
+          # 2.0.0 in package.json und Lauf 17 ergeben Version 2.0.17
+          export APP_VERSION="$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')").$GITHUB_RUN_NUMBER"
+          export APP_COMMIT="$GITHUB_SHA"
+          npm run build
+          echo "Version $APP_VERSION" >> "$GITHUB_STEP_SUMMARY"
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run e2e
       - uses: actions/upload-artifact@v4
@@ -62,6 +68,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [web, api, extension]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # für die Versionsmarke
     env:
       SWA_CLI_DEPLOYMENT_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
     steps:
@@ -75,4 +83,23 @@ jobs:
         with: { name: dist, path: apps/web/dist }
       - run: npm ci --omit=dev
         working-directory: apps/api
-      - run: npx -y @azure/static-web-apps-cli@2 deploy apps/web/dist --api-location apps/api --api-language node --api-version 22 --env production
+      - name: Auf Azure veröffentlichen
+        run: |
+          set -o pipefail
+          npx -y @azure/static-web-apps-cli@2 deploy apps/web/dist --api-location apps/api --api-language node --api-version 22 --env production 2>&1 | tee deploy.log
+      - name: Prüfen, ob die neue Version online ist
+        run: |
+          want="$(jq -r .version apps/web/dist/version.json)"
+          url="$(sed 's/\x1b\[[0-9;]*m//g' deploy.log | grep -oE 'https://[a-z0-9.-]+\.azurestaticapps\.net' | tail -1 || true)"
+          [[ -n "$url" ]] || { echo "::error::Azure hat keine Adresse gemeldet. Siehe Schritt davor."; exit 1; }
+          for i in $(seq 1 20); do
+            got="$(curl -fsS --max-time 10 "$url/version.json" | jq -r .version || true)"
+            if [[ "$got" == "$want" ]]; then echo "Version $want ist online: $url" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 6
+          done
+          echo "::error::Online ist Version ${got:-unbekannt}, erwartet war $want."; exit 1
+      - name: Version markieren
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tag="v$(jq -r .version apps/web/dist/version.json)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes

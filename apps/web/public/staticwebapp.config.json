@@ -4,6 +4,7 @@
     { "route": "/login.html", "allowedRoles": ["anonymous"] },
     { "route": "/login.js", "allowedRoles": ["anonymous"] },
     { "route": "/manifest.webmanifest", "allowedRoles": ["anonymous"] },
+    { "route": "/version.json", "allowedRoles": ["anonymous"], "headers": { "cache-control": "no-store" } },
     { "route": "/icon-180.png", "allowedRoles": ["anonymous"] },
     { "route": "/icon-192.png", "allowedRoles": ["anonymous"] },
     { "route": "/icon-512.png", "allowedRoles": ["anonymous"] },
