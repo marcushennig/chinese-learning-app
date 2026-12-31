@@ -1,1 +1,19 @@
-{"name":"hanzi-api","private":true,"version":"1.0.0","type":"module","main":"src/index.js","engines":{"node":">=20"},"scripts":{"test":"node --test"},"dependencies":{"@azure/data-tables":"^13.3.2","@azure/functions":"^4.17.1","@mozilla/readability":"^0.6.0","linkedom":"^0.18.15"}}
+{
+  "name": "hanzi-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/functions": "^4.17.1",
+    "@mozilla/readability": "^0.6.0",
+    "linkedom": "^0.18.15"
+  }
+}

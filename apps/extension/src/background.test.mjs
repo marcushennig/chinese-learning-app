@@ -10,17 +10,34 @@ test('Erweiterung trennt Konten, alte Daten und ausstehende Änderungen', async 
     readFile('dist/dict.json', 'utf8'),
     readFile('dist/lex.csv', 'utf8'),
   ])
-  let user = 'a', available = true, failSync = true, listener
+  let user = 'a',
+    available = true,
+    failSync = true,
+    listener
   const data = { host: 'https://app.test', evs: [{ id: 'legacy', t: 1, k: 'done' }] }
   const uploaded = { a: [], b: [] }
   const chrome = {
-    storage: { local: {
-      async get(keys) {
-        return Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map((key) => [key, structuredClone(data[key])]))
+    storage: {
+      local: {
+        async get(keys) {
+          return Object.fromEntries(
+            (Array.isArray(keys) ? keys : [keys]).map((key) => [key, structuredClone(data[key])]),
+          )
+        },
+        async set(values) {
+          Object.assign(data, structuredClone(values))
+        },
       },
-      async set(values) { Object.assign(data, structuredClone(values)) },
-    } },
-    runtime: { id: 'test', getURL: (name) => `extension://${name}`, onMessage: { addListener(fn) { listener = fn } } },
+    },
+    runtime: {
+      id: 'test',
+      getURL: (name) => `extension://${name}`,
+      onMessage: {
+        addListener(fn) {
+          listener = fn
+        },
+      },
+    },
     action: { onClicked: { addListener() {} } },
   }
   const request = async (url, options) => {
@@ -28,7 +45,9 @@ test('Erweiterung trennt Konten, alte Daten und ausstehende Änderungen', async 
     if (url === 'extension://lex.csv') return new Response(lex)
     if (url.endsWith('/.auth/me')) {
       if (!available) throw new Error('offline')
-      return Response.json({ clientPrincipal: { userId: user, userDetails: `${user}@example.com`, userRoles: ['learner'] } })
+      return Response.json({
+        clientPrincipal: { userId: user, userDetails: `${user}@example.com`, userRoles: ['learner'] },
+      })
     }
     if (url.endsWith('/api/sync')) {
       const body = JSON.parse(options.body)
@@ -39,7 +58,14 @@ test('Erweiterung trennt Konten, alte Daten und ausstehende Änderungen', async 
     }
     throw new Error(`Unexpected URL: ${url}`)
   }
-  runInNewContext(script, { chrome, fetch: request, Response, AbortSignal, crypto: webcrypto, console: { error() {} } })
+  runInNewContext(script, {
+    chrome,
+    fetch: request,
+    Response,
+    AbortSignal,
+    crypto: webcrypto,
+    console: { error() {} },
+  })
   const send = (message) => new Promise((resolve) => listener(message, { id: 'test' }, resolve))
   const key = (id) => `profile:${JSON.stringify(['https://app.test', id])}`
 
@@ -48,17 +74,24 @@ test('Erweiterung trennt Konten, alte Daten und ausstehende Änderungen', async 
   assert.equal(data[key('a')].open.length, 1)
   assert.ok(!data[key('a')].evs.some((event) => event.id === 'legacy'))
 
-  user = 'b'; failSync = false
+  user = 'b'
+  failSync = false
   await send({ k: 'sync' })
   assert.equal(uploaded.b.length, 0)
   await send({ k: 'act', z: '你', know: true })
   await send({ k: 'sync' })
-  assert.deepEqual(uploaded.b.map((event) => event.z), ['你'])
+  assert.deepEqual(
+    uploaded.b.map((event) => event.z),
+    ['你'],
+  )
   assert.equal(data[key('a')].open.length, 1)
 
   user = 'a'
   await send({ k: 'sync' })
-  assert.deepEqual(uploaded.a.map((event) => event.z), ['我'])
+  assert.deepEqual(
+    uploaded.a.map((event) => event.z),
+    ['我'],
+  )
   assert.equal(data[key('a')].open.length, 0)
   available = false
   assert.ok((await send({ k: 'seg', texts: ['我'] })).error)

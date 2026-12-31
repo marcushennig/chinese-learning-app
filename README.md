@@ -42,7 +42,7 @@ Du brauchst ein Azure-Konto mit Abonnement, ein GitHub-Konto und [Homebrew](http
    git push -u origin main
    ```
 
-Ab jetzt testet, baut und lädt GitHub jede Änderung auf `main` selbst hoch. Den Verlauf siehst du im Repo unter „Actions“. Schlägt ein Test fehl, bleibt die alte Version online.
+Ab jetzt testet, baut und lädt GitHub jede Änderung auf `main` selbst hoch. Den Verlauf siehst du im Repo unter „Actions“. Schlägt ein Test fehl, bleibt die alte Version online. Der Ablauf steht in `.github/workflows/deploy.yml`.
 
 Schlüssel gehören nie ins Repo. Der API-Schlüssel liegt in Azure, der Upload-Schlüssel in den GitHub-Secrets. Auch Aufnahmen und Familienchats nicht einchecken. Danach weiter mit Schritt 5 im nächsten Abschnitt (iPhone).
 
@@ -73,7 +73,7 @@ Die App ist online nur für eingeladene Microsoft-Konten zugänglich. Beim erste
 
 Weitere Personen lädst du im [Azure-Portal](https://portal.azure.com) bei der Static Web App unter **Settings → Role Management → Invite** ein: Provider **Microsoft Entra ID**, die E-Mail-Adresse des Microsoft-Kontos und Rolle `learner` eintragen. Den erzeugten Link selbst an die Person schicken. Hier lassen sich Rollen auch entziehen. Das Skript erstellt nur die erste Einladung; der Gratis-Tarif erlaubt bis zu 25 Nutzer mit eingeladenen Rollen.
 
-Die App kann nach erfolgreicher Anmeldung und vollständigem Laden auch offline mit dem zuletzt angemeldeten Konto genutzt werden. Änderungen werden bei der nächsten Verbindung gesichert. Eine entzogene Berechtigung wird erst online erkannt. Abmelden braucht eine Verbindung, damit auch die Microsoft-Sitzung beendet wird. Lokale Daten bleiben nach dem Abmelden auf dem Gerät; die Kontentrennung ist kein Schutz gegen andere Personen mit Zugriff auf dasselbe Browserprofil oder Gerät.
+Die App kann nach erfolgreicher Anmeldung und vollständigem Laden auch offline mit dem zuletzt angemeldeten Konto genutzt werden. Änderungen werden bei der nächsten Verbindung gesichert. Läuft die Anmeldung ab, kannst du weiterlernen; die Startseite bittet dich dann, dich neu anzumelden. Eine entzogene Berechtigung wird erst online erkannt. Abmelden braucht eine Verbindung, damit auch die Microsoft-Sitzung beendet wird. Lokale Daten bleiben nach dem Abmelden auf dem Gerät; die Kontentrennung ist kein Schutz gegen andere Personen mit Zugriff auf dasselbe Browserprofil oder Gerät.
 
 Entziehst du die Rolle, bleibt der gespeicherte Lernstand bestehen. Lösche den Nutzereintrag nicht leichtfertig: Azure vergibt beim erneuten Einladen eine neue Nutzer-ID; der bisherige cloudgespeicherte Lernstand erscheint dann nicht automatisch. Für eine vollständige Löschung müssen zusätzlich die Daten im Speicher und auf den Geräten entfernt werden.
 
@@ -87,13 +87,20 @@ Ohne Schlüssel funktioniert alles außer „KI-Text schreiben“, „Satz erkl�
 bash infra/deploy.sh deine@mail.de --ki
 ```
 
-Der Schlüssel liegt nur in den Einstellungen der Web-App auf Azure, nie auf dem Handy. Nur dein eingeladenes Konto darf die KI nutzen, höchstens 40-mal am Tag (`AI_DAILY_LIMIT=60 bash infra/deploy.sh … --ki` ändert das, `AI_MODEL` in den Azure-Einstellungen wechselt das Modell). An die KI gehen das Thema, einzelne Sätze und Wortlisten, keine Chats.
+Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüssel, aber nur mit `--ki`. Der Schlüssel liegt nur in den Einstellungen der Web-App auf Azure, nie auf dem Handy. Nur dein eingeladenes Konto darf die KI nutzen, höchstens 40-mal am Tag (`AI_DAILY_LIMIT=60 bash infra/deploy.sh … --ki` ändert das, `AI_MODEL` in den Azure-Einstellungen wechselt das Modell). An die KI gehen das Thema, einzelne Sätze und Wortlisten, keine Chats.
 
 ## Chinesische Webseiten lesen
 
 - Im Leser schaltet **Pinyin / Nur neue / Aus** die Aussprache für Text und Titel um. Beispielsätze zeigen Pinyin ebenfalls an. Bei unbekannten Zeichen in eigenen Texten steht `?`, wenn das Wörterbuch keine Aussprache kennt.
 - **Am Handy:** Link in der App unter „Lesen“, „Text einfügen“ einsetzen. Seiten hinter einer Anmeldung gehen nicht, dort den Text kopieren.
 - **Am Computer (Chrome oder Edge):** `chrome://extensions` öffnen, „Entwicklermodus“ einschalten, „Entpackte Erweiterung laden“ und den Ordner `apps/extension/dist` wählen. In den Optionen der Erweiterung die Adresse der App eintragen und dich im selben Browser in der App anmelden. Die Erweiterung braucht Internet und eine aktive Anmeldung; jeder Lernstand wird nach App-Adresse und Konto getrennt. Danach färbt ein Klick auf das Symbol die geöffnete Seite.
+
+## Korrigieren und bedienen
+
+- **Vertippt?** Der Pfeil oben in der Lerneinheit nimmt die letzte Kartenantwort zurück.
+- **Karte pausieren:** nach dem Aufdecken oder in der Wortansicht. Unter „Einstellungen → Deine Korrekturen“ setzt du pausierte Wörter fort und machst „Falsch getrennt“ rückgängig.
+- **Am Computer:** Enter deckt auf, `1` bis `4` bewertet, danach wählt `1` bis `3` die Fehlerart.
+- **Einstufung:** Jede Seite wird sofort gespeichert. Beim Wiederholen ändern sich nur Zeichen, die du neu bewertest. Echte Antworten zählen mehr als „kenne ich“.
 
 ## Familienwörter
 
@@ -121,6 +128,7 @@ Beim ersten Aufruf wird das Sprachmodell geladen (mehrere GB). Die entstandene `
 | `apps/extension` | Browser-Erweiterung, nutzt dieselbe Lernlogik (`npm ci && npm run build`) |
 | `tools/import` | baut die Wörterbücher, wandelt Aufnahmen in Text um |
 | `infra` | Einrichtung auf Azure |
+| `.github/workflows` | testet und veröffentlicht jede Änderung auf `main` |
 
 Es wird nur gespeichert, was du geantwortet hast. Karten, Fehlerwerte und HSK-Stand werden daraus immer neu berechnet. Änderungen am Algorithmus gelten deshalb auch rückwirkend.
 
@@ -150,11 +158,15 @@ per Link sind hier nicht verfügbar. Texte können eingefügt und der Lernstand
 ```bash
 cd apps/web && npm ci && npm run dev      # Oberfläche
 npm run build -- --mode demo              # Vorschau ohne Server
-npm test                                  # Lernlogik, Worttrennung, Grammatik
+npm test                                  # Lernlogik, Worttrennung, Grammatik, Speichern und Abgleich
+npm run build && npm run e2e              # Abläufe im Browser, benutzt das installierte Chrome
+npm run format                            # Code einheitlich formatieren
 cd ../api && npm ci && npm test           # Abgleich
 ```
 
 Mit laufendem Speicher-Emulator [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite) und dessen Verbindungszeichenfolge in `TEST_STORAGE` prüfen dieselben Tests den echten Speicherzugriff.
+
+Die Form der Ereignisse steht in `apps/api/src/events.js` und gilt für App, Erweiterung und Server.
 
 Neue Fassung veröffentlichen: `bash infra/deploy.sh deine@mail.de --build` (bei anderer Gruppe und Region `RG` und `REGION` wie oben angeben). App, API und Browser-Erweiterung nach diesem Update zusammen aktualisieren: ältere Clients können wegen des Kontenschutzes nicht mehr abgleichen.
 

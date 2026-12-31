@@ -5,7 +5,7 @@ RUN npm ci
 COPY apps/web/index.html apps/web/tsconfig.json apps/web/vite.config.ts ./
 COPY apps/web/src ./src
 COPY apps/web/public ./public
-COPY apps/api/src/prompt.js /app/apps/api/src/prompt.js
+COPY apps/api/src/prompt.js apps/api/src/events.js /app/apps/api/src/
 RUN npm run build -- --mode demo
 
 FROM nginx:alpine

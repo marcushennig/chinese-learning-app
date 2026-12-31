@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-demo/
+package-lock.json
+apps/web/src/data/
+apps/web/public/lex.csv
+concept/
+tools/
+test-results/
+playwright-report/
+*.md

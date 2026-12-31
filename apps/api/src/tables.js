@@ -13,30 +13,54 @@ export function tableStore(connection, options) {
   return {
     client: c,
     async add(user, events, st) {
-      const rows = events.map((e) => ['upsert', { partitionKey: user, rowKey: `${key(st)}_${e.id}`, e: JSON.stringify(e) }, 'Replace'])
+      const rows = events.map((e) => [
+        'upsert',
+        { partitionKey: user, rowKey: `${key(st)}_${e.id}`, e: JSON.stringify(e) },
+        'Replace',
+      ])
       // Höchstens 100 Zeilen und 4 MB je Paket
       for (let i = 0; i < rows.length;) {
-        let j = i, size = 0
-        while (j < rows.length && j - i < 100 && (j === i || size + rows[j][1].e.length < 1_000_000)) size += rows[j++][1].e.length
-        await c.submitTransaction(rows.slice(i, j)); i = j
+        let j = i,
+          size = 0
+        while (j < rows.length && j - i < 100 && (j === i || size + rows[j][1].e.length < 1_000_000))
+          size += rows[j++][1].e.length
+        await c.submitTransaction(rows.slice(i, j))
+        i = j
       }
     },
-    /** Tageszähler für KI-Anfragen, in einem eigenen Bereich der Tabelle. */
-    async count(user, day) {
-      const id = { partitionKey: `ai_${user}`, rowKey: day }
+    /** Tageszähler je Nutzer und Dienst, in einem eigenen Bereich der Tabelle. */
+    async count(user, day, kind = 'ai') {
+      const id = { partitionKey: `${kind}_${user}`, rowKey: day }
       for (let i = 0; i < 5; i++) {
         try {
-          const r = await c.getEntity(id.partitionKey, day).catch((e) => { if (e.statusCode === 404) return null; throw e })
-          if (!r) { await c.createEntity({ ...id, n: 1 }); return 1 }
-          await c.updateEntity({ ...id, n: r.n + 1 }, 'Replace', { etag: r.etag }); return r.n + 1
-        } catch (e) { if (e.statusCode !== 409 && e.statusCode !== 412) throw e } // gleichzeitig geändert, noch einmal
+          const r = await c.getEntity(id.partitionKey, day).catch((e) => {
+            if (e.statusCode === 404) return null
+            throw e
+          })
+          if (!r) {
+            await c.createEntity({ ...id, n: 1 })
+            return 1
+          }
+          await c.updateEntity({ ...id, n: r.n + 1 }, 'Replace', { etag: r.etag })
+          return r.n + 1
+        } catch (e) {
+          if (e.statusCode !== 409 && e.statusCode !== 412) throw e
+        } // gleichzeitig geändert, noch einmal
       }
       return Infinity
     },
     async list(user, since, limit) {
       const out = []
-      const q = c.listEntities({ queryOptions: { filter: odata`PartitionKey eq ${user} and RowKey ge ${key(since)}`, select: ['rowKey', 'e'] } })
-      for await (const r of q) { out.push({ st: Number(r.rowKey.slice(0, 15)), e: JSON.parse(r.e) }); if (out.length >= limit) break }
+      const q = c.listEntities({
+        queryOptions: {
+          filter: odata`PartitionKey eq ${user} and RowKey ge ${key(since)}`,
+          select: ['rowKey', 'e'],
+        },
+      })
+      for await (const r of q) {
+        out.push({ st: Number(r.rowKey.slice(0, 15)), e: JSON.parse(r.e) })
+        if (out.length >= limit) break
+      }
       return out
     },
   }
