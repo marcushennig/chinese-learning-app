@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { log, useApp } from './store'
-import { D, I } from './ui'
+import { D, I, FindBtn } from './ui'
 
 export function Place({ done }: { done: () => void }) {
   const { d, st } = useApp(),
@@ -14,28 +14,33 @@ export function Place({ done }: { done: () => void }) {
         ) / 30,
       ),
     ),
-    [m, setM] = useState<Record<string, 0 | 1>>({})
+    [m, setM] = useState<Record<string, 0 | 1>>({}),
+    busy = useRef(false)
   const page = all.slice(p * 30, p * 30 + 30),
     pages = Math.ceil(all.length / 30)
   const finish = async () => {
     await log([{ k: 'done' }])
     done()
   }
-  const next = (none: boolean) => {
+  // Erst speichern, dann weiterblättern: Was als erledigt erscheint, übersteht auch ein Neuladen.
+  const next = async (none: boolean) => {
+    if (busy.current) return
+    busy.current = true
     const rated = page.map((z) => ({
       k: 'place' as const,
       z,
       v: none ? (0 as const) : (m[z] ?? (2 as const)),
     }))
     if (p + 1 >= pages) {
-      void log([...rated, { k: 'done' }])
+      await log([...rated, { k: 'done' }])
       done()
     } else {
-      void log(rated)
+      await log(rated)
       setP(p + 1)
       setM({})
       scrollTo(0, 0)
     }
+    busy.current = false
   }
   return (
     <main className="col full">
@@ -49,6 +54,7 @@ export function Place({ done }: { done: () => void }) {
         <span className="mono sm mu">
           {p + 1} / {pages}
         </span>
+        <FindBtn />
       </header>
       <div>
         <h1 style={{ fontSize: 21 }}>Welche kennst du nicht sicher?</h1>
@@ -82,11 +88,11 @@ export function Place({ done }: { done: () => void }) {
         })}
       </div>
       <div className="stack" style={{ marginTop: 'auto' }}>
-        <button className="main" onClick={() => next(false)}>
+        <button className="main" onClick={() => void next(false)}>
           {p + 1 >= pages ? 'Fertig' : 'Weiter'}
         </button>
         <div className="row">
-          <button className="sec grow" onClick={() => next(true)}>
+          <button className="sec grow" onClick={() => void next(true)}>
             Keines davon
           </button>
           <button className="sec grow" onClick={() => void finish()}>

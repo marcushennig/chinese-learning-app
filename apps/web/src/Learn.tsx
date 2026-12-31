@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Forget } from './charts'
 import { align, DAY, f, joinPy, plain, queue, strip, type Err, type Ev, type Sent, type Word } from './core'
+import { ExampleList, Gloss } from './Examples'
 import { Build, LessonBody, useSuggest } from './Gram'
 import { usePick } from './Home'
-import { Reader, storyLine, useLex } from './Read'
+import { Reader, useLex } from './Read'
+import { RootLine } from './Roots'
 import { say, useSpeech } from './speech'
 import { log, sync, useApp } from './store'
-import { readingTokens, segment } from './text'
-import { D, ERR, I, mean, Ruby, Say } from './ui'
+import { readingTokens } from './text'
+import { D, ERR, I, mean, Ruby, Say, FindBtn } from './ui'
 
 export function Learn({ done }: { done: () => void }) {
   const a = useApp(),
@@ -142,7 +144,7 @@ export function Learn({ done }: { done: () => void }) {
       </div>
     )
   return (
-    <main className="col full">
+    <main className="col full learn">
       <header className="row">
         <button
           className="ico"
@@ -166,6 +168,7 @@ export function Learn({ done }: { done: () => void }) {
         <span className="mono sm mu">
           {Math.min(pos + 1, total)} / {total}
         </span>
+        <FindBtn />
       </header>
       {body}
     </main>
@@ -214,18 +217,7 @@ function Card({
     [w.z],
   ) // eslint-disable-line
   const fo = a.st.found.get(w.z),
-    s = fo ? undefined : a.d.sents.find((q) => q.toks.some((t) => t[0] === w.z)),
-    { lex } = useLex(),
-    ph = useMemo(
-      () =>
-        s || fo
-          ? undefined
-          : (storyLine(w.z, a.d) ??
-            a.d.phrases.find(
-              (p) => p[0].includes(w.z) && p[0] !== w.z && segment(p[0], a.d, lex).some((t) => t.t === w.z),
-            )),
-      [w.z, lex],
-    )
+    { lex } = useLex()
   const show = () => {
     ms.current = Date.now() - t0.current
     setStep('show')
@@ -236,6 +228,7 @@ function Card({
   // Am Computer: 1 bis 4 bewerten, danach 1 bis 3 für die Fehlerart
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) return // Die Wortsuche liegt darüber
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       const n = '1234'.indexOf(e.key)
       if (n < 0 || e.key === '' || step === 'ask') return
@@ -248,59 +241,74 @@ function Card({
   })
   return (
     <>
-      <section className="card grow" style={{ alignItems: 'center', gap: 8 }}>
-        <span className="sm lc" style={{ minHeight: 20 }}>
-          {rep ? 'Noch einmal' : isNew ? 'Neues Wort' : ''}
-        </span>
-        <div className={`hz big l${n}`} lang="zh-CN">
-          {w.z}
+      <section className={`card grow lcard${step === 'ask' ? '' : ' open'}`}>
+        <div className="lfront">
+          <span className="sm lc" style={{ minHeight: 20 }}>
+            {rep ? 'Noch einmal' : isNew ? 'Neues Wort' : ''}
+          </span>
+          <div className={`hz big l${n}`} lang="zh-CN">
+            {w.z}
+          </div>
+          {step !== 'ask' && (
+            <>
+              <div className="row" style={{ gap: 4 }}>
+                <span style={{ fontSize: 24, fontWeight: 500 }}>{joinPy(w.py)}</span>
+                <Say t={w.z} />
+              </div>
+              <div style={{ fontSize: 19, textAlign: 'center' }}>{mean(w, a.set.en)}</div>
+              {n > 1 ? (
+                <div className="stack" style={{ width: '100%', gap: 8, marginTop: 8 }}>
+                  {[...w.z].map((ch, k) => (
+                    <div
+                      key={k}
+                      style={{
+                        background: 'var(--s2)',
+                        borderRadius: 12,
+                        padding: '8px 12px',
+                        alignItems: 'start',
+                      }}
+                      className="row"
+                    >
+                      <span className="hz" style={{ fontSize: 26 }}>
+                        {ch}
+                      </span>
+                      <span className="sm grow">
+                        {w.py.split(' ')[k]}{' '}
+                        <span className="mu">
+                          {(a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : '').split(/[;,]/)[0]}
+                        </span>
+                        <RootLine z={ch} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  style={{ width: '100%', background: 'var(--s2)', borderRadius: 12, padding: '8px 12px' }}
+                >
+                  <RootLine z={w.z} />
+                </div>
+              )}
+            </>
+          )}
         </div>
         {step !== 'ask' && (
-          <>
-            <div className="row" style={{ gap: 4 }}>
-              <span style={{ fontSize: 24, fontWeight: 500 }}>{joinPy(w.py)}</span>
-              <Say t={w.z} />
-            </div>
-            <div style={{ fontSize: 19, textAlign: 'center' }}>{mean(w, a.set.en)}</div>
-            {n > 1 && (
-              <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', marginTop: 8 }}>
-                {[...w.z].map((ch, k) => (
-                  <span
-                    key={k}
-                    style={{ background: 'var(--s2)', borderRadius: 12, padding: '8px 12px' }}
-                    className="row"
-                  >
-                    <span className="hz" style={{ fontSize: 26 }}>
-                      {ch}
-                    </span>
-                    <span className="sm" style={{ maxWidth: 110 }}>
-                      {w.py.split(' ')[k]}
-                      <span className="mu" style={{ display: 'block' }}>
-                        {(a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : '').split(/[;,]/)[0]}
-                      </span>
-                    </span>
-                  </span>
-                ))}
-              </div>
-            )}
+          <div className="lback">
             {fo && (
               <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}>
-                <Ruby toks={readingTokens(fo.s, a.d, lex)} />
+                <Gloss toks={readingTokens(fo.s, a.d, lex)} />
                 <div className="sm mu">Hier hast du das Wort gefunden</div>
               </div>
             )}
-            {(s || ph) && (
-              <div style={{ width: '100%', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 8 }}>
-                <Ruby toks={s ? s.toks : readingTokens(ph![0], a.d, lex)} />
-                <div className="sm mu">{s ? s.de : ph![1]}</div>
-              </div>
-            )}
+            <div style={{ width: '100%' }}>
+              <ExampleList w={w} />
+            </div>
             {c?.last_review && !rep && (
               <div style={{ width: '100%', marginTop: 'auto' }}>
-                <Forget t={(now - +c.last_review) / DAY} S={c.stability} now={now} />
+                <Forget t={(now - +c.last_review) / DAY} S={c.stability} now={now} h={160} />
               </div>
             )}
-          </>
+          </div>
         )}
       </section>
       {step === 'ask' && (
@@ -310,26 +318,28 @@ function Card({
       )}
       {step === 'show' &&
         (rep ? (
-          <div className="row">
-            <button className="sec grow err" onClick={() => grade(1)}>
+          <div className="row dock">
+            <button className="sec grow g1" onClick={() => grade(1)}>
               Noch nicht
             </button>
-            <button className="main grow" onClick={() => grade(3)}>
+            <button className="main grow g4" onClick={() => grade(3)}>
               Gewusst
             </button>
           </div>
         ) : (
-          <div className="grades">
+          <div className="grades dock">
             {(['Nochmal', 'Schwer', 'Gut', 'Leicht'] as const).map((l, k) => (
               <button
                 key={l}
-                className={k === 0 ? 'err' : k === 2 ? 'lc' : ''}
+                className={`g${k + 1}`}
                 aria-keyshortcuts={String(k + 1)}
                 onClick={() => grade((k + 1) as 1 | 2 | 3 | 4)}
               >
                 <kbd>{k + 1}</kbd>
                 {l}
-                <small>{ivl[k]} d</small>
+                <small>
+                  {ivl[k]} {ivl[k] === 1 ? 'Tag' : 'Tage'}
+                </small>
               </button>
             ))}
           </div>

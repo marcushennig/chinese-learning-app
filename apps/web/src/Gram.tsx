@@ -380,7 +380,7 @@ function useState3() {
 function List({ ls, go, from }: { ls: Lesson[]; go: Go; from: View }) {
   const state = useState3()
   return (
-    <div>
+    <div className="list2">
       {ls.map((l) => {
         const s = state(l.id)
         return (
@@ -401,7 +401,7 @@ export function TopicView({ t: id, go }: { t: string; go: Go }) {
   const t = TOPICS.find((x) => x.id === id)!,
     ls = t.ids.map((g) => LESSONS.find((l) => l.id === g)!)
   return (
-    <main className="col">
+    <main className="col wide">
       <Head t={t.title} sub={t.sub} back={() => go({ v: 'gram' })} />
       {([1, 2, 3] as const).map((s) => {
         const q = ls.filter((l) => l.st === s)
@@ -439,7 +439,7 @@ export function GramView({ go }: { go: Go }) {
       : [],
     ok = LESSONS.filter((l) => state(l.id) === 'sitzt').length
   return (
-    <main className="col">
+    <main className="col wide">
       <Head t="Grammatik" sub={`${LESSONS.length} Lektionen in ${TOPICS.length} Themen, ${ok} sitzen`} />
       <label className="row field" style={{ background: 'var(--s2)', border: 0 }}>
         <span className="mu">

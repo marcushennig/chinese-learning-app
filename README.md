@@ -71,6 +71,8 @@ Richte im Portal unter „Kostenverwaltung“ ein Budget von 1 € mit Mail-Bena
 
 Die App ist online nur für eingeladene Microsoft-Konten zugänglich. Beim ersten Mal braucht jede Person Internet und muss ihren Einladungslink annehmen. Danach in der App unter „Einstellungen“ abmelden; für einen Kontowechsel mit dem anderen Microsoft-Konto wieder anmelden. Jede Person hat ihren eigenen Lernstand und Abgleich.
 
+**Profilbild:** Unter „Einstellungen → Profilbild“ wählt jede Person ein Tier oder ein eigenes Foto, unabhängig vom Bild des Microsoft-Kontos. Fotos werden auf dem Gerät zugeschnitten und verkleinert, ohne Aufnahmeort, und wie andere Einstellungen abgeglichen. „Bild entfernen“ blendet das Foto überall aus; frühere Bilder bleiben wie alle Einträge im Verlauf und in Sicherungsdateien.
+
 Weitere Personen lädst du im [Azure-Portal](https://portal.azure.com) bei der Static Web App unter **Settings → Role Management → Invite** ein: Provider **Microsoft Entra ID**, die E-Mail-Adresse des Microsoft-Kontos und Rolle `learner` eintragen. Den erzeugten Link selbst an die Person schicken. Hier lassen sich Rollen auch entziehen. Das Skript erstellt nur die erste Einladung; der Gratis-Tarif erlaubt bis zu 25 Nutzer mit eingeladenen Rollen.
 
 Die App kann nach erfolgreicher Anmeldung und vollständigem Laden auch offline mit dem zuletzt angemeldeten Konto genutzt werden. Änderungen werden bei der nächsten Verbindung gesichert. Läuft die Anmeldung ab, kannst du weiterlernen; die Startseite bittet dich dann, dich neu anzumelden. Eine entzogene Berechtigung wird erst online erkannt. Abmelden braucht eine Verbindung, damit auch die Microsoft-Sitzung beendet wird. Lokale Daten bleiben nach dem Abmelden auf dem Gerät; die Kontentrennung ist kein Schutz gegen andere Personen mit Zugriff auf dasselbe Browserprofil oder Gerät.
@@ -99,6 +101,7 @@ Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüss
 
 - **Vertippt?** Der Pfeil oben in der Lerneinheit nimmt die letzte Kartenantwort zurück.
 - **Karte pausieren:** nach dem Aufdecken oder in der Wortansicht. Unter „Einstellungen → Deine Korrekturen“ setzt du pausierte Wörter fort und machst „Falsch getrennt“ rückgängig.
+- **Wort suchen:** Die Lupe gibt es in jeder Ansicht, auch mitten in der Lerneinheit; am Computer auch mit `/` oder `Strg`/`Cmd`+`K`. Gesucht wird nach Zeichen, Pinyin oder Deutsch, auch außerhalb des HSK-Wortschatzes. „Lernen“ nimmt das Wort auf.
 - **Am Computer:** Enter deckt auf, `1` bis `4` bewertet, danach wählt `1` bis `3` die Fehlerart.
 - **Einstufung:** Jede Seite wird sofort gespeichert. Beim Wiederholen ändern sich nur Zeichen, die du neu bewertest. Echte Antworten zählen mehr als „kenne ich“.
 
@@ -172,10 +175,14 @@ Neue Fassung veröffentlichen: `bash infra/deploy.sh deine@mail.de --build` (bei
 
 Wörterbuch neu bauen (braucht `pip install pypinyin` und beide Quellen als Git-Klon):
 `python3 tools/import/build_dict.py <complete-hsk-vocabulary> <HanDeDict> apps/web/src/data/dict.json`
-`python3 tools/import/build_lex.py <HanDeDict> <makemeahanzi> apps/web`
+`python3 tools/import/build_lex.py <HanDeDict> apps/web`
+
+Zeichenerklärungen ändern: `tools/chars/hsk1.txt` bis `hsk4.txt`, `hsk5-9.txt` und die Namen in `bausteine.txt` bearbeiten, dann `python3 tools/chars/build.py <makemeahanzi> apps/web`. Bis HSK 4 sind die Texte einzeln geschrieben, wo „Bedeutung und Klang“ nicht reicht. Ab HSK 5 entstehen sie fast immer automatisch.
+
+Beispielsätze neu bauen: Exporte von [Tatoeba](https://tatoeba.org/de/downloads) laden (Liste in `tools/examples/pairs.py`), dann `python3 tools/examples/pairs.py <Exporte> pairs.tsv` und in `apps/web` `node ../../tools/examples/build.mjs <pairs.tsv>`. Eigene Sätze stehen in `tools/examples/eigene.txt` und gehen vor.
 
 Grammatik ändern: Texte in `tools/grammar/1.txt` bis `4.txt` bearbeiten, dann `python3 tools/grammar/build.py apps/web`.
 
 ## Quellen
 
-HSK-Liste: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). Englisch: CC-CEDICT (CC BY-SA). Deutsch: [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA), bereinigt und teilweise korrigiert. Zeichenbausteine: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL). Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht von Muttersprachlern geprüft.
+HSK-Liste: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). Englisch: CC-CEDICT (CC BY-SA). Deutsch: [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA), bereinigt und teilweise korrigiert. Zeichenbausteine: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL). Beispielsätze: [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), in vereinfachte Zeichen umgewandelt, Satznummern in `apps/web/public/examples.csv`. Zeichenerklärungen, eigene Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht von Muttersprachlern geprüft.

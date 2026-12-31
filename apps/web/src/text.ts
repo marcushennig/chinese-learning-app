@@ -90,8 +90,29 @@ export function look(z: string, d: Dict, lex?: Lex | null): Info {
   if (x) return { z, py: x.py.trim() ? tones(x.py) : fallback(), de: x.de, en: x.de, lv: 0 }
   return { z, py: fallback(), de: '', en: '', lv: 0 }
 }
+const NUM = /^[一二两三四五六七八九十几这那每半百千]+$|^多少$/
+/** Einzelne Zeichen mit mehreren Lesungen: die passende aus den Nachbarwörtern bestimmen. */
+export function fixPy(t: [string, string][]): [string, string][] {
+  return t.map(([z, py], i) => {
+    const a = t[i - 1]?.[0] ?? '',
+      b = t[i + 1]?.[0] ?? '',
+      word = !!t[i + 1]?.[1]
+    if (z === '只' && NUM.test(a)) return [z, 'zhī']
+    if (z === '地' && [...a].length > 1 && t[i - 1][1] && word && !/^[上下里面]/.test(b)) return [z, 'de']
+    if (
+      z === '得' &&
+      word &&
+      /^(我|你|他|她|您|我们|你们|他们|她们|咱们|就|还|都|也|可|总|必|又|只|人|一定)$/.test(a)
+    )
+      return [z, 'děi']
+    if (z === '还' && /^(我|你|他|她|书|钱|给|债)$/.test(b)) return [z, 'huán']
+    if (z === '长' && /^(得|出|成|满|大|高|胖)$/.test(b)) return [z, 'zhǎng']
+    if (z === '了' && /^(不|得)$/.test(a) && t[i - 2]?.[1]) return [z, 'liǎo']
+    return [z, py]
+  })
+}
 export function readingTokens(text: string, d: Dict, lex?: Lex | null): [string, string][] {
-  return segment(text, d, lex).map(({ t, w }) => [t, w ? look(t, d, lex).py.trim() || '?' : ''])
+  return fixPy(segment(text, d, lex).map(({ t, w }) => [t, w ? look(t, d, lex).py.trim() || '?' : '']))
 }
 /** Anteil der Wörter im Text, die sicher sitzen, und die verschiedenen neuen Wörter. */
 export function cover(toks: Tok[], st: St) {

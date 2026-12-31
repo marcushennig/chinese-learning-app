@@ -219,7 +219,8 @@ Eine installierbare Web-App auf Azure ist der Kern, weil sie auf iPhone und Comp
 | Wiederholung | ts-fsrs | FSRS als fertige TypeScript-Bibliothek |
 | Worttrennung | eigenes Verfahren mit Wörterbuch und Häufigkeiten | klein, gleiches Ergebnis in App und Erweiterung, Korrekturen wirken sofort |
 | Wörterbuch | CC-CEDICT, HanDeDict | 10.057 HSK-Wörter auf Deutsch und Englisch, dazu rund 107.000 weitere auf Deutsch |
-| Zeichenbausteine | Make Me a Hanzi | Zerlegung für Merkhilfen |
+| Beispielsätze | Tatoeba, dazu eigene | drei je Wort bis HSK 4, vom leichten zum schweren, darüber hinaus soweit vorhanden |
+| Zeichenbausteine | Make Me a Hanzi | Zerlegung, dazu eigene Erklärungen auf Deutsch |
 | Hosting | Azure Static Web Apps, Gratis-Tarif | HTTPS, Anmeldung und Veröffentlichung über GitHub inklusive |
 | Server | Azure Functions, Table Storage | Abgleich und KI-Anbindung, ohne feste Grundgebühr |
 | Webseiten lesen | Mozilla Readability | entfernt Menüs und Werbung |
@@ -308,7 +309,7 @@ Jedes Ereignis hat eine `id` (UUID), eine Zeit `t` und eine Art `k`. In Table St
 | `gram` | Grammatik geübt | Thema, richtig oder falsch, Zeit |
 | `mark` | Wort pausiert oder fortgesetzt, Familienwort oder Worttrennung zurückgenommen | Wort, Merkmal ja oder nein |
 | `undo` | Antwort zurückgenommen | ID des Ereignisses |
-| `set` | Einstellung geändert, auch die Button-Farbe | geänderter Wert |
+| `set` | Einstellung geändert, auch Button-Farbe und Profilbild | geänderter Wert |
 
 Bei Wörtern mit mehreren Lesungen, etwa 行 (xíng, háng), zeigt die App nur die häufigste.
 

@@ -21,12 +21,17 @@ export function Stats({ go }: { go: (v: View) => void }) {
     return (
       <main className="col">
         <Head t="Statistik" />
-        <p className="mu">Nach der Einstufung siehst du hier deinen Stand.</p>
+        <p className="mu">
+          Nach der Einstufung siehst du hier deinen Stand, deine Vergessenskurve und deine Problemzeichen.
+        </p>
+        <button className="main" onClick={() => go({ v: 'place' })}>
+          {a.st.rated.size ? 'Einstufung fortsetzen' : 'Einstufung starten'}
+        </button>
       </main>
     )
   const lvName = l.next === 7 ? '7–9' : String(l.next)
   return (
-    <main className="col">
+    <main className="col wide">
       <Head t="Statistik" sub={`${a.st.n} Antworten an ${a.st.days.size} Tagen`} />
       <div className="kpis">
         <div>
@@ -47,181 +52,186 @@ export function Stats({ go }: { go: (v: View) => void }) {
           <span>Antwortzeit (Median)</span>
         </div>
       </div>
-      <section className="card">
-        <div className="row" style={{ alignItems: 'flex-end' }}>
-          <span className="mono" style={{ fontSize: 60, lineHeight: 1, fontWeight: 500, letterSpacing: -3 }}>
-            {lvl(l.score)}
-          </span>
-          <span>
-            {l.L ? `HSK ${l.L} erreicht` : 'Auf dem Weg zu HSK 1'}
-            <span className="sm mu" style={{ display: 'block' }}>
-              {Math.round((l.score - l.L) * 100)} % des Wegs zu HSK {lvName}
+      <div className="masonry">
+        <section className="card">
+          <div className="row" style={{ alignItems: 'flex-end' }}>
+            <span
+              className="mono"
+              style={{ fontSize: 60, lineHeight: 1, fontWeight: 500, letterSpacing: -3 }}
+            >
+              {lvl(l.score)}
             </span>
-          </span>
-        </div>
-        <Steps l={l} />
-        {(
-          [
-            ['Zeichen', l.ch],
-            ['Wörter', l.wo],
-          ] as const
-        ).map(([n, q]) => (
-          <div key={n} className="stack" style={{ gap: 5 }}>
-            <div className="between">
-              <span>
-                {n}
-                {n === lim && <span className="sm lc"> bremst gerade</span>}
+            <span>
+              {l.L ? `HSK ${l.L} erreicht` : 'Auf dem Weg zu HSK 1'}
+              <span className="sm mu" style={{ display: 'block' }}>
+                {Math.round((l.score - l.L) * 100)} % des Wegs zu HSK {lvName}
               </span>
-              <span className="mono">{lvl(l.L + Math.min(q.p, 0.999))}</span>
-            </div>
-            <div className="bar">
-              <i style={{ width: `${q.p * 100}%` }} />
-            </div>
-            <span className="sm mu">
-              {Math.round(q.have)} von {Math.round(q.need)} nötigen aus HSK {lvName}
             </span>
           </div>
-        ))}
-      </section>
-      <section className="card">
-        <div>
-          <h2>
-            {fc.eta
-              ? `${etaText(l, fc, k)}, ± ${Math.max(1, Math.round(fc.eta.sig / k))} Tage`
-              : 'Zeit bis zur nächsten Stufe'}
-          </h2>
-          <p className="sm mu">
-            {fc.eta
-              ? `${Math.round(fc.eta.days / k)} Tage bei ${de(fc.eta.rate * k)} ± ${de(fc.eta.srate * k)} ${fc.eta.unit} am Tag`
-              : fc.readyDay
-                ? `Die App braucht 14 Tage Daten. Die Prognose erscheint am ${date(fc.readyDay * DAY)}.`
-                : 'Dein Stand wächst gerade nicht. Mit ein paar Lerntagen erscheint wieder eine Prognose.'}
-          </p>
-        </div>
-        <LevelChart
-          fc={fc.eta ? { ...fc, eta: { ...fc.eta, days: fc.eta.days / k, sig: fc.eta.sig / k } } : fc}
-          today={dayOf(Date.now())}
-          target={l.next}
-        />
-        {fc.eta && (
-          <>
-            <div className="sm mu">Wenn du täglich so lange lernst:</div>
-            <Seg
-              v={min}
-              set={setMin}
-              o={[
-                [15, '15 min'],
-                [25, '25 min'],
-                [40, '40 min'],
-              ]}
-            />
-          </>
-        )}
-      </section>
-      <section className="card">
-        <div>
-          <h2>Vergessenskurve</h2>
-          <p className="sm mu">Punkte: deine Quote mit 1σ. Linie: Modell des Lernalgorithmus.</p>
-        </div>
-        <Calib st={a.st} />
-      </section>
-      {tot > 0 && (
-        <section className="card">
-          <h2>Woran es scheitert</h2>
-          {(['m', 's', 'c'] as Err[])
-            .sort((x, y) => e[y] - e[x])
-            .map((x) => (
-              <div key={x} className="row">
-                <span style={{ width: 108 }}>{ERR[x]}</span>
-                <div className="bar e grow" style={{ height: 12 }}>
-                  <i style={{ width: `${(e[x] / Math.max(e.m, e.s, e.c)) * 100}%` }} />
-                </div>
-                <span className="mono sm" style={{ width: 44, textAlign: 'right' }}>
-                  {Math.round((e[x] / tot) * 100)} %
+          <Steps l={l} />
+          {(
+            [
+              ['Zeichen', l.ch],
+              ['Wörter', l.wo],
+            ] as const
+          ).map(([n, q]) => (
+            <div key={n} className="stack" style={{ gap: 5 }}>
+              <div className="between">
+                <span>
+                  {n}
+                  {n === lim && <span className="sm lc"> bremst gerade</span>}
                 </span>
+                <span className="mono">{lvl(l.L + Math.min(q.p, 0.999))}</span>
               </div>
-            ))}
+              <div className="bar">
+                <i style={{ width: `${q.p * 100}%` }} />
+              </div>
+              <span className="sm mu">
+                {Math.round(q.have)} von {Math.round(q.need)} nötigen aus HSK {lvName}
+              </span>
+            </div>
+          ))}
         </section>
-      )}
-      <section className="card">
-        <div>
-          <h2>Problemzeichen</h2>
-          <p className="sm mu">
-            {pr.length
-              ? 'Fehlerwert von 0 bis 1, n: Antworten'
-              : 'Keine. Ein Zeichen erscheint hier ab Fehlerwert 0,4 und vier Antworten.'}
-          </p>
-        </div>
-        {pr.length > 0 && (
-          <table>
-            <thead>
-              <tr>
-                <th>Zeichen</th>
-                <th>Fehlerart</th>
-                <th className="r">Wert</th>
-                <th className="r">n</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pr.slice(0, 15).map((p) => (
-                <tr key={p.z}>
-                  <td>
-                    <button
-                      className="hz"
-                      style={{ fontSize: 22, minHeight: 40 }}
-                      onClick={() => go({ v: 'word', z: p.z, from: { v: 'stats' } })}
-                    >
-                      {p.z}
-                    </button>{' '}
-                    <span className="sm mu">{a.d.charPy.get(p.z)}</span>
-                  </td>
-                  <td>{ERR[p.e]}</td>
-                  <td className="r mono">{de(p.v, 2)}</td>
-                  <td className="r mono">{p.n}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
-      {a.st.reads.length > 0 && (
         <section className="card">
           <div>
-            <h2>Lesen</h2>
+            <h2>
+              {fc.eta
+                ? `${etaText(l, fc, k)}, ± ${Math.max(1, Math.round(fc.eta.sig / k))} Tage`
+                : 'Zeit bis zur nächsten Stufe'}
+            </h2>
             <p className="sm mu">
-              {a.st.reads.length} Texte, {a.st.reads.reduce((q, x) => q + x.n, 0).toLocaleString('de-DE')}{' '}
-              Wörter. Anteil bekannter Wörter je Text:
+              {fc.eta
+                ? `${Math.round(fc.eta.days / k)} Tage bei ${de(fc.eta.rate * k)} ± ${de(fc.eta.srate * k)} ${fc.eta.unit} am Tag`
+                : fc.readyDay
+                  ? `Die App braucht 14 Tage Daten. Die Prognose erscheint am ${date(fc.readyDay * DAY)}.`
+                  : 'Dein Stand wächst gerade nicht. Mit ein paar Lerntagen erscheint wieder eine Prognose.'}
             </p>
           </div>
-          <div className="row" style={{ gap: 5, alignItems: 'flex-end', height: 90 }}>
-            {a.st.reads.slice(-14).map((x, i) => (
-              <span
-                key={i}
-                title={`${Math.round(x.kn * 100)} %`}
-                style={{
-                  flex: 1,
-                  height: `${Math.max(4, x.kn * 100)}%`,
-                  background: 'var(--acc)',
-                  borderRadius: 3,
-                }}
+          <LevelChart
+            fc={fc.eta ? { ...fc, eta: { ...fc.eta, days: fc.eta.days / k, sig: fc.eta.sig / k } } : fc}
+            today={dayOf(Date.now())}
+            target={l.next}
+          />
+          {fc.eta && (
+            <>
+              <div className="sm mu">Wenn du täglich so lange lernst:</div>
+              <Seg
+                v={min}
+                set={setMin}
+                o={[
+                  [15, '15 min'],
+                  [25, '25 min'],
+                  [40, '40 min'],
+                ]}
               />
-            ))}
-          </div>
-          <div className="between sm mu">
-            <span>früher</span>
-            <span className="mono">zuletzt {Math.round(a.st.reads.at(-1)!.kn * 100)} %</span>
-          </div>
+            </>
+          )}
         </section>
-      )}
-      {a.st.ms.length > 4 && (
         <section className="card">
           <div>
-            <h2>Antwortzeit</h2>
-            <p className="sm mu">Sekunden bis zum Aufdecken. Ab 8 s zählt eine Antwort als langsam.</p>
+            <h2>Vergessenskurve</h2>
+            <p className="sm mu">Punkte: deine Quote mit 1σ. Linie: Modell des Lernalgorithmus.</p>
           </div>
-          <Hist ms={a.st.ms} />
+          <Calib st={a.st} />
         </section>
-      )}
+        {tot > 0 && (
+          <section className="card">
+            <h2>Woran es scheitert</h2>
+            {(['m', 's', 'c'] as Err[])
+              .sort((x, y) => e[y] - e[x])
+              .map((x) => (
+                <div key={x} className="row">
+                  <span style={{ width: 108 }}>{ERR[x]}</span>
+                  <div className="bar e grow" style={{ height: 12 }}>
+                    <i style={{ width: `${(e[x] / Math.max(e.m, e.s, e.c)) * 100}%` }} />
+                  </div>
+                  <span className="mono sm" style={{ width: 44, textAlign: 'right' }}>
+                    {Math.round((e[x] / tot) * 100)} %
+                  </span>
+                </div>
+              ))}
+          </section>
+        )}
+        <section className="card">
+          <div>
+            <h2>Problemzeichen</h2>
+            <p className="sm mu">
+              {pr.length
+                ? 'Fehlerwert von 0 bis 1, n: Antworten'
+                : 'Keine. Ein Zeichen erscheint hier ab Fehlerwert 0,4 und vier Antworten.'}
+            </p>
+          </div>
+          {pr.length > 0 && (
+            <table>
+              <thead>
+                <tr>
+                  <th>Zeichen</th>
+                  <th>Fehlerart</th>
+                  <th className="r">Wert</th>
+                  <th className="r">n</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pr.slice(0, 15).map((p) => (
+                  <tr key={p.z}>
+                    <td>
+                      <button
+                        className="hz"
+                        style={{ fontSize: 22, minHeight: 40 }}
+                        onClick={() => go({ v: 'word', z: p.z, from: { v: 'stats' } })}
+                      >
+                        {p.z}
+                      </button>{' '}
+                      <span className="sm mu">{a.d.charPy.get(p.z)}</span>
+                    </td>
+                    <td>{ERR[p.e]}</td>
+                    <td className="r mono">{de(p.v, 2)}</td>
+                    <td className="r mono">{p.n}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+        {a.st.reads.length > 0 && (
+          <section className="card">
+            <div>
+              <h2>Lesen</h2>
+              <p className="sm mu">
+                {a.st.reads.length} Texte, {a.st.reads.reduce((q, x) => q + x.n, 0).toLocaleString('de-DE')}{' '}
+                Wörter. Anteil bekannter Wörter je Text:
+              </p>
+            </div>
+            <div className="row" style={{ gap: 5, alignItems: 'flex-end', height: 90 }}>
+              {a.st.reads.slice(-14).map((x, i) => (
+                <span
+                  key={i}
+                  title={`${Math.round(x.kn * 100)} %`}
+                  style={{
+                    flex: 1,
+                    height: `${Math.max(4, x.kn * 100)}%`,
+                    background: 'var(--acc)',
+                    borderRadius: 3,
+                  }}
+                />
+              ))}
+            </div>
+            <div className="between sm mu">
+              <span>früher</span>
+              <span className="mono">zuletzt {Math.round(a.st.reads.at(-1)!.kn * 100)} %</span>
+            </div>
+          </section>
+        )}
+        {a.st.ms.length > 4 && (
+          <section className="card">
+            <div>
+              <h2>Antwortzeit</h2>
+              <p className="sm mu">Sekunden bis zum Aufdecken. Ab 8 s zählt eine Antwort als langsam.</p>
+            </div>
+            <Hist ms={a.st.ms} />
+          </section>
+        )}
+      </div>
       <button className="sec" onClick={() => void exportCsv().catch(() => {})}>
         Alle Antworten als CSV
       </button>

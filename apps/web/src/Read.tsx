@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { explain, fromUrl, story } from './ai'
-import { joinPy, type Dict, type TextX } from './core'
+import { joinPy, type TextX } from './core'
 import { LESSONS, WORD } from './lessons'
 import { say, stop, useSpeech } from './speech'
 import { loadLex, log, saveSet, useApp, type NewEv } from './store'
@@ -17,24 +17,9 @@ import {
   type Cand,
   type Lex,
 } from './text'
-import { D, Head, I, mean, Ruby, Say, Seg, type Go, type View } from './ui'
+import { closing, D, Head, I, mean, Ruby, Say, Seg, type Go, type View, FindBtn } from './ui'
 
-let ready: Lex | null = null,
-  lines: Map<string, [string, string]> | null = null
-/** Kurzer Beispielsatz aus den Geschichten, in dem das Wort wirklich als Wort vorkommt. */
-export function storyLine(z: string, d: Dict) {
-  if (!lines) {
-    lines = new Map()
-    for (const s of STORIES)
-      s.zh.forEach((l, i) => {
-        if (l.length <= 26)
-          for (const t of segment(l, d, ready))
-            if (t.w && (!lines!.has(t.t) || l.length < lines!.get(t.t)![0].length))
-              lines!.set(t.t, [l, s.de[i]])
-      })
-  }
-  return lines.get(z)
-}
+let ready: Lex | null = null
 export function useLex() {
   const [lex, set] = useState<Lex | null>(ready),
     [err, setErr] = useState('')
@@ -154,7 +139,7 @@ export function ReadView({ go }: { go: Go }) {
       })
     })
   return (
-    <main className="col">
+    <main className="col wide">
       <Head
         t="Lesen"
         sub={a.st.reads.length ? `${a.st.reads.length} Texte gelesen` : 'Texte passend zu deinem Wortschatz'}
@@ -244,7 +229,7 @@ export function ReadView({ go }: { go: Go }) {
       <button className="note" style={{ textAlign: 'left' }} onClick={() => go({ v: 'family' })}>
         Familienwörter aus Chats oder Aufnahmen übernehmen
       </button>
-      <div>
+      <div className="list2">
         {rows.map(({ t, c }) => (
           <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}>
             <span className="grow">
@@ -373,20 +358,22 @@ export function Reader({
             <p className={a.set.pin === 'off' ? 'np' : ''}>
               {l.map((k, i) => {
                 const id = n + i
-                if (!k.w) return <span key={i}>{k.t}</span>
+                if (!k.w) return <span key={i}>{l[i - 1]?.w ? k.t.slice(closing(k.t).length) : k.t}</span>
                 const s = status(a.st, k.t),
                   py = a.set.pin === 'all' || (a.set.pin === 'new' && s !== 'known')
                 return (
-                  <button
-                    key={i}
-                    className={`w ${s} ${sel?.i === id ? 'on' : ''}`}
-                    onClick={() => setSel(sel?.i === id ? null : { z: k.t, i: id })}
-                  >
-                    <ruby>
-                      {k.t}
-                      {py && <rt>{joinPy(look(k.t, a.d, lex).py)}</rt>}
-                    </ruby>
-                  </button>
+                  <span className="nb" key={i}>
+                    <button
+                      className={`w ${s} ${sel?.i === id ? 'on' : ''}`}
+                      onClick={() => setSel(sel?.i === id ? null : { z: k.t, i: id })}
+                    >
+                      <ruby>
+                        {k.t}
+                        {py && <rt>{joinPy(look(k.t, a.d, lex).py)}</rt>}
+                      </ruby>
+                    </button>
+                    {l[i + 1] && !l[i + 1].w && closing(l[i + 1].t)}
+                  </span>
                 )
               })}
               {void (n += l.length + 1)}
@@ -503,6 +490,7 @@ export function TextView({ x, from, go }: { x: string; from: View; go: Go }) {
           <I d={D.back} />
         </button>
         <span className="grow" />
+        <FindBtn />
         {t &&
           (ask ? (
             <>

@@ -38,4 +38,4 @@ export const valid = (e) =>
   SHAPE[e.k](e) &&
   e.id.length <= 64 &&
   !/[/\\?#]/.test(e.id) &&
-  JSON.stringify(e).length < (e.k === 'text' ? 28000 : 2000)
+  JSON.stringify(e).length < (e.k === 'text' || e.k === 'set' ? 28000 : 2000) // set: auch ein kleines Profilfoto

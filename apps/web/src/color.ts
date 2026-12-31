@@ -39,6 +39,17 @@ export function accent(h: string, dark: boolean) {
   }
   return to
 }
+/** Vier Stufen der gewählten Farbe für die Bewertung: hell = nicht gewusst, dunkel = gut gewusst. */
+export const shades = (h: string) => {
+  // Fast weiß oder fast schwarz: etwas zur Mitte rücken, sonst fallen Stufen zusammen
+  const c =
+    contrast(h, '#FFFFFF') < 1.3
+      ? mix(h, '#000000', 0.2)
+      : contrast(h, '#000000') < 1.5
+        ? mix(h, '#FFFFFF', 0.25)
+        : h
+  return [mix(c, '#FFFFFF', 0.7), mix(c, '#FFFFFF', 0.35), c, mix(c, '#000000', 0.5)]
+}
 export const COLORS: [string, string][] = [
   ['#F2B84B', 'Bernstein'],
   ['#FF8A65', 'Koralle'],

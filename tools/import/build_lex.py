@@ -1,7 +1,7 @@
-"""Baut public/lex.csv (großes Nachschlagewerk für den Leser) und src/data/parts.json (Zeichenbausteine).
-Aufruf: python3 build_lex.py <HanDeDict> <makemeahanzi> <apps/web>"""
+"""Baut public/lex.csv (großes Nachschlagewerk für den Leser).
+Aufruf: python3 build_lex.py <HanDeDict> <apps/web>"""
 import json, re, sys
-hdd, mmah, web = sys.argv[1:4]
+hdd, web = sys.argv[1:3]
 import importlib.util, os
 hsk = {w[0] for w in json.load(open(f'{web}/src/data/dict.json'))['words']}
 
@@ -35,12 +35,4 @@ lex |= {'没': ('mei2', 'nicht (Vergangenes); nicht haben'), '回家': ('hui2 ji
         '德语': ('De2 yu3', 'Deutsch (Sprache)'), '上海': ('Shang4 hai3', 'Shanghai'), '孩子们': ('hai2 zi5 men5', 'die Kinder'), '开门': ('kai1 men2', 'die Tür öffnen; geöffnet haben'), '脸上': ('lian3 shang5', 'im Gesicht')}
 with open(f'{web}/public/lex.csv', 'w', encoding='utf-8') as f:
     for z, (p, g) in sorted(lex.items()): f.write(f'{z}\t{p}\t{g}\n')
-chars = {c for w in hsk for c in w}; parts = {}
-for l in open(f'{mmah}/dictionary.txt', encoding='utf-8'):
-    e = json.loads(l); c = e['character']
-    if c not in chars: continue
-    et = e.get('etymology') or {}; dec = [x for x in e.get('decomposition', '') if '\u2e80' <= x <= '\u9fff' and not '\u2ff0' <= x <= '\u2fff' and x != c]
-    if et.get('type') == 'pictophonetic' and et.get('phonetic') and et.get('semantic') and et['phonetic'] != et['semantic']: parts[c] = [et['phonetic'], et['semantic']]
-    elif len(dec) > 1: parts[c] = ['', ''.join(dec[:4])]
-json.dump(parts, open(f'{web}/src/data/parts.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(lex), 'Zusatzwörter,', len(parts), 'Zeichen mit Bausteinen')
+print(len(lex), 'Zusatzwörter')

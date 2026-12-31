@@ -1,5 +1,6 @@
 // Lernlogik ohne Oberfläche. Einzige Quelle ist die Liste der Ereignisse,
 // daraus wird jeder Stand (Karten, Zeichenprofile, HSK) neu berechnet.
+import { isAvatar } from './avatar'
 import { fsrs, createEmptyCard, State, type Card, type Grade } from 'ts-fsrs'
 
 export const DAY = 86400000
@@ -275,6 +276,7 @@ export function cleanSet(v: Partial<Settings>): Partial<Settings> {
   if (typeof v.en === 'boolean') o.en = v.en
   if (typeof v.btn === 'string') o.btn = v.btn
   if (['all', 'new', 'off'].includes(v.pin!)) o.pin = v.pin
+  if (isAvatar(v.ava)) o.ava = v.ava
   return o
 }
 const toggle = (s: Set<string>, z: string, on?: boolean) => {
@@ -504,6 +506,7 @@ export type Settings = {
   en: boolean
   btn: string
   pin: 'all' | 'new' | 'off'
+  ava: string // Profilbild, siehe avatar.ts
 }
 export const defaults: Settings = {
   minutes: 25,
@@ -512,6 +515,7 @@ export const defaults: Settings = {
   en: false,
   btn: '#F2B84B',
   pin: 'new',
+  ava: '',
 }
 
 export function problems(st: St) {

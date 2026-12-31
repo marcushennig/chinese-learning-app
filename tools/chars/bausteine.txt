@@ -1,0 +1,512 @@
+# Deutsche Namen der Bausteine. Was hier fehlt, bekommt die Bedeutung aus dem Wörterbuch oder nur die Aussprache.
+扌 Hand
+氵 Wasser
+木 Baum, Holz
+亻 Mensch
+艹 Gras, Pflanze
+讠 Sprache
+⺼ Fleisch, Körper
+纟 Seide, Faden
+辶 gehen
+忄 Herz, Gefühl
+贝 Muschel, Geld
+宀 Dach, Haus
+# 阝 bedeutet links Hügel, rechts Siedlung. Das Skript erkennt die Seite.
+⻖ Hügel
+⻏ Siedlung
+禾 Getreide
+钅 Metall
+刂 Messer
+目 Auge
+⺮ Bambus
+石 Stein
+攵 schlagen, handeln
+王 Jade, auch König
+疒 Krankheit
+巾 Tuch
+冖 Decke
+虫 Insekt, Kriechtier
+彳 Schritt
+犭 Tier, Hund
+尸 Körper, Dach
+丶 Punkt
+亠 Deckel
+工 Arbeit, Werkzeug
+隹 kurzschwänziger Vogel
+冫 Eis
+穴 Höhle, Loch
+丷 zwei Punkte
+饣 Essen
+丨 senkrechter Strich
+彐 Hand
+酉 Weinkrug
+厶 privat
+丿 schräger Strich
+灬 Feuer
+囗 Umrandung
+戈 Hellebarde, Waffe
+匕 Löffel, Mensch
+冂 Rahmen
+艮 still, hart
+衣 Kleidung
+耳 Ohr
+殳 schlagen
+夂 gehen, Fuß
+衤 Kleidung
+礻 Altar, Geist
+犬 Hund
+皿 Schale
+肖 ähneln
+矢 Pfeil
+儿 Beine
+廾 zwei Hände
+舌 Zunge
+卜 wahrsagen
+彡 Haare, feine Striche
+乂 Kreuz
+圭 Jadetafel
+辛 scharf, bitter
+莫 nicht
+夕 Abend
+巴 festkleben
+糸 Seide, Faden
+勹 umhüllen
+舟 Boot
+佥 alle
+乚 Haken
+羽 Feder
+丬 Holzhälfte
+罒 Netz
+旦 Morgenröte
+昔 früher
+⺈ gebeugter Mensch
+士 Gelehrter
+林 Wald
+甬 Weg
+疋 Fuß
+亡 fliehen, untergehen
+卩 kniender Mensch
+示 Altar, zeigen
+革 Leder
+尧 Name eines alten Kaisers
+夫 Mann
+歹 Knochenrest, Tod
+幺 winzig
+仓 Speicher
+勺 Löffel
+乍 plötzlich
+主 Herr
+曷 warum
+尤 besonders
+⺌ klein
+⺍ kleine Striche, oft für Hände
+谷 Tal
+予 geben
+兄 älterer Bruder
+虍 Tiger
+韦 weiches Leder
+爫 Hand von oben
+弟 jüngerer Bruder
+夬 zerteilen
+匚 Kasten
+父 Vater
+凵 Grube
+⺊ wahrsagen
+言 sprechen
+监 überwachen
+屯 lagern
+聿 Pinsel
+今 jetzt
+川 Fluss
+身 Körper
+㔾 kniender Mensch
+寿 langes Leben
+覀 Deckel, Westen
+耂 alt
+相 betrachten
+豕 Schwein
+乞 betteln
+丂 Atem
+执 festhalten
+召 herbeirufen
+曼 lang
+夭 gebeugt, jung
+戊 Axt
+甘 süß
+易 wechseln
+失 verlieren
+兆 Vorzeichen
+介 zwischen
+冈 Bergrücken
+豆 Bohne, Opfergefäß
+卑 niedrig
+廿 zwanzig
+丘 Hügel
+缶 Tongefäß
+炎 Flamme
+尢 lahm
+军 Heer
+尔 du
+具 Gerät
+壴 Trommel
+丩 verschlungen
+昌 blühen, gedeihen
+司 leiten
+冬 Winter
+象 Elefant
+廷 Hof des Kaisers
+氏 Sippe
+刍 Heu
+柬 auswählen
+君 Fürst
+弋 Wurfpfeil
+骨 Knochen
+丈 Längenmaß
+叔 Onkel
+亥 zwölfter Erdzweig
+己 selbst
+巳 sechster Erdzweig, Schlange
+果 Frucht
+京 Hauptstadt, Anhöhe
+音 Klang
+且 Ahnentafel
+又 rechte Hand, wieder
+寸 Zoll, Hand
+口 Mund
+日 Sonne, Tag
+月 Mond, auch Fleisch
+土 Erde
+女 Frau
+子 Kind
+心 Herz
+火 Feuer
+水 Wasser
+田 Feld
+力 Kraft, Pflug
+刀 Messer
+斤 Axt
+山 Berg
+米 Reis
+竹 Bambus
+手 Hand
+足 Fuß
+走 laufen
+车 Wagen
+马 Pferd
+牛 Rind
+羊 Schaf
+鱼 Fisch
+鸟 Vogel
+雨 Regen
+页 Kopf
+门 Tor
+见 sehen
+欠 offener Mund, gähnen
+广 Gebäude
+厂 Hang, Klippe
+户 Tür
+方 Quadrat, Richtung
+弓 Bogen
+毛 Haar
+皮 Haut
+瓦 Ziegel, Ton
+瓜 Melone
+白 weiß
+自 Nase, selbst
+立 stehen
+止 Fuß, anhalten
+正 richtig
+大 großer Mensch
+小 klein
+人 Mensch
+八 teilen, acht
+十 zehn
+一 Eins, waagerechter Strich
+二 zwei
+七 sieben
+千 tausend
+几 kleiner Tisch
+尚 noch, hoch
+至 ankommen
+里 Dorf, innen
+行 Straße, gehen
+舛 zwei Füße
+角 Horn
+爪 Klaue
+青 grün, blau
+生 wachsen
+占 besetzen
+者 derjenige
+古 alt
+可 können
+中 Mitte
+也 auch
+云 Wolke
+不 nicht
+文 Schrift, Muster
+兑 tauschen
+禸 Tierspur
+斿 flatternde Fahne
+亍 kleiner Schritt
+曰 sagen
+而 Bart, und
+戉 Streitaxt
+妾 Nebenfrau
+叚 borgen
+冏 hell
+贯 durchziehen
+厄 Not
+舍 Hütte, loslassen
+斗 Schöpfmaß
+牙 Zahn
+玉 Jade
+兵 Soldat
+首 Kopf
+垂 herabhängen
+射 schießen
+景 Licht, Aussicht
+丁 Nagel
+乛 Haken
+頁 Kopf
+臼 Mörser
+釆 unterscheiden
+豸 Raubtier
+廴 weit gehen
+鬲 Kochkessel
+癶 zwei Füße
+氺 Wasser
+臣 Diener, Auge
+矛 Speer
+鼠 Maus
+黍 Hirse
+鼓 Trommel
+髟 langes Haar
+攴 schlagen
+巛 Fluss
+耒 Pflug
+赤 rot
+非 nicht, Flügel
+面 Gesicht
+飞 fliegen
+食 Essen
+龙 Drache
+
+# Namen, bei denen das Wörterbuch als Baustein in die Irre führt
+乙 Haken
+业 Arbeit
+分 teilen
+本 Wurzel
+夹 klemmen
+则 Regel
+呆 dumm
+卷 rollen
+直 gerade
+故 Ursache
+天 Himmel
+元 Ursprung
+令 Befehl
+任 Auftrag
+干 Stange, trocken
+册 Buch
+包 einhüllen
+齐 gleichmäßig
+录 aufzeichnen
+乘 aufsteigen
+反 umdrehen
+孔 Loch
+区 Bereich
+未 noch nicht
+次 Mal, Reihenfolge
+合 zusammenpassen
+向 Richtung
+那 jener
+折 brechen
+肯 bereit sein
+拉 ziehen
+臭 stinken
+麻 Hanf
+属 gehören
+朝 Morgen, Dynastie
+才 Anlage, Talent
+队 Truppe
+平 eben
+夸 prahlen
+或 oder
+其 jenes
+竟 zu Ende
+野 Wildnis
+虚 leer
+亏 Verlust
+取 nehmen
+昏 Dämmerung
+家 Haus, Familie
+各 jeder
+宗 Ahnentempel
+冒 hervordringen
+发 aussenden
+玄 dunkel, tief
+单 einzeln
+采 pflücken
+章 Abschnitt
+卸 abladen
+系 verbinden
+凶 Unheil
+串 aufreihen
+县 Kreis
+征 Feldzug
+鬼 Geist
+兹 dies
+感 fühlen
+解 zerlegen
+赖 sich stützen auf
+丑 zweiter Erdzweig, hässlich
+了 beendet
+支 stützen, Zweig
+无 ohne
+甲 Panzer
+安 Ruhe
+困 eingesperrt
+受 empfangen
+苗 Keimling
+散 zerstreuen
+番 Mal, fremd
+敬 achten
+求 bitten
+享 genießen
+蒙 bedecken
+勾 Haken
+丙 dritter Himmelsstamm
+市 Markt
+戒 sich hüten
+气 Luft, Dampf
+告 mitteilen
+度 Maß
+巷 Gasse
+弯 krumm
+显 zeigen
+贱 billig
+票 leichter Zettel
+替 ersetzen
+考 prüfen
+匹 Stoffbahn
+焦 angebrannt
+周 rundherum
+急 eilig
+间 Zwischenraum
+逢 begegnen
+族 Stamm
+造 herstellen
+充 füllen
+井 Brunnen
+堂 Halle
+存 aufbewahren
+约 verabreden
+连 verbinden
+产 hervorbringen
+磨 reiben
+壮 kräftig
+式 Form
+延 verlängern
+朵 Blüte
+双 Paar
+名 Name
+段 Abschnitt
+秃 kahl
+妥 passend
+香 duften
+重 schwer
+肉 Fleisch
+离 sich trennen
+活 lebendig
+為 tun
+为 tun
+以 mit, mittels
+此 dieses
+加 hinzufügen
+五 fünf
+用 benutzen
+更 ändern
+害 schaden
+只 nur
+要 wollen
+列 aufreihen
+关 schließen
+原 Ursprung
+克 bewältigen
+另 anderer
+黑 schwarz
+荒 öde
+付 übergeben
+交 kreuzen
+因 Grund
+太 zu sehr
+会 zusammenkommen
+比 vergleichen
+尺 Fuß (Längenmaß)
+出 herauskommen
+由 aus, von
+免 entgehen
+办 erledigen
+建 errichten
+曾 einst
+曲 krumm
+世 Generation
+思 denken
+齿 Zahn
+申 Blitz, sich ausdehnen
+民 Volk
+丰 üppig
+乐 Musik, Freude
+亚 zweiter
+兔 Hase
+兴 aufsteigen
+刃 Klinge
+匈 Brust
+友 Freund
+吉 Glück
+吾 ich
+哥 älterer Bruder
+圣 heilig
+夷 Fremder
+奇 seltsam
+奴 Sklave
+委 anvertrauen
+孝 Achtung vor den Eltern
+宜 passend
+居 wohnen
+董 leiten
+责 Pflicht
+邦 Land
+阿 Vorsilbe
+永 ewig
+异 anders
+異 anders
+並 nebeneinander
+乑 drei Menschen
+吏 Beamter
+酋 alter Wein
+镸 lang
+旡 Mensch, der sich abwendet
+皃 Gesicht
+玨 zwei Jadestücke
+戋 klein, wenig
+仑 geordnet
+乔 hoch
+畐 volles Gefäß
+宛 gebogen
+般 Art, Sorte
+羔 Lamm
+昭 hell
+旨 Absicht
+唐 Tang-Dynastie
+肀 Hand mit Pinsel
+⺗ Herz
+⺷ Schaf
+⺳ Netz
+⺀ zwei Punkte
+敕 Befehl
+戎 Waffen
+凡 alle, gewöhnlich
+金 Metall
+辰 fünfter Erdzweig
+龶 Dorn

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { accent, COLORS, contrast, ink } from './color'
+import { accent, COLORS, contrast, ink, shades } from './color'
 import { DAY, extend, gramDue, makeDict, queue, defaults, replay, type Ev } from './core'
 import { sample } from './demo'
 import { LESSONS, rich, toks, TOPICS, WORD } from './lessons'
@@ -196,6 +196,11 @@ test('Buttons bleiben in jeder Farbe lesbar', () => {
     '#808000',
   ]) {
     expect(contrast(h, ink(h)), h).toBeGreaterThan(4.4)
+    const g = shades(h)
+    g.forEach((c, k) => {
+      expect(contrast(c, ink(c)), `${h} Stufe ${k + 1}`).toBeGreaterThan(4.4)
+      if (k) expect(contrast(c, '#000000'), `${h} Stufe ${k + 1}`).toBeLessThan(contrast(g[k - 1], '#000000'))
+    })
     expect(contrast(accent(h, true), '#192227')).toBeGreaterThan(4.5)
     expect(contrast(accent(h, false), '#F3F6F6')).toBeGreaterThan(4.5)
   }

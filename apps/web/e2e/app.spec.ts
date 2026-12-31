@@ -109,3 +109,185 @@ test('Grammatik, Lesen und Statistik lassen sich öffnen', async ({ page }) => {
   await expect(page.getByText('1 Texte gelesen')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('Erklärung aus Bausteinen erscheint auf Karte und Zeichenseite', async ({ page }) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Jetzt lernen' }).click()
+  await expect(page.locator('.root')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  await expect(page.locator('.root').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Beenden' }).click()
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByLabel('Wörterbuch durchsuchen').fill('好')
+  await page.locator('.item').first().click()
+  await expect(heading(page, 'So ist es aufgebaut')).toBeVisible()
+  await page.getByRole('button', { name: /子.*Kind/ }).click()
+  await expect(page.getByText('Ein Kind mit großem Kopf und ausgestreckten Armen.')).toBeVisible()
+})
+
+test('Karte zeigt drei Beispiele, Wörter darin erklären sich im kleinen Fenster', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Jetzt lernen' }).click()
+  await expect(page.locator('.exs')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  await expect(page.locator('.exs li')).toHaveCount(3)
+  await expect(page.getByRole('button', { name: /Gut/ })).toBeInViewport({ ratio: 1 })
+  const words = page.locator('.exs .tok'),
+    tip = page.getByRole('tooltip')
+  await expect(tip).toHaveCount(0)
+  if (isMobile) await words.first().tap()
+  else await words.first().hover()
+  await expect(tip).toBeVisible()
+  await expect(tip).toContainText((await words.first().locator('[data-c]').allInnerTexts()).join(''))
+  await expect(tip).toContainText(/[a-zäöü]{2,}/)
+  const b = (await tip.boundingBox())!,
+    v = page.viewportSize()!
+  expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= v.width && b.y + b.height <= v.height).toBe(true)
+  if (isMobile) await words.first().tap()
+  else await page.mouse.move(2, 2)
+  await expect(tip).toHaveCount(0)
+})
+
+test('Kurve zeigt Schrift in normaler Größe und schneidet nichts ab', async ({ page }) => {
+  await open(page, [...placed, { id: 'r', t: Date.now() - 60000, k: 'rev', z: '树', g: 3, ms: 900 }])
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByLabel('Wörterbuch durchsuchen').fill('树')
+  await page.locator('.item').first().click()
+  const svg = page.locator('svg.ch')
+  await expect(svg).toBeVisible()
+  const bad = await svg.evaluate((el) => {
+    const o = el.getBoundingClientRect(),
+      t = [...el.querySelectorAll('text')].map((x) => ({ s: x.textContent, b: x.getBoundingClientRect() })),
+      out = t.filter(({ b }) => b.left < o.left - 1 || b.right > o.right + 1 || b.top < o.top - 1 || b.bottom > o.bottom + 1 || b.height > 22) // prettier-ignore
+    const hit = t.filter(
+      (x, i) =>
+      t.some((y, k) => k > i && x.b.left < y.b.right && y.b.left < x.b.right && x.b.top < y.b.bottom - 3 && y.b.top < x.b.bottom - 3), // prettier-ignore
+    )
+    return [...out, ...hit].map((x) => x.s)
+  })
+  expect(bad).toEqual([])
+})
+
+test('jede Ansicht passt in die Breite, Menü am Computer links und am Handy unten', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page, placed)
+  const menu = page.getByRole('navigation', { name: 'Hauptmenü' })
+  for (const name of ['Lesen', 'Wörter', 'Grammatik', 'Statistik', 'Heute']) {
+    await menu.getByRole('button', { name, exact: true }).click()
+    await expect(page.locator('main')).toBeVisible()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      name,
+    ).toBeLessThanOrEqual(0)
+  }
+  const b = (await menu.boundingBox())!,
+    v = page.viewportSize()!
+  if (isMobile) expect(b.y + b.height).toBeCloseTo(v.height, 0)
+  else expect([b.x, b.width < 300, b.height]).toEqual([0, true, v.height])
+})
+
+test('Wörter lassen sich nach HSK-Stufe durchsehen', async ({ page }) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByRole('button', { name: 'HSK 3', exact: true }).click()
+  await expect(page.getByText('487 Wörter')).toBeVisible()
+  await expect(page.locator('.item')).toHaveCount(60)
+  await page.getByRole('button', { name: 'Mehr anzeigen' }).click()
+  await expect(page.locator('.item')).toHaveCount(120)
+  await page.locator('.item').nth(3).click()
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await expect(page.locator('.item')).toHaveCount(120)
+})
+
+test('Wortsuche geht mitten in der Lerneinheit und lässt die Karte stehen', async ({ page, isMobile }) => {
+  const s = await open(page, placed)
+  await page.getByRole('button', { name: 'Jetzt lernen' }).click()
+  const word = page.locator('.big'),
+    first = await word.innerText(),
+    dlg = page.getByRole('dialog', { name: 'Wortsuche' })
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  await page.getByRole('button', { name: 'Wort suchen' }).click()
+  await expect(dlg.getByLabel('Wort suchen')).toBeFocused()
+  // nicht im HSK-Wortschatz
+  await dlg.getByLabel('Wort suchen').fill('Schnabeltier')
+  await dlg.getByRole('button', { name: /鸭嘴兽/ }).click()
+  await page.keyboard.press('3') // bewertet nicht die Karte darunter
+  await expect(dlg.getByRole('button', { name: 'Mehr', exact: true })).toHaveCount(0)
+  await dlg.getByRole('button', { name: 'Lernen', exact: true }).click()
+  await expect(dlg.getByRole('button', { name: 'Wird gelernt' })).toBeDisabled()
+  if (isMobile) await page.goBack()
+  else await page.keyboard.press('Escape')
+  await expect(dlg).toHaveCount(0)
+  await expect(word).toHaveText(first)
+  await expect(page.getByRole('button', { name: /Gut/ })).toBeVisible()
+  await expect
+    .poll(() => s.got.filter((e) => e.k === 'add'), { timeout: 12000 })
+    .toMatchObject([{ z: '鸭嘴兽', de: 'Schnabeltier' }])
+  expect(s.got.filter((e) => e.k === 'rev')).toEqual([])
+})
+
+test('Wortsuche ist in jeder Ansicht da und führt zur Wortseite und zurück', async ({ page, isMobile }) => {
+  await open(page, placed)
+  const menu = page.getByRole('navigation', { name: 'Hauptmenü' }),
+    dlg = page.getByRole('dialog', { name: 'Wortsuche' })
+  for (const name of ['Heute', 'Lesen', 'Grammatik', 'Statistik']) {
+    await menu.getByRole('button', { name, exact: true }).click()
+    if (isMobile) await page.getByRole('button', { name: 'Wort suchen' }).click()
+    else await page.keyboard.press('/')
+    await expect(dlg).toBeVisible()
+    await dlg.getByRole('button', { name: 'Suche schließen' }).click()
+    await expect(dlg).toHaveCount(0)
+  }
+  await page.keyboard.press('Control+k')
+  await dlg.getByLabel('Wort suchen').fill('yinhang')
+  await dlg.getByRole('button', { name: /银行/ }).first().click()
+  await dlg.getByRole('button', { name: 'Mehr', exact: true }).click()
+  await expect(heading(page, '银行')).toBeVisible()
+  await expect(dlg).toHaveCount(0)
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await expect(heading(page, 'Statistik')).toBeVisible()
+})
+
+test('Profilbild: Tier oder eigenes Foto, bleibt nach dem Neuladen', async ({ page }) => {
+  const s = await open(page, placed)
+  const pics = () => s.got.filter((e) => e.k === 'set').map((e) => (e.v as { ava: string }).ava.slice(0, 22))
+  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await page.getByRole('button', { name: 'Panda' }).click()
+  await expect(page.getByRole('button', { name: 'Panda' })).toHaveAttribute('aria-pressed', 'true')
+  // großes Foto mit viel Rauschen: der ungünstigste Fall für die Dateigröße
+  const png = await page.evaluate(() => {
+    const c = document.createElement('canvas')
+    c.width = 900
+    c.height = 1200
+    const g = c.getContext('2d')!,
+      d = g.createImageData(900, 1200)
+    for (let i = 0; i < d.data.length; i++) d.data[i] = i % 4 === 3 ? 255 : Math.random() * 255
+    g.putImageData(d, 0, 0)
+    return c.toDataURL('image/png').split(',')[1]
+  })
+  await page
+    .getByLabel('Foto wählen')
+    .setInputFiles({ name: 'ich.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') })
+  await page.getByLabel('Vergrößern').fill('2')
+  await page.getByRole('button', { name: 'Übernehmen' }).click()
+  const pic = page.locator('.avabig img')
+  await expect(pic).toBeVisible()
+  const src = (await pic.getAttribute('src'))!
+  expect(src.length).toBeLessThanOrEqual(24000)
+  await expect.poll(pics, { timeout: 12000 }).toEqual(['🐼', 'data:image/jpeg;base64'])
+  await page.reload()
+  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await expect(pic).toHaveAttribute('src', src)
+  // keine Bilddatei
+  await page
+    .getByLabel('Foto wählen')
+    .setInputFiles({ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('x') })
+  await expect(page.getByRole('alert')).toContainText('lässt sich nicht öffnen')
+  await page.getByRole('button', { name: 'Bild entfernen' }).click()
+  await expect(pic).toHaveCount(0)
+})

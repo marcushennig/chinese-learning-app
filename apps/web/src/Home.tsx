@@ -3,6 +3,7 @@ import { Backup } from './Backup'
 import { charRecall, dayOf, problems, queue } from './core'
 import { useSuggest } from './Gram'
 import { etaText, Steps, useLevel } from './level'
+import { Avatar } from './Profile'
 import { allTexts, useLex } from './Read'
 import { DEMO, loadSample, log, useApp } from './store'
 import { cover, segment } from './text'
@@ -57,12 +58,12 @@ export function Home({ go }: { go: Go }) {
           t="Willkommen"
           right={
             <button
-              className="ico mu"
+              className="ico mu narrow-only"
               style={{ marginRight: -10 }}
               aria-label="Einstellungen"
               onClick={() => go({ v: 'more' })}
             >
-              <I d={D.cog} />
+              <Avatar s={34} icon={D.cog} />
             </button>
           }
         />
@@ -88,90 +89,96 @@ export function Home({ go }: { go: Go }) {
       </main>
     )
   return (
-    <main className="col">
+    <main className="col wide">
       <Head
         t="Heute"
         sub={new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}
         right={
           <button
-            className="ico mu"
+            className="ico mu narrow-only"
             style={{ marginRight: -10 }}
             aria-label="Einstellungen"
             onClick={() => go({ v: 'more' })}
           >
-            <I d={D.cog} />
+            <Avatar s={34} icon={D.cog} />
           </button>
         }
       />
-      <section className="card">
-        <div className="between">
-          <h2>Deine Lerneinheit</h2>
-          <span className="mono sm mu">{a.set.minutes} min</span>
+      <div className="cols">
+        <div className="colstack">
+          <section className="card">
+            <div className="between">
+              <h2>Deine Lerneinheit</h2>
+              <span className="mono sm mu">{a.set.minutes} min</span>
+            </div>
+            <Row
+              z="认"
+              py="rèn"
+              t="Erkennen"
+              s={`${q.cards.length} Wörter${q.neu ? `, davon ${q.neu} neu` : ''}${q.due > q.cards.length - q.neu ? `. ${q.due - q.cards.length + q.neu} weitere warten` : ''}`}
+            />
+            <Row
+              z={gram ? '语' : '听'}
+              py={gram ? 'yǔ' : 'tīng'}
+              t={gram ? 'Grammatik' : 'Tippen nach Gehör'}
+              s={gram ? (a.st.gram.has(gram) ? 'Wiederholung' : 'Neue Lektion') : `${q.sents.length} Sätze`}
+            />
+            {pick && (
+              <Row
+                z="读"
+                py="dú"
+                t="Lesen"
+                s={`${pick.t.sub || pick.t.title}, ${pick.c.fresh.length} ${pick.c.fresh.length === 1 ? 'neues Wort' : 'neue Wörter'}`}
+              />
+            )}
+            <button className="main" onClick={() => go({ v: 'learn' })}>
+              {today ? 'Weiterlernen' : 'Jetzt lernen'}
+            </button>
+            {today > 0 && <div className="sm mu">Heute schon {today} Antworten</div>}
+          </section>
         </div>
-        <Row
-          z="认"
-          py="rèn"
-          t="Erkennen"
-          s={`${q.cards.length} Wörter${q.neu ? `, davon ${q.neu} neu` : ''}${q.due > q.cards.length - q.neu ? `. ${q.due - q.cards.length + q.neu} weitere warten` : ''}`}
-        />
-        <Row
-          z={gram ? '语' : '听'}
-          py={gram ? 'yǔ' : 'tīng'}
-          t={gram ? 'Grammatik' : 'Tippen nach Gehör'}
-          s={gram ? (a.st.gram.has(gram) ? 'Wiederholung' : 'Neue Lektion') : `${q.sents.length} Sätze`}
-        />
-        {pick && (
-          <Row
-            z="读"
-            py="dú"
-            t="Lesen"
-            s={`${pick.t.sub || pick.t.title}, ${pick.c.fresh.length} ${pick.c.fresh.length === 1 ? 'neues Wort' : 'neue Wörter'}`}
-          />
-        )}
-        <button className="main" onClick={() => go({ v: 'learn' })}>
-          {today ? 'Weiterlernen' : 'Jetzt lernen'}
-        </button>
-        {today > 0 && <div className="sm mu">Heute schon {today} Antworten</div>}
-      </section>
-      {pr.length > 0 && (
-        <section className="stack">
-          <h2>Deine Problemzeichen</h2>
-          <div className="tiles">
-            {pr.map((p) => (
-              <button key={p.z} onClick={() => go({ v: 'word', z: p.z, from: { v: 'home' } })}>
-                <span className="hz" style={{ fontSize: 30 }}>
-                  <ruby>
-                    {p.z}
-                    <rt>{a.d.charPy.get(p.z)}</rt>
-                  </ruby>
-                </span>
-                <span className="sm mu" style={{ display: 'block' }}>
-                  {ERR[p.e]}
-                </span>
-                <div className="bar e" style={{ height: 5, marginTop: 4 }}>
-                  <i style={{ width: `${p.v * 100}%` }} />
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-      <button className="card" style={{ textAlign: 'left' }} onClick={() => go({ v: 'stats' })}>
-        <span className="row" style={{ alignItems: 'baseline', width: '100%' }}>
-          <b style={{ fontWeight: 600 }}>HSK</b>
-          <span className="mono" style={{ fontSize: 24, fontWeight: 500 }}>
-            {lvl(l.score)}
-          </span>
-          <span className="sm mu" style={{ marginLeft: 'auto' }}>
-            {etaText(l, fc)}
-          </span>
-        </span>
-        <div style={{ width: '100%' }}>
-          <Steps l={l} />
+        <div className="colstack">
+          {pr.length > 0 && (
+            <section className="stack">
+              <h2>Deine Problemzeichen</h2>
+              <div className="tiles">
+                {pr.map((p) => (
+                  <button key={p.z} onClick={() => go({ v: 'word', z: p.z, from: { v: 'home' } })}>
+                    <span className="hz" style={{ fontSize: 30 }}>
+                      <ruby>
+                        {p.z}
+                        <rt>{a.d.charPy.get(p.z)}</rt>
+                      </ruby>
+                    </span>
+                    <span className="sm mu" style={{ display: 'block' }}>
+                      {ERR[p.e]}
+                    </span>
+                    <div className="bar e" style={{ height: 5, marginTop: 4 }}>
+                      <i style={{ width: `${p.v * 100}%` }} />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          <button className="card" style={{ textAlign: 'left' }} onClick={() => go({ v: 'stats' })}>
+            <span className="row" style={{ alignItems: 'baseline', width: '100%' }}>
+              <b style={{ fontWeight: 600 }}>HSK</b>
+              <span className="mono" style={{ fontSize: 24, fontWeight: 500 }}>
+                {lvl(l.score)}
+              </span>
+              <span className="sm mu" style={{ marginLeft: 'auto' }}>
+                {etaText(l, fc)}
+              </span>
+            </span>
+            <div style={{ width: '100%' }}>
+              <Steps l={l} />
+            </div>
+          </button>
+          <div className="sm mu">{secure} Zeichen sitzen sicher</div>
+          <Backup />
         </div>
-      </button>
-      <div className="sm mu">{secure} Zeichen sitzen sicher</div>
-      <Backup />
+      </div>
     </main>
   )
 }

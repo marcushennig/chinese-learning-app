@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { joinPy, type Err, type Word } from './core'
 import { say } from './speech'
 
@@ -38,6 +38,7 @@ export const D = {
   gram: 'M3 4h7v6H3zM14 4h7v6h-7zM8 15h8v6H8zM6.500 10v2.500h11V10M12 12.500V15',
   plus: 'M12 5v14M5 12h14',
   cog: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5.500 8-5.500s7 1.500 8 5.500',
   trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
   back: 'M15 5l-7 7 7 7',
   undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
@@ -53,16 +54,29 @@ export const Say = ({ t }: { t: string }) => (
 )
 export const mean = (w: Word, en: boolean) => (en ? w.en : w.de || w.en)
 
+/** Öffnet die Wortsuche über der aktuellen Ansicht. */
+export const FindCtx = createContext(() => {})
+export const FindBtn = ({ className = '' }: { className?: string }) => {
+  const open = useContext(FindCtx)
+  return (
+    <button className={`ico mu ${className}`} aria-label="Wort suchen" onClick={open}>
+      <I d={D.find} />
+    </button>
+  )
+}
+
 export const Head = ({
   t,
   sub,
   back,
   right,
+  find = true,
 }: {
   t: string
   sub?: string
   back?: () => void
   right?: ReactNode
+  find?: boolean
 }) => (
   <header className="row" style={{ gap: 4 }}>
     {back && (
@@ -74,6 +88,7 @@ export const Head = ({
       <h1>{t}</h1>
       {sub && <div className="sm mu">{sub}</div>}
     </div>
+    {find && <FindBtn className="narrow-only" />}
     {right}
   </header>
 )
@@ -98,6 +113,8 @@ export function Seg<T extends string | number>({
   )
 }
 
+/** Schließende Satzzeichen gehören ans Wort davor, sonst rutschen sie allein in die nächste Zeile. */
+export const closing = (s = '') => /^[，。！？；：、”’》）…,.!?;:]*/.exec(s)![0]
 export const Ruby = ({
   toks,
   bad,
@@ -124,9 +141,10 @@ export const Ruby = ({
               })}
               <rt>{joinPy(py)}</rt>
             </ruby>
+            {!toks[k + 1]?.[1] && closing(toks[k + 1]?.[0])}
           </span>
         ) : (
-          <span key={k}>{z}</span>
+          <span key={k}>{toks[k - 1]?.[1] ? z.slice(closing(z).length) : z}</span>
         ),
       )}
     </span>
