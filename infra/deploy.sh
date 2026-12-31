@@ -28,8 +28,11 @@ az staticwebapp show -g "$RG" -n "$APP" -o none 2>/dev/null || az staticwebapp c
 az staticwebapp appsettings set -g "$RG" -n "$APP" --setting-names "STORAGE_CONNECTION=$CONN" -o none
 
 # Schlüssel für KI-Texte: nur wenn gewünscht. Er wird verdeckt abgefragt und nur in Azure gespeichert.
-if [[ " $* " == *" --ki "* && -z "${ANTHROPIC_API_KEY:-}" ]]; then read -rsp "API-Schlüssel (Eingabe bleibt unsichtbar): " ANTHROPIC_API_KEY; echo; fi
-if [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then
+# Ein ANTHROPIC_API_KEY aus der Shell gehört oft zu anderen Projekten und wird deshalb nur mit --ki benutzt.
+if [[ " $* " == *" --ki "* ]]; then
+  if [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then echo "Benutzt den Schlüssel aus ANTHROPIC_API_KEY."
+  else read -rsp "API-Schlüssel (Eingabe bleibt unsichtbar): " ANTHROPIC_API_KEY; echo; fi
+  [[ -n "$ANTHROPIC_API_KEY" ]] || { echo "Kein Schlüssel eingegeben."; exit 1; }
   say "KI-Texte einschalten, höchstens ${AI_DAILY_LIMIT:-40} Anfragen am Tag"
   az staticwebapp appsettings set -g "$RG" -n "$APP" --setting-names "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY" "AI_DAILY_LIMIT=${AI_DAILY_LIMIT:-40}" -o none
 fi

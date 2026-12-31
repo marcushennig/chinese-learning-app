@@ -4,8 +4,10 @@
 // Kommt eine Sendung nach einem Netzabbruch doppelt an, entsteht eine zweite Zeile mit derselben ID.
 // Das ist unschädlich, denn die App übernimmt jede ID nur einmal.
 import { TableClient, odata } from '@azure/data-tables'
+import { oldPhotos, withoutPhoto } from './events.js'
 
 export const TABLE = 'answers'
+const RANK = '~rank' // eigener Bereich, „~“ kommt in Nutzer-IDs nicht vor
 const key = (st) => String(Math.max(0, Math.floor(st))).padStart(15, '0')
 
 export function tableStore(connection, options) {
@@ -13,30 +15,86 @@ export function tableStore(connection, options) {
   return {
     client: c,
     async add(user, events, st) {
-      const rows = events.map((e) => ['upsert', { partitionKey: user, rowKey: `${key(st)}_${e.id}`, e: JSON.stringify(e) }, 'Replace'])
+      const rows = events.map((e) => [
+        'upsert',
+        { partitionKey: user, rowKey: `${key(st)}_${e.id}`, e: JSON.stringify(e) },
+        'Replace',
+      ])
       // Höchstens 100 Zeilen und 4 MB je Paket
       for (let i = 0; i < rows.length;) {
-        let j = i, size = 0
-        while (j < rows.length && j - i < 100 && (j === i || size + rows[j][1].e.length < 1_000_000)) size += rows[j++][1].e.length
-        await c.submitTransaction(rows.slice(i, j)); i = j
+        let j = i,
+          size = 0
+        while (j < rows.length && j - i < 100 && (j === i || size + rows[j][1].e.length < 1_000_000))
+          size += rows[j++][1].e.length
+        await c.submitTransaction(rows.slice(i, j))
+        i = j
       }
     },
-    /** Tageszähler für KI-Anfragen, in einem eigenen Bereich der Tabelle. */
-    async count(user, day) {
-      const id = { partitionKey: `ai_${user}`, rowKey: day }
+    /** Nimmt ersetzte Profilfotos aus den gespeicherten Einträgen. */
+    async scrub(user) {
+      const rows = []
+      const q = c.listEntities({
+        queryOptions: { filter: odata`PartitionKey eq ${user}`, select: ['rowKey', 'e'] },
+      })
+      for await (const r of q) if (r.e.includes('"ava"')) rows.push({ rowKey: r.rowKey, e: JSON.parse(r.e) })
+      const old = new Set(oldPhotos(rows.map((r) => r.e)).map((e) => e.id))
+      for (const r of rows)
+        if (old.has(r.e.id))
+          await c.upsertEntity(
+            { partitionKey: user, rowKey: r.rowKey, e: JSON.stringify(withoutPhoto(r.e)) },
+            'Replace',
+          )
+    },
+    /** Tageszähler je Nutzer und Dienst, in einem eigenen Bereich der Tabelle. */
+    async count(user, day, kind = 'ai') {
+      const id = { partitionKey: `${kind}_${user}`, rowKey: day }
       for (let i = 0; i < 5; i++) {
         try {
-          const r = await c.getEntity(id.partitionKey, day).catch((e) => { if (e.statusCode === 404) return null; throw e })
-          if (!r) { await c.createEntity({ ...id, n: 1 }); return 1 }
-          await c.updateEntity({ ...id, n: r.n + 1 }, 'Replace', { etag: r.etag }); return r.n + 1
-        } catch (e) { if (e.statusCode !== 409 && e.statusCode !== 412) throw e } // gleichzeitig geändert, noch einmal
+          const r = await c.getEntity(id.partitionKey, day).catch((e) => {
+            if (e.statusCode === 404) return null
+            throw e
+          })
+          if (!r) {
+            await c.createEntity({ ...id, n: 1 })
+            return 1
+          }
+          await c.updateEntity({ ...id, n: r.n + 1 }, 'Replace', { etag: r.etag })
+          return r.n + 1
+        } catch (e) {
+          if (e.statusCode !== 409 && e.statusCode !== 412) throw e
+        } // gleichzeitig geändert, noch einmal
       }
       return Infinity
     },
+    async setRank(user, row, at) {
+      await c.upsertEntity(
+        { partitionKey: RANK, rowKey: user, at: String(at), e: JSON.stringify(row) },
+        'Replace',
+      )
+    },
+    async dropRank(user) {
+      await c.deleteEntity(RANK, user).catch((e) => {
+        if (e.statusCode !== 404) throw e
+      })
+    },
+    async ranks() {
+      const out = []
+      for await (const r of c.listEntities({ queryOptions: { filter: odata`PartitionKey eq ${RANK}` } }))
+        out.push({ user: r.rowKey, at: Number(r.at), row: JSON.parse(r.e) })
+      return out
+    },
     async list(user, since, limit) {
       const out = []
-      const q = c.listEntities({ queryOptions: { filter: odata`PartitionKey eq ${user} and RowKey ge ${key(since)}`, select: ['rowKey', 'e'] } })
-      for await (const r of q) { out.push({ st: Number(r.rowKey.slice(0, 15)), e: JSON.parse(r.e) }); if (out.length >= limit) break }
+      const q = c.listEntities({
+        queryOptions: {
+          filter: odata`PartitionKey eq ${user} and RowKey ge ${key(since)}`,
+          select: ['rowKey', 'e'],
+        },
+      })
+      for await (const r of q) {
+        out.push({ st: Number(r.rowKey.slice(0, 15)), e: JSON.parse(r.e) })
+        if (out.length >= limit) break
+      }
       return out
     },
   }

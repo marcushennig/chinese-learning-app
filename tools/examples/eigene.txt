@@ -1,0 +1,490 @@
+# Eigene Beispielsätze für Wörter, zu denen Tatoeba zu wenig hat. Wort|Satz|Deutsch. KI-geschrieben.
+外边|外边很冷。|Draußen ist es kalt.
+外边|孩子们在外边玩儿。|Die Kinder spielen draußen.
+中学生|他是中学生。|Er ist Mittelschüler.
+中学生|这些中学生都会说英语。|Diese Mittelschüler können alle Englisch.
+中学生|我女儿已经是中学生了，每天都有很多作业。|Meine Tochter geht schon in die Mittelschule und hat jeden Tag viele Hausaufgaben.
+不客气|不客气，再见！|Gern geschehen, tschüss!
+不客气|“谢谢你！”“不客气。”|„Danke dir!“ „Gern geschehen.“
+不客气|不客气，有问题可以再来找我。|Gern geschehen, bei Fragen kannst du wieder zu mir kommen.
+好玩儿|这个很好玩儿。|Das macht Spaß.
+好玩儿|北京有很多好玩儿的地方。|In Peking gibt es viele Orte, wo man Spaß haben kann.
+面条儿|我想吃面条儿。|Ich möchte Nudeln essen.
+面条儿|妈妈做的面条儿很好吃。|Mamas Nudeln schmecken sehr gut.
+面条儿|中午我们去学校旁边吃面条儿，怎么样？|Wollen wir mittags neben der Schule Nudeln essen?
+从小|我从小就喜欢画画。|Ich male schon seit meiner Kindheit gern.
+药店|药店在医院旁边。|Die Apotheke ist neben dem Krankenhaus.
+药店|我感冒了，要去药店买点儿药。|Ich bin erkältet und muss in der Apotheke Medikamente kaufen.
+本子|这是我的本子。|Das ist mein Heft.
+本子|请把名字写在本子上。|Bitte schreib den Namen ins Heft.
+本子|老师让我们买两个新本子，一个写汉字，一个写作业。|Der Lehrer möchte, dass wir zwei neue Hefte kaufen, eins für Schriftzeichen und eins für Hausaufgaben.
+过年|我回家过年。|Ich fahre zum Neujahrsfest nach Hause.
+过年|过年的时候，我们一起包饺子。|Zum Neujahrsfest machen wir zusammen Teigtaschen.
+打车|太晚了，没有地铁了，我们只能打车回家。|Es ist zu spät, es fährt keine U-Bahn mehr, wir können nur mit dem Taxi nach Hause.
+奶茶|我要一杯奶茶。|Ich möchte einen Milchtee.
+奶茶|这家店的奶茶太甜了，我不喜欢。|Der Milchtee in diesem Laden ist zu süß, ich mag ihn nicht.
+季|这里一年只有两季。|Hier gibt es nur zwei Jahreszeiten im Jahr.
+地点|请告诉我见面的时间和地点。|Bitte sag mir Zeit und Ort des Treffens.
+以上|十八岁以上的人才能参加。|Nur Personen ab 18 Jahren dürfen teilnehmen.
+校长|校长在办公室等你的父母。|Der Direktor wartet im Büro auf deine Eltern.
+晚会|今天的晚会很有意思。|Die Party heute Abend ist sehr interessant.
+晚会|她在新年晚会上唱了一首中文歌。|Sie hat auf der Neujahrsfeier ein chinesisches Lied gesungen.
+得分|他得分最高。|Er hat die meisten Punkte.
+得分|这次比赛谁先得分？|Wer punktet in diesem Spiel zuerst?
+得分|最后一分钟他得分了，大家都站了起来。|In der letzten Minute punktete er und alle standen auf.
+爱人|这是我爱人。|Das ist meine Frau.
+爱人|他和爱人都在医院工作。|Er und seine Frau arbeiten beide im Krankenhaus.
+西方|他对西方文化很感兴趣。|Er interessiert sich sehr für die westliche Kultur.
+球场|球场上有很多人。|Auf dem Spielfeld sind viele Leute.
+球场|下雨了，球场上一个人也没有。|Es regnet, auf dem Spielfeld ist kein Mensch.
+路边|路边有很多花。|Am Straßenrand sind viele Blumen.
+路边|车坏了，他只好把车停在路边。|Das Auto ging kaputt, er musste es am Straßenrand abstellen.
+路口|我在路口等你。|Ich warte an der Kreuzung auf dich.
+路口|到前面的路口往左走。|Geh an der Kreuzung da vorn nach links.
+路口|这个路口车很多，过马路的时候要小心。|An dieser Kreuzung ist viel Verkehr, pass beim Überqueren auf.
+东北|东北的冬天非常冷。|Der Winter im Nordosten ist sehr kalt.
+复习|今晚我要复习汉字。|Heute Abend muss ich Schriftzeichen wiederholen.
+耳机|我的耳机找不到了。|Ich finde meine Kopfhörer nicht.
+初中|他在上初中。|Er geht in die Mittelschule.
+初中|我们是初中同学。|Wir waren in der Mittelschule in einer Klasse.
+初中|初中的时候，我的数学成绩一直不好。|In der Mittelschule waren meine Mathenoten immer schlecht.
+西南|云南在中国的西南。|Yunnan liegt im Südwesten Chinas.
+西南|他住在城市的西南边。|Er wohnt im Südwesten der Stadt.
+西北|西北很少下雨。|Im Nordwesten regnet es selten.
+西北|他的老家在中国西北。|Seine Heimat liegt im Nordwesten Chinas.
+西北|西北的面条儿很有名，你一定要去尝一尝。|Die Nudeln aus dem Nordwesten sind berühmt, du musst sie unbedingt probieren.
+出院|爷爷今天出院。|Opa wird heute aus dem Krankenhaus entlassen.
+半天|我等了你半天。|Ich habe ewig auf dich gewartet.
+半天|他想了半天，还是不明白。|Er überlegte lange und verstand es trotzdem nicht.
+半天|明天我只工作半天，下午可以陪你去买东西。|Morgen arbeite ich nur einen halben Tag, nachmittags kann ich mit dir einkaufen gehen.
+体育馆|体育馆在哪儿？|Wo ist die Sporthalle?
+体育馆|学校旁边新建了一个很大的体育馆。|Neben der Schule wurde eine große neue Sporthalle gebaut.
+过节|你们怎么过节？|Wie feiert ihr das Fest?
+过节|过节的时候，家里很热闹。|An Festtagen ist zu Hause viel los.
+过节|虽然工作很忙，但是过节的时候他一定会回家。|Er hat zwar viel Arbeit, aber zu den Festen kommt er immer nach Hause.
+照相|我不喜欢照相。|Ich lasse mich nicht gern fotografieren.
+关机|开会以前，请把手机关机。|Bitte schaltet vor der Besprechung die Handys aus.
+短裤|他穿着短裤。|Er trägt eine kurze Hose.
+短裤|天热的时候我喜欢穿短裤。|Wenn es heiß ist, trage ich gern kurze Hosen.
+短裤|今天有点儿冷，你怎么还穿短裤出去？|Heute ist es etwas kalt, warum gehst du trotzdem in kurzer Hose raus?
+常用|这是常用的汉字。|Das sind häufig benutzte Schriftzeichen.
+常用|这个词在口语里很常用。|Dieses Wort benutzt man beim Sprechen sehr oft.
+常用|老师说，先学会常用的词，说话就不难了。|Der Lehrer sagt: Wenn man zuerst die häufigen Wörter lernt, ist das Sprechen nicht schwer.
+请假|我想请假一天。|Ich möchte einen Tag freinehmen.
+请假|他今天请假，没来上班。|Er hat heute frei genommen und ist nicht zur Arbeit gekommen.
+请假|孩子发烧了，我得给老师打电话请假。|Das Kind hat Fieber, ich muss den Lehrer anrufen und es entschuldigen.
+东南|上海在中国东南。|Shanghai liegt im Südosten Chinas.
+东南|公园在城市的东南边。|Der Park liegt im Südosten der Stadt.
+东南|东南的夏天又热又长，还常常下大雨。|Der Sommer im Südosten ist heiß und lang, und oft regnet es stark.
+开机|手机不能开机了。|Das Handy lässt sich nicht mehr einschalten.
+开机|请先开机，再上网。|Bitte schalte erst das Gerät ein und geh dann ins Internet.
+开机|我的电脑太旧了，每次开机都要等很长时间。|Mein Computer ist zu alt, bei jedem Einschalten muss ich lange warten.
+矿泉水|请给我一瓶矿泉水。|Bitte geben Sie mir eine Flasche Mineralwasser.
+矿泉水|爬山以前，我们在超市买了几瓶矿泉水。|Vor der Bergtour haben wir im Supermarkt ein paar Flaschen Mineralwasser gekauft.
+做客|欢迎来我家做客！|Komm uns gern besuchen!
+做客|周末我们去朋友家做客。|Am Wochenende sind wir bei Freunden zu Gast.
+做客|去中国人家里做客，最好带一点儿水果。|Wenn man bei Chinesen zu Gast ist, bringt man am besten etwas Obst mit.
+外卖|我们叫外卖吧。|Lass uns Essen bestellen.
+外卖|下大雨了，外卖可能会晚一点儿到。|Es regnet stark, die Essenslieferung kommt vielleicht etwas später.
+方便面|我不爱吃方便面。|Ich esse nicht gern Instantnudeln.
+方便面|火车上很多人吃方便面。|Im Zug essen viele Leute Instantnudeln.
+方便面|昨天回家太晚了，我只吃了一碗方便面。|Gestern kam ich zu spät nach Hause und aß nur eine Schale Instantnudeln.
+羽毛球|我们去打羽毛球吧。|Lass uns Badminton spielen.
+羽毛球|每个星期六，他都跟同事去体育馆打羽毛球。|Jeden Samstag geht er mit Kollegen in die Sporthalle Badminton spielen.
+难听|这首歌很难听。|Dieses Lied klingt furchtbar.
+难听|他生气的时候，说话很难听。|Wenn er wütend ist, redet er verletzend.
+前年|我前年来过这里。|Ich war vorletztes Jahr schon einmal hier.
+前年|前年夏天，我们全家去了一次北京。|Im Sommer vorletzten Jahres war unsere ganze Familie einmal in Peking.
+凉快|树下面很凉快。|Unter dem Baum ist es angenehm kühl.
+凉快|下过雨以后，天气凉快多了。|Nach dem Regen ist das Wetter viel kühler geworden.
+大熊猫|大熊猫爱吃竹子。|Große Pandas fressen gern Bambus.
+大熊猫|孩子们去动物园，就是想看看大熊猫。|Die Kinder gehen in den Zoo, gerade um die Großen Pandas zu sehen.
+雨衣|我的雨衣是黄色的。|Mein Regenmantel ist gelb.
+雨衣|骑车的时候，穿雨衣比打伞安全。|Beim Radfahren ist ein Regenmantel sicherer als ein Regenschirm.
+高铁|我们坐高铁去上海。|Wir fahren mit dem Schnellzug nach Shanghai.
+高铁|高铁比飞机方便。|Der Schnellzug ist bequemer als das Flugzeug.
+高铁|从北京到上海，坐高铁只要四个多小时。|Von Peking nach Shanghai braucht man mit dem Schnellzug nur gut vier Stunden.
+课文|请大家读课文。|Bitte lest alle den Lektionstext.
+课文|这篇课文有很多新词，我读了三遍才懂。|Dieser Text hat viele neue Wörter, ich habe ihn erst nach dreimaligem Lesen verstanden.
+后年|他后年上大学。|Er geht übernächstes Jahr an die Universität.
+后年|后年我们打算搬家。|Übernächstes Jahr wollen wir umziehen.
+后年|妹妹今年上高一，后年就要参加高考了。|Meine jüngere Schwester ist dieses Jahr in der zehnten Klasse, übernächstes Jahr macht sie schon die Hochschulaufnahmeprüfung.
+聊天儿|他们在聊天儿。|Sie plaudern gerade.
+聊天儿|我喜欢跟奶奶聊天儿。|Ich unterhalte mich gern mit Oma.
+聊天儿|晚饭以后，邻居们常常坐在楼下聊天儿。|Nach dem Abendessen sitzen die Nachbarn oft unten und plaudern.
+银行卡|我的银行卡呢？|Wo ist meine Bankkarte?
+银行卡|这里可以用银行卡吗？|Kann man hier mit Bankkarte zahlen?
+银行卡|他把银行卡忘在家里了，只好跟朋友借钱。|Er hatte seine Bankkarte zu Hause vergessen und musste sich Geld von Freunden leihen.
+嗯|嗯，我知道了。|Mhm, ich weiß Bescheid.
+嗯|嗯，你说得对。|Ja, du hast recht.
+嗯|嗯，这个办法不错，我们就这么做吧。|Hm, die Idee ist gut, machen wir es so.
+竞争|现在找工作竞争很大。|Bei der Arbeitssuche ist die Konkurrenz heute groß.
+演|这个电影是谁演的？|Wer spielt in diesem Film?
+演|他在电影里演一个医生，演得特别好。|Er spielt im Film einen Arzt, und zwar besonders gut.
+货|这家店今天没有货了。|Dieser Laden hat heute keine Ware mehr.
+压|别把鸡蛋压坏了。|Zerdrück die Eier nicht.
+加上|加上你，一共八个人。|Mit dir sind wir insgesamt acht.
+队员|他是我们队的新队员。|Er ist das neue Mitglied unserer Mannschaft.
+队员|比赛结束以后，队员们都累得不想说话。|Nach dem Spiel waren alle Spieler so müde, dass sie nicht mehr reden wollten.
+究竟|你究竟想要什么？|Was willst du eigentlich?
+究竟|没有人知道那天晚上究竟发生了什么事。|Niemand weiß, was an jenem Abend wirklich passiert ist.
+赶紧|要下雨了，赶紧回家吧！|Es regnet gleich, geh schnell nach Hause!
+厂|他在厂里吃午饭。|Er isst in der Fabrik zu Mittag.
+厂|这个厂有五百多个工人。|Diese Fabrik hat über fünfhundert Arbeiter.
+球队|我们的球队赢了。|Unsere Mannschaft hat gewonnen.
+球队|他从小就喜欢这个球队，每场比赛都看。|Er mag diese Mannschaft seit seiner Kindheit und schaut jedes Spiel.
+学院|她在音乐学院学习。|Sie studiert an der Musikhochschule.
+博士|他是博士。|Er hat einen Doktortitel.
+博士|读完博士以后，她留在大学工作。|Nach der Promotion blieb sie an der Universität.
+弹|她会弹钢琴。|Sie kann Klavier spielen.
+弹|哥哥一边弹吉他一边唱歌。|Mein Bruder spielt Gitarre und singt dabei.
+弹|虽然只学了一年，但是他弹得已经很好了。|Obwohl er erst ein Jahr lernt, spielt er schon sehr gut.
+大赛|他参加了唱歌大赛。|Er hat am Gesangswettbewerb teilgenommen.
+大赛|这次大赛有三十个国家参加。|An diesem Wettbewerb nehmen dreißig Länder teil.
+大赛|为了准备这次大赛，她每天练习五个小时。|Um sich auf den Wettbewerb vorzubereiten, übt sie jeden Tag fünf Stunden.
+准确|这个时间不准确。|Diese Uhrzeit ist nicht genau.
+准确|他的发音很准确，听起来像中国人。|Seine Aussprache ist sehr genau, er klingt wie ein Chinese.
+负责人|谁是这里的负责人？|Wer ist hier verantwortlich?
+详细|请说得详细一点儿。|Bitte erzähl es etwas ausführlicher.
+详细|这本书详细地介绍了中国的历史。|Dieses Buch stellt die Geschichte Chinas ausführlich vor.
+卫生|这家饭馆很卫生。|Dieses Restaurant ist sehr sauber.
+卫生|吃饭以前要洗手，这样才卫生。|Vor dem Essen soll man sich die Hände waschen, nur so ist es hygienisch.
+加强|我们要加强锻炼。|Wir müssen mehr trainieren.
+用于|这种药用于治感冒。|Dieses Medikament wird gegen Erkältung verwendet.
+用于|这些钱全部用于帮助生病的孩子。|Dieses Geld wird ganz dafür verwendet, kranken Kindern zu helfen.
+西部|西部有很多高山。|Im Westen gibt es viele hohe Berge.
+西部|他想去中国西部旅行。|Er möchte in den Westen Chinas reisen.
+西部|西部的天气比较干，出去玩儿要多喝水。|Im Westen ist es eher trocken, unterwegs muss man viel trinken.
+青年|这些青年都很努力。|Diese jungen Leute sind alle sehr fleißig.
+例如|我喜欢运动，例如跑步和游泳。|Ich mag Sport, zum Beispiel Laufen und Schwimmen.
+今后|今后你有什么打算？|Was hast du künftig vor?
+今后|这次是我错了，今后我一定注意。|Diesmal lag ich falsch, in Zukunft passe ich bestimmt auf.
+高速|高速上不能停车。|Auf der Autobahn darf man nicht anhalten.
+高速|火车正在高速前进。|Der Zug fährt gerade mit hoher Geschwindigkeit.
+高速|这几年，这个城市的经济一直在高速发展。|In den letzten Jahren hat sich die Wirtschaft dieser Stadt rasant entwickelt.
+观看|很多人来观看比赛。|Viele Leute kommen, um das Spiel anzusehen.
+观看|昨晚有一万多人在现场观看了演出。|Gestern Abend sahen über zehntausend Menschen die Aufführung vor Ort.
+此外|他会英语，此外还会一点儿法语。|Er kann Englisch und außerdem ein wenig Französisch.
+奖金|他用奖金买了一辆自行车。|Von der Prämie hat er sich ein Fahrrad gekauft.
+少年|这个少年跑得真快。|Dieser Junge läuft wirklich schnell.
+加快|时间不多了，我们要加快速度。|Wir haben nicht viel Zeit, wir müssen schneller werden.
+各个|各个学校都放假了。|Alle Schulen haben jetzt Ferien.
+各个|他去过中国的各个城市，认识了很多朋友。|Er war in allen möglichen Städten Chinas und hat viele Freunde gefunden.
+参赛|一共有二十个队参赛。|Insgesamt nehmen zwanzig Mannschaften teil.
+查看|请查看你的邮件。|Bitte sieh in deinen E-Mails nach.
+查看|出发以前，最好先上网查看一下天气。|Vor der Abfahrt schaust du am besten im Internet nach dem Wetter.
+从此|从此他们成了好朋友。|Seitdem sind sie gute Freunde.
+从此|那年他去了国外，从此我们再也没见过面。|In jenem Jahr ging er ins Ausland, seitdem haben wir uns nie wieder gesehen.
+面试|我明天有面试。|Ich habe morgen ein Vorstellungsgespräch.
+面试|面试的时候别紧张，慢慢说就可以。|Sei beim Vorstellungsgespräch nicht nervös, sprich einfach langsam.
+脾气|他脾气很好。|Er hat ein angenehmes Wesen.
+脾气|爷爷年轻的时候脾气不好，现在好多了。|Opa war als junger Mann aufbrausend, jetzt ist es viel besser.
+烦恼|别烦恼了。|Mach dir keinen Kummer mehr.
+烦恼|每个人都有自己的烦恼，说出来就好多了。|Jeder hat seine Sorgen, wenn man darüber spricht, geht es besser.
+特点|这个菜的特点是又酸又辣。|Das Besondere an diesem Gericht ist, dass es sauer und scharf ist.
+路过|我每天都路过这家书店。|Ich komme jeden Tag an dieser Buchhandlung vorbei.
+路过|昨天路过你家的时候，看到灯还开着。|Als ich gestern an deinem Haus vorbeikam, brannte noch Licht.
+电视剧|妈妈爱看电视剧。|Mama schaut gern Fernsehserien.
+电视剧|这部电视剧一共四十集，我一个星期就看完了。|Diese Serie hat vierzig Folgen, ich habe sie in einer Woche durchgeschaut.
+收费|这个停车场不收费。|Dieser Parkplatz ist kostenlos.
+环保|骑自行车又环保又健康。|Radfahren ist umweltfreundlich und gesund.
+读者|这本书的读者大部分是学生。|Die meisten Leser dieses Buches sind Schüler.
+忽然|外面忽然下起雨来了。|Draußen fing es plötzlich an zu regnen.
+暂停|比赛暂停了。|Das Spiel ist unterbrochen.
+暂停|因为下大雪，火车暂停了。|Wegen starken Schneefalls fahren die Züge vorübergehend nicht.
+暂停|请先暂停一下，我想把这句话再听一遍。|Halt bitte kurz an, ich möchte diesen Satz noch einmal hören.
+报名|你报名了吗？|Hast du dich angemeldet?
+报名|想参加的同学请在星期五以前报名。|Wer teilnehmen möchte, meldet sich bitte bis Freitag an.
+此次|此次会议非常重要。|Diese Besprechung ist sehr wichtig.
+此次|感谢大家参加此次活动，希望明年再见。|Danke, dass alle an dieser Veranstaltung teilgenommen haben, hoffentlich bis nächstes Jahr.
+逛|周末我喜欢跟朋友逛商店。|Am Wochenende bummle ich gern mit Freunden durch die Geschäfte.
+健身|他每天健身。|Er trainiert jeden Tag.
+健身|下班以后，我去健身一个小时。|Nach der Arbeit trainiere ich eine Stunde.
+健身|医生说，健身不但能减肥，还能让人睡得更好。|Der Arzt sagt, Training hilft nicht nur beim Abnehmen, man schläft auch besser.
+总结|我来总结一下。|Ich fasse kurz zusammen.
+总结|年底要写工作总结。|Am Jahresende muss man einen Arbeitsbericht schreiben.
+总结|每次考试以后，他都会总结自己的错误。|Nach jeder Prüfung geht er seine Fehler durch.
+南部|南部比北部热。|Im Süden ist es heißer als im Norden.
+南部|他住在德国南部的一个小城市。|Er wohnt in einer kleinen Stadt in Süddeutschland.
+南部|这种水果只有中国南部才有，北方很难买到。|Dieses Obst gibt es nur in Südchina, im Norden bekommt man es kaum.
+幽默|他很幽默。|Er ist sehr humorvoll.
+幽默|我喜欢幽默的老师。|Ich mag humorvolle Lehrer.
+幽默|他说话特别幽默，跟他在一起总是很开心。|Er redet sehr witzig, mit ihm ist es immer lustig.
+办事|他办事很认真。|Er erledigt alles sehr gewissenhaft.
+办事|我去银行办事，中午回来。|Ich habe in der Bank etwas zu erledigen und komme mittags zurück.
+办事|把这件事交给她吧，她办事大家都放心。|Überlass ihr die Sache, bei ihr sind alle beruhigt.
+互联网|互联网改变了我们的生活。|Das Internet hat unser Leben verändert.
+互联网|没有互联网，现在的年轻人不知道怎么生活。|Ohne Internet wüssten junge Leute heute nicht, wie sie leben sollen.
+打工|他在饭馆打工。|Er jobbt in einem Restaurant.
+打工|她暑假打工，想自己买电脑。|Sie jobbt in den Sommerferien, um sich selbst einen Computer zu kaufen.
+打工|上大学的时候，他一边学习一边打工。|Während des Studiums hat er nebenbei gejobbt.
+获取|我们从书里获取知识。|Aus Büchern gewinnen wir Wissen.
+获取|怎样才能获取更多信息？|Wie bekommt man mehr Informationen?
+获取|现在的人主要通过手机获取新闻。|Heute bekommen die Menschen Nachrichten vor allem über das Handy.
+不满|顾客对服务很不满。|Die Kunden sind mit dem Service unzufrieden.
+东部|东部有很多大城市。|Im Osten gibt es viele große Städte.
+东部|明天东部有雨，出门别忘了带伞。|Morgen regnet es im Osten, vergiss den Schirm nicht.
+停车场|超市下面有一个停车场。|Unter dem Supermarkt gibt es einen Parkplatz.
+男士|那位男士是谁？|Wer ist der Herr dort?
+男士|男士衣服在三楼。|Herrenbekleidung ist im dritten Stock.
+男士|刚才有一位男士来找你，他说下午再来。|Eben hat ein Herr nach dir gefragt, er kommt am Nachmittag wieder.
+现有|我们现有三十个学生。|Wir haben derzeit dreißig Schüler.
+现有|现有的办法都不能解决这个问题。|Mit den bisherigen Methoden lässt sich dieses Problem nicht lösen.
+优点|每个人都有优点。|Jeder hat seine Stärken.
+优点|这个房子的优点是离地铁站近，缺点是有点儿小。|Der Vorteil dieser Wohnung ist die Nähe zur U-Bahn, der Nachteil, dass sie etwas klein ist.
+难忘|那是难忘的一天。|Das war ein unvergesslicher Tag.
+难忘|这次旅行真让人难忘。|Diese Reise ist wirklich unvergesslich.
+难忘|对我来说，最难忘的是第一次看见大海的时候。|Am unvergesslichsten ist für mich der Moment, als ich zum ersten Mal das Meer sah.
+爱心|她是一个很有爱心的老师。|Sie ist eine sehr liebevolle Lehrerin.
+旅客|旅客们正在排队。|Die Reisenden stehen gerade an.
+旅客|因为天气不好，很多旅客留在了机场。|Wegen des schlechten Wetters saßen viele Reisende am Flughafen fest.
+证件|请带好您的证件。|Bitte nehmen Sie Ihren Ausweis mit.
+证件|我的证件都在包里，可是包不见了。|Alle meine Ausweise sind in der Tasche, aber die Tasche ist weg.
+美食|来成都一定要尝尝这里的美食。|Wer nach Chengdu kommt, muss die Köstlichkeiten hier probieren.
+鲜|这条鱼很鲜。|Dieser Fisch ist sehr frisch.
+鲜|这个汤里没放什么，但是味道很鲜。|In dieser Suppe ist nicht viel drin, aber sie schmeckt sehr aromatisch.
+顺序|顺序错了。|Die Reihenfolge ist falsch.
+顺序|请按顺序上车。|Bitte der Reihe nach einsteigen.
+顺序|汉语的句子里，词的顺序非常重要。|In chinesischen Sätzen ist die Wortfolge sehr wichtig.
+院长|他是这家医院的院长。|Er ist der Leiter dieses Krankenhauses.
+院长|院长今天不在学院。|Der Dekan ist heute nicht im Institut.
+院长|新院长来了以后，医院的情况好多了。|Seit der neue Leiter da ist, geht es dem Krankenhaus viel besser.
+前后|春节前后火车票很难买。|Um das Frühlingsfest herum sind Zugfahrkarten schwer zu bekommen.
+前后|我前后去过三次，每次都没见到经理。|Ich war insgesamt dreimal da und habe den Chef nie angetroffen.
+学费|这个学校的学费很贵。|Die Gebühren dieser Schule sind hoch.
+学费|为了付学费，她每个周末都去打工。|Um die Studiengebühren zu bezahlen, jobbt sie jedes Wochenende.
+前方|前方五百米有一个加油站。|In fünfhundert Metern kommt eine Tankstelle.
+毕业生|他是今年的毕业生。|Er macht dieses Jahr seinen Abschluss.
+毕业生|毕业生们一起照了相。|Die Absolventen machten zusammen ein Foto.
+毕业生|每年夏天都有很多毕业生来这里找工作。|Jeden Sommer suchen hier viele Absolventen Arbeit.
+老家|你老家在哪儿？|Woher stammst du?
+老家|过年的时候，路上都是开车回老家的人。|Zum Neujahrsfest sind die Straßen voller Leute, die in ihre Heimat fahren.
+抬头|他抬头看了看天上的月亮。|Er hob den Kopf und sah zum Mond hinauf.
+中年|他是一个中年男人。|Er ist ein Mann mittleren Alters.
+中年|到了中年，很多人才开始注意身体。|Viele achten erst in mittleren Jahren auf ihre Gesundheit.
+办理|在哪儿办理签证？|Wo beantragt man das Visum?
+办理|办理银行卡需要带护照，大概要半个小时。|Für eine Bankkarte braucht man den Pass, es dauert etwa eine halbe Stunde.
+研究生|姐姐是研究生。|Meine Schwester macht ihren Master.
+研究生|大学毕业以后，他决定继续读研究生。|Nach dem Bachelor beschloss er, weiter zu studieren.
+高于|今年的气温高于去年。|Die Temperaturen sind dieses Jahr höher als letztes Jahr.
+高于|如果价格高于一千块，我就不买了。|Wenn der Preis über tausend Yuan liegt, kaufe ich es nicht.
+以内|从这里到机场，一个小时以内就能到。|Von hier ist man in weniger als einer Stunde am Flughafen.
+快递|我去楼下拿快递。|Ich hole unten ein Paket ab.
+快递|你买的书今天发快递，后天就能收到。|Dein Buch geht heute per Kurier raus, übermorgen hast du es.
+不光|他不光会唱歌，还会跳舞。|Er kann nicht nur singen, sondern auch tanzen.
+不光|不光我一个人这么想，大家都觉得太贵了。|Nicht nur ich denke so, alle finden es zu teuer.
+获奖|她获奖了。|Sie hat einen Preis gewonnen.
+获奖|这部获奖的电影很好看。|Dieser preisgekrönte Film ist sehr gut.
+获奖|听到自己获奖的消息，他高兴得说不出话来。|Als er von seinem Preis hörte, war er vor Freude sprachlos.
+咳|他晚上一直咳。|Er hustet die ganze Nacht.
+咳|你咳得这么厉害，还是去看看医生吧。|Du hustest so stark, geh lieber zum Arzt.
+加油站|前面有加油站吗？|Gibt es da vorn eine Tankstelle?
+不便|这里交通不便。|Die Verkehrsanbindung ist hier schlecht.
+不便|奶奶年纪大了，走路不便。|Oma ist alt und schlecht zu Fuß.
+不便|电梯正在修理，给大家带来不便，请原谅。|Der Aufzug wird gerade repariert, bitte entschuldigen Sie die Unannehmlichkeiten.
+招聘|那家公司在招聘。|Die Firma dort stellt ein.
+招聘|我在网上看到了招聘的消息，想去试试。|Ich habe im Internet eine Stellenanzeige gesehen und möchte es versuchen.
+活泼|这个孩子很活泼。|Dieses Kind ist sehr lebhaft.
+活泼|妹妹性格活泼，姐姐却比较安静。|Die jüngere Schwester ist lebhaft, die ältere dagegen eher ruhig.
+父子|他们是父子。|Sie sind Vater und Sohn.
+父子|父子两个人长得很像，说话的声音也差不多。|Vater und Sohn sehen sich sehr ähnlich, auch ihre Stimmen klingen fast gleich.
+入学|女儿九月入学。|Unsere Tochter wird im September eingeschult.
+打印|请帮我打印。|Bitte druck es für mich aus.
+打印|这份材料要打印三份。|Diese Unterlagen müssen dreimal ausgedruckt werden.
+打印|我家没有打印机，只能去学校打印作业。|Ich habe keinen Drucker und muss die Hausaufgaben in der Schule ausdrucken.
+老年|老年人要多运动。|Ältere Menschen sollten sich viel bewegen.
+老年|他的老年生活很快乐。|Er hat ein glückliches Alter.
+老年|这所学校给老年人上课，学生最大的八十岁。|Diese Schule unterrichtet Senioren, der älteste Schüler ist achtzig.
+分为|这本书分为三个部分。|Dieses Buch hat drei Teile.
+体检|我明天去体检。|Ich gehe morgen zur Vorsorgeuntersuchung.
+体检|公司每年都让我们体检。|Die Firma lässt uns jedes Jahr ärztlich untersuchen.
+体检|体检以前不能吃早饭，也最好别喝水。|Vor der Untersuchung darf man nicht frühstücken und trinkt am besten auch nichts.
+假日|假日里公园人很多。|An freien Tagen ist der Park voll.
+假日|这家商店假日也开门，买东西很方便。|Dieses Geschäft hat auch an Feiertagen geöffnet, das ist praktisch.
+少量|吃药以后可以喝少量的水。|Nach dem Medikament darf man etwas Wasser trinken.
+高温|今天高温，别出门。|Heute ist es sehr heiß, geh nicht raus.
+高温|这种材料在高温下也不会变形。|Dieses Material verformt sich auch bei großer Hitze nicht.
+积累|经验要慢慢积累。|Erfahrung muss man langsam sammeln.
+积累|他积累了很多工作经验。|Er hat viel Berufserfahrung gesammelt.
+积累|每天记五个词，一年就能积累一千多个。|Mit fünf Wörtern am Tag sammelt man in einem Jahr über tausend.
+出行|下雪天出行要注意安全。|Wer bei Schnee unterwegs ist, muss vorsichtig sein.
+表扬|老师表扬了我。|Der Lehrer hat mich gelobt.
+表扬|孩子做得好的时候，父母应该多表扬。|Wenn Kinder etwas gut machen, sollten die Eltern sie viel loben.
+硕士|她是硕士。|Sie hat einen Masterabschluss.
+硕士|他在北京读硕士。|Er macht in Peking seinen Master.
+硕士|硕士毕业以后，他想先工作几年再读博士。|Nach dem Master will er erst ein paar Jahre arbeiten und dann promovieren.
+房租|这里的房租一个月两千块。|Die Miete beträgt hier zweitausend Yuan im Monat.
+查找|我在网上查找资料。|Ich suche im Internet nach Material.
+查找|用这个软件，查找生词又快又方便。|Mit diesem Programm findet man neue Wörter schnell und bequem.
+房东|房东住在楼上。|Der Vermieter wohnt oben.
+房东|房东人很好，过节的时候还给我们送水果。|Der Vermieter ist sehr nett, zu den Festen bringt er uns sogar Obst.
+时间表|这是火车的时间表。|Das ist der Fahrplan der Züge.
+时间表|他给自己做了一个学习时间表，每天都照着做。|Er hat sich einen Lernplan gemacht und hält sich jeden Tag daran.
+收听|欢迎收听我们的节目。|Willkommen zu unserer Sendung.
+收听|爷爷每天早上收听新闻。|Opa hört jeden Morgen Nachrichten.
+收听|开车的时候，我常常收听音乐节目。|Beim Autofahren höre ich oft Musiksendungen.
+网页|这个网页打不开。|Diese Webseite lässt sich nicht öffnen.
+网页|你可以在学校的网页上找到上课时间。|Die Unterrichtszeiten findest du auf der Webseite der Schule.
+细心|她工作很细心。|Sie arbeitet sehr sorgfältig.
+细心|多亏护士细心的照顾，他很快就好了。|Dank der aufmerksamen Pflege der Krankenschwester war er bald wieder gesund.
+听力|我的听力不太好，要多练习。|Mein Hörverstehen ist nicht so gut, ich muss mehr üben.
+乒乓球|你会打乒乓球吗？|Kannst du Tischtennis spielen?
+乒乓球|乒乓球在中国非常流行。|Tischtennis ist in China sehr beliebt.
+乒乓球|爷爷已经七十岁了，打乒乓球还是比我好。|Opa ist schon siebzig und spielt immer noch besser Tischtennis als ich.
+小吃|这里的小吃很有名。|Die Imbisse hier sind berühmt.
+小吃|晚上我们去吃小吃吧。|Lass uns abends Streetfood essen gehen.
+小吃|这条街上有各种小吃，一个晚上根本吃不完。|In dieser Straße gibt es alle möglichen Snacks, an einem Abend schafft man das nie.
+登机|我们可以登机了。|Wir können jetzt an Bord gehen.
+登机|请在八号门登机。|Bitte steigen Sie an Gate acht ein.
+登机|登机以前，请准备好您的护照和登机牌。|Halten Sie vor dem Einsteigen bitte Pass und Bordkarte bereit.
+堵车|对不起，路上堵车。|Entschuldigung, es war Stau.
+堵车|早上八点最容易堵车，我们早点儿走吧。|Um acht Uhr morgens gibt es am ehesten Stau, fahren wir früher los.
+说明书|吃药以前，先看说明书。|Lies vor der Einnahme die Packungsbeilage.
+期末|期末考试很难。|Die Prüfung am Semesterende ist schwer.
+期末|到了期末，图书馆里都是人。|Am Semesterende ist die Bibliothek voll.
+期末|期末考试以后，我们打算一起去海边玩儿。|Nach den Abschlussprüfungen wollen wir zusammen ans Meer.
+低温|这种药要低温保存。|Dieses Medikament muss kühl gelagert werden.
+低温|这几天一直是低温天气，早晚出门要多穿衣服。|Es ist seit Tagen kalt, zieh dich morgens und abends warm an.
+高考|他今年参加高考。|Er macht dieses Jahr die Hochschulaufnahmeprüfung.
+高考|高考那几天，路上的司机都不按喇叭。|An den Tagen der Hochschulaufnahmeprüfung hupt kein Autofahrer.
+低价|这些衣服低价卖。|Diese Kleidung wird billig verkauft.
+低价|他低价买了一辆旧车，修了修还能开。|Er kaufte günstig ein altes Auto, nach etwas Reparatur fährt es noch.
+操场|操场上有人。|Auf dem Sportplatz ist jemand.
+操场|学生们在操场上跑步。|Die Schüler laufen auf dem Sportplatz.
+操场|下课以后，孩子们都跑到操场上去踢足球。|Nach dem Unterricht rennen die Kinder auf den Sportplatz und spielen Fußball.
+皮鞋|他穿着一双黑色的皮鞋。|Er trägt schwarze Lederschuhe.
+快餐|中午时间短，我们就吃快餐吧。|Mittags haben wir wenig Zeit, essen wir einfach Fast Food.
+点名|老师开始点名了。|Der Lehrer prüft jetzt die Anwesenheit.
+点名|他迟到了十分钟，幸好老师还没点名。|Er kam zehn Minuten zu spät, zum Glück war die Anwesenheit noch nicht geprüft.
+话剧|我们去看话剧吧。|Lass uns ins Theater gehen.
+话剧|这个话剧演了五十年，每次票都卖完。|Dieses Stück läuft seit fünfzig Jahren und ist jedes Mal ausverkauft.
+茶叶|我送给他一盒中国茶叶。|Ich habe ihm eine Schachtel chinesischen Tee geschenkt.
+降温|明天要降温。|Morgen wird es kälter.
+降温|下雨以后降温了，有点儿冷。|Nach dem Regen ist es abgekühlt, es ist etwas kalt.
+降温|天气预报说周末降温，你多带一件毛衣吧。|Laut Wetterbericht wird es am Wochenende kälter, nimm noch einen Pullover mit.
+高价|他高价买了这幅画。|Er hat dieses Bild teuer gekauft.
+高价|这种茶能卖高价。|Dieser Tee lässt sich teuer verkaufen.
+高价|有人想高价买他的房子，可是他不愿意卖。|Jemand wollte sein Haus für viel Geld kaufen, aber er will nicht verkaufen.
+转机|我在上海转机。|Ich steige in Shanghai um.
+转机|去那里要转机两次。|Dorthin muss man zweimal umsteigen.
+转机|转机的时间只有四十分钟，我担心来不及。|Zum Umsteigen sind nur vierzig Minuten, ich fürchte, das reicht nicht.
+年底|年底大家都特别忙。|Am Jahresende haben alle besonders viel zu tun.
+母女|她们是母女。|Sie sind Mutter und Tochter.
+母女|母女两个人都喜欢画画。|Mutter und Tochter malen beide gern.
+母女|这对母女看起来就像姐妹一样，关系特别好。|Mutter und Tochter wirken wie Schwestern und verstehen sich sehr gut.
+交警|那个人是交警。|Der Mann dort ist Verkehrspolizist.
+交警|交警让他停车。|Der Verkehrspolizist ließ ihn anhalten.
+交警|红绿灯坏了，交警站在路口帮助大家过马路。|Die Ampel ist kaputt, ein Verkehrspolizist hilft an der Kreuzung allen über die Straße.
+健身房|楼下有健身房。|Unten gibt es ein Fitnessstudio.
+健身房|他一个星期去三次健身房。|Er geht dreimal pro Woche ins Fitnessstudio.
+健身房|虽然办了健身房的卡，但是我只去过两次。|Ich habe zwar eine Karte fürs Fitnessstudio, war aber erst zweimal dort.
+车位|这里没有车位。|Hier gibt es keinen Parkplatz.
+车位|找车位花了我半个小时。|Die Parkplatzsuche hat mich eine halbe Stunde gekostet.
+车位|这个小区车位太少，晚上回来常常没地方停车。|In dieser Wohnanlage gibt es zu wenige Parkplätze, abends findet man oft keinen.
+应聘|我来应聘。|Ich möchte mich bewerben.
+应聘|有五十个人来应聘这个工作。|Fünfzig Leute haben sich auf diese Stelle beworben.
+打针|孩子怕打针。|Das Kind hat Angst vor Spritzen.
+打针|护士给他打针。|Die Krankenschwester gibt ihm eine Spritze.
+打针|医生说不用打针，回家吃点儿药就行。|Der Arzt sagt, eine Spritze ist nicht nötig, Medikamente zu Hause reichen.
+母子|母子都很健康。|Mutter und Sohn sind wohlauf.
+母子|那对母子在等公共汽车。|Die Mutter und ihr Sohn dort warten auf den Bus.
+母子|母子俩十年没见，一见面就哭了。|Mutter und Sohn hatten sich zehn Jahre nicht gesehen und weinten beim Wiedersehen.
+便于|这个包很小，便于旅行。|Diese Tasche ist klein und praktisch für Reisen.
+便于|请写上你的电话，便于我们跟你联系。|Bitte schreib deine Telefonnummer dazu, damit wir dich erreichen können.
+安检|请先过安检。|Bitte gehen Sie zuerst durch die Sicherheitskontrolle.
+安检|坐地铁也要安检吗？|Gibt es auch in der U-Bahn eine Sicherheitskontrolle?
+安检|安检的时候，要把电脑从包里拿出来。|Bei der Sicherheitskontrolle muss man den Computer aus der Tasche nehmen.
+白酒|我不喝白酒。|Ich trinke keinen Schnaps.
+白酒|这种白酒很有名，也很贵，一瓶要一千多块。|Dieser Schnaps ist berühmt und teuer, eine Flasche kostet über tausend Yuan.
+降价|水果降价了。|Obst ist billiger geworden.
+降价|等降价的时候再买吧。|Kauf es lieber, wenn es billiger wird.
+降价|晚上八点以后，超市的面包都会降价。|Nach acht Uhr abends wird das Brot im Supermarkt immer billiger.
+干杯|为了健康，干杯！|Auf die Gesundheit, Prost!
+干杯|来，为我们的友谊干杯，祝大家身体健康！|Kommt, stoßen wir auf unsere Freundschaft an, Gesundheit für alle!
+零下|昨天晚上零下十度，河水都变成冰了。|Gestern Nacht waren es minus zehn Grad, der Fluss ist zugefroren.
+摄氏度|今天三十摄氏度。|Heute sind es dreißig Grad Celsius.
+摄氏度|水到一百摄氏度就开了。|Wasser kocht bei hundert Grad Celsius.
+摄氏度|房间里最好保持二十摄氏度左右，这样最舒服。|Im Zimmer sollten es etwa zwanzig Grad Celsius sein, das ist am angenehmsten.
+复印|请把护照复印一下，我需要两份。|Bitte kopieren Sie den Pass, ich brauche zwei Exemplare.
+国籍|你是什么国籍？|Welche Staatsangehörigkeit hast du?
+国籍|请在这里写上您的姓名、国籍和护照号码。|Bitte tragen Sie hier Name, Staatsangehörigkeit und Passnummer ein.
+父女|他们是父女。|Sie sind Vater und Tochter.
+父女|父女一起去爬山。|Vater und Tochter gehen zusammen in die Berge.
+父女|父女两个人常常一边做饭一边聊天。|Vater und Tochter plaudern oft beim Kochen.
+汽水|我想喝汽水。|Ich möchte Limonade trinken.
+汽水|冰箱里还有两瓶汽水。|Im Kühlschrank sind noch zwei Flaschen Limonade.
+汽水|妈妈不让我喝汽水，说糖太多，对牙不好。|Mama erlaubt mir keine Limonade, sie habe zu viel Zucker und sei schlecht für die Zähne.
+车速|车速太快了。|Das Auto fährt zu schnell.
+车速|下雨的时候，司机应该降低车速，注意安全。|Bei Regen sollten Fahrer langsamer fahren und vorsichtig sein.
+红包|奶奶给我一个红包。|Oma gibt mir einen roten Umschlag mit Geld.
+红包|过年的时候，孩子们会收到红包。|Zum Neujahrsfest bekommen Kinder rote Umschläge mit Geld.
+红包|朋友结婚，我们应该准备一个大一点儿的红包。|Wenn Freunde heiraten, sollten wir einen etwas größeren Geldumschlag vorbereiten.
+师生|师生关系很好。|Das Verhältnis zwischen Lehrern und Schülern ist gut.
+师生|全校师生都参加了活动。|Alle Lehrer und Schüler der Schule nahmen an der Aktion teil.
+师生|毕业二十年以后，师生们又在学校见面了。|Zwanzig Jahre nach dem Abschluss trafen sich Lehrer und Schüler wieder in der Schule.
+游玩|我们去海边游玩。|Wir machen einen Ausflug ans Meer.
+游玩|周末有很多人来这里游玩。|Am Wochenende kommen viele Ausflügler hierher.
+游玩|这个地方春天最美，适合全家一起游玩。|Hier ist es im Frühling am schönsten, ideal für einen Familienausflug.
+本科|他的本科专业是历史。|Im Bachelor hat er Geschichte studiert.
+本科|她在读本科三年级。|Sie ist im dritten Studienjahr des Bachelors.
+本科|这个工作要求本科毕业，还要会说英语。|Diese Stelle verlangt einen Bachelorabschluss und Englischkenntnisse.
+坏处|抽烟只有坏处。|Rauchen hat nur Nachteile.
+坏处|多听听别人的意见，对你没有坏处。|Es schadet dir nicht, auf die Meinung anderer zu hören.
+试题|试题太难了。|Die Prüfungsaufgaben sind zu schwer.
+试题|今年的试题比去年容易。|Die Prüfungsaufgaben sind dieses Jahr leichter als letztes Jahr.
+试题|考试结束以后，请把试题留在桌子上。|Bitte lasst die Aufgabenblätter nach der Prüfung auf dem Tisch liegen.
+结账|服务员，结账！|Bedienung, die Rechnung bitte!
+结账|今天我来结账。|Heute zahle ich.
+结账|他结账的时候才发现，自己没带钱包。|Erst beim Bezahlen merkte er, dass er sein Portemonnaie nicht dabeihatte.
+期中|下周有期中考试。|Nächste Woche ist die Zwischenprüfung.
+期中|这次期中考试我考得不错。|Die Zwischenprüfung ist bei mir diesmal gut gelaufen.
+期中|期中考试的成绩出来了，老师想跟我谈谈。|Die Noten der Zwischenprüfung sind da, der Lehrer möchte mit mir sprechen.
+网址|请把网址发给我。|Bitte schick mir die Internetadresse.
+网址|这个网址不对。|Diese Internetadresse stimmt nicht.
+网址|我把学校的网址写在本子上了，你可以自己看。|Ich habe die Internetadresse der Schule ins Heft geschrieben, du kannst selbst nachsehen.
+千克|我要两千克苹果。|Ich möchte zwei Kilogramm Äpfel.
+千克|这个箱子重二十千克。|Dieser Koffer wiegt zwanzig Kilogramm.
+千克|运动了三个月以后，他瘦了五千克。|Nach drei Monaten Sport hat er fünf Kilogramm abgenommen.
+节假日|节假日不上班。|An Feiertagen wird nicht gearbeitet.
+节假日|节假日的时候，这里人特别多。|An Feiertagen ist es hier besonders voll.
+节假日|她是护士，节假日也常常要工作。|Sie ist Krankenschwester und muss auch an Feiertagen oft arbeiten.
+叫作|这种点心叫作月饼。|Dieses Gebäck nennt man Mondkuchen.
+举例|我来举例说明。|Ich erkläre es an einem Beispiel.
+举例|这个词我不太懂，你能举例说明一下吗？|Dieses Wort verstehe ich nicht ganz, kannst du ein Beispiel geben?
+零花钱|妈妈每个星期给我二十块零花钱。|Mama gibt mir jede Woche zwanzig Yuan Taschengeld.
+零花钱|他的零花钱不多。|Er hat nicht viel Taschengeld.
+零花钱|孩子用自己的零花钱给妈妈买了一束花。|Das Kind hat Mama von seinem eigenen Taschengeld einen Blumenstrauß gekauft.
+多样|这里的菜很多样。|Das Essen hier ist sehr vielfältig.
+多样|学校的活动丰富多样，每个学生都能找到喜欢的。|Das Angebot der Schule ist vielfältig, jeder Schüler findet etwas, das ihm gefällt.
+差点儿|我差点儿迟到。|Ich wäre fast zu spät gekommen.
+差点儿|路上太滑了，奶奶差点儿摔倒。|Der Weg war so glatt, dass Oma fast hingefallen wäre.
+报考|他想报考北京大学。|Er will sich an der Peking-Universität bewerben.
+报考|今年报考的人比去年多。|Dieses Jahr melden sich mehr Leute zur Prüfung an als letztes Jahr.
+报考|父母希望她报考医学院，可是她更喜欢音乐。|Die Eltern möchten, dass sie sich für Medizin bewirbt, aber sie mag Musik lieber.
+起到|这个药没有起到作用。|Dieses Medikament hat nicht gewirkt.
+起到|老师的话对他起到了很大的帮助作用。|Die Worte des Lehrers haben ihm sehr geholfen.
+笔试|笔试不难。|Die schriftliche Prüfung ist nicht schwer.
+笔试|上午笔试，下午口试。|Vormittags ist die schriftliche, nachmittags die mündliche Prüfung.
+笔试|他通过了笔试，下个星期要参加面试。|Er hat die schriftliche Prüfung bestanden und hat nächste Woche das Vorstellungsgespräch.
+电动车|我买了一辆电动车。|Ich habe ein Elektrofahrzeug gekauft.
+电动车|他骑电动车上班。|Er fährt mit dem Elektroroller zur Arbeit.
+电动车|电动车又安静又环保，所以买的人越来越多。|Elektrofahrzeuge sind leise und umweltfreundlich, deshalb kaufen sie immer mehr Leute.
+考生|考生请进。|Die Prüflinge bitte eintreten.
+考生|考生们都很紧张。|Die Prüflinge sind alle nervös.
+考生|考试开始十五分钟以后，考生就不能进去了。|Fünfzehn Minuten nach Prüfungsbeginn dürfen Prüflinge nicht mehr hinein.
+景区|这个景区很大。|Dieses Ausflugsgebiet ist sehr groß.
+景区|景区里不能抽烟。|Im Ausflugsgebiet darf man nicht rauchen.
+景区|节假日景区人太多，我们还是下个月再去吧。|An Feiertagen ist es dort zu voll, gehen wir lieber nächsten Monat.
+网友|他是我的网友。|Er ist ein Internetfreund von mir.
+网友|很多网友喜欢这个视频。|Viele Internetnutzer mögen dieses Video.
+网友|她把问题发到网上，很快就有网友回答了。|Sie stellte ihre Frage ins Netz, und schnell antwortete jemand.
+月饼|中秋节的时候，全家人一起吃月饼、看月亮。|Zum Mittherbstfest isst die ganze Familie zusammen Mondkuchen und betrachtet den Mond.
+预习|你预习了吗？|Hast du dich auf den Unterricht vorbereitet?
+预习|上课以前应该先预习。|Vor dem Unterricht sollte man sich vorbereiten.
+预习|如果先预习课文，上课就容易听懂了。|Wenn man den Text vorher durcharbeitet, versteht man den Unterricht leichter.
+京剧|爷爷爱听京剧。|Opa hört gern Peking-Oper.
+京剧|你看过京剧吗？|Hast du schon einmal eine Peking-Oper gesehen?
+京剧|虽然听不懂京剧，但是我觉得衣服非常漂亮。|Ich verstehe die Peking-Oper zwar nicht, aber die Kostüme finde ich wunderschön.
+干活儿|爸爸在干活儿。|Papa arbeitet gerade.
+干活儿|他干活儿又快又好。|Er arbeitet schnell und gut.
+干活儿|大家一起干活儿，不到两个小时就做完了。|Alle packten mit an, in weniger als zwei Stunden war es geschafft.

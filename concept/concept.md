@@ -38,7 +38,9 @@ Alle Funktionen der Tabelle sind gebaut. Die Spalte „Version“ zeigt, in welc
 2. **Tippen nach Gehör** (5 Minuten): bevorzugt mit den drei größten Problemzeichen
 3. **Lesen** (10 Minuten): ein kurzer Text mit höchstens drei neuen Wörtern
 
-Neue Wörter kommen nur dazu, wenn weniger als 60 Karten fällig sind. So wächst kein Berg an Wiederholungen.
+Dazwischen kommen einige Wörter vom Deutschen aus und bis zu zwei Paare ähnlicher Zeichen.
+
+Neue Wörter aus der HSK-Liste kommen nur dazu, wenn weniger als 60 Karten fällig sind. So wächst kein Berg an Wiederholungen. Selbst gewählte Wörter bekommen immer mindestens fünf Plätze.
 
 ## Lernalgorithmus
 
@@ -46,7 +48,7 @@ Zwei Ebenen arbeiten zusammen: FSRS plant, **wann** ein Wort wiederkommt. Ein ei
 
 ### Wiederholung mit FSRS
 
-Jedes Wort hat eine Karte zum Erkennen. FSRS schätzt für jede Karte die Wahrscheinlichkeit R, dass sie noch gewusst wird. Fällig wird sie, wenn R unter 90 % sinkt. Das Tippen nach Gehör läuft über ganze Sätze und verändert die Fehlerwerte der Zeichen.
+Jedes Wort hat eine Karte zum Erkennen. FSRS schätzt für jede Karte die Wahrscheinlichkeit R, dass sie noch gewusst wird. Fällig wird sie, wenn R unter 90 % sinkt. Das Tippen nach Gehör läuft über ganze Sätze und verändert die Fehlerwerte der Zeichen. Dazu hat jedes Wort eine eigene Hör-Karte: Ist sie fällig, kommt ein Satz mit diesem Wort früher dran.
 
 ### Problemzeichen
 
@@ -183,7 +185,7 @@ Eine Lektion dauert etwa fünf Minuten und hat immer dieselben sechs Teile:
 - **Aus dem Text:** Kommt ein Muster in einem gelesenen Text mehrmals vor, schlägt die App die Lektion vor. Ein Tipp auf 了 im Leser führt direkt dorthin.
 - **Aus Fehlern:** Wer beim Tippen Wörter vertauscht, soll die passende Satzbau-Lektion bekommen. Das ist noch nicht gebaut.
 - **Wiederholung:** Jedes Thema hat eine eigene FSRS-Karte. Abgefragt wird immer mit einem neuen Satz, nie mit der Regel.
-- **Zeit:** Höchstens zweimal pro Woche ersetzt eine Lektion das Tippen nach Gehör. Es bleibt bei 25 Minuten.
+- **Zeit:** Höchstens zweimal pro Woche ersetzt eine Lektion das Tippen nach Gehör. Ein Termin pro Woche gehört einer neuen Lektion, damit Wiederholungen sie nicht verdrängen. Es bleibt bei 25 Minuten.
 
 ### So entstehen die Texte
 
@@ -219,7 +221,8 @@ Eine installierbare Web-App auf Azure ist der Kern, weil sie auf iPhone und Comp
 | Wiederholung | ts-fsrs | FSRS als fertige TypeScript-Bibliothek |
 | Worttrennung | eigenes Verfahren mit Wörterbuch und Häufigkeiten | klein, gleiches Ergebnis in App und Erweiterung, Korrekturen wirken sofort |
 | Wörterbuch | CC-CEDICT, HanDeDict | 10.057 HSK-Wörter auf Deutsch und Englisch, dazu rund 107.000 weitere auf Deutsch |
-| Zeichenbausteine | Make Me a Hanzi | Zerlegung für Merkhilfen |
+| Beispielsätze | Tatoeba, dazu eigene | drei je Wort bis HSK 4, vom leichten zum schweren, darüber hinaus soweit vorhanden |
+| Zeichenbausteine | Make Me a Hanzi | Zerlegung, dazu eigene Erklärungen auf Deutsch |
 | Hosting | Azure Static Web Apps, Gratis-Tarif | HTTPS, Anmeldung und Veröffentlichung über GitHub inklusive |
 | Server | Azure Functions, Table Storage | Abgleich und KI-Anbindung, ohne feste Grundgebühr |
 | Webseiten lesen | Mozilla Readability | entfernt Menüs und Werbung |
@@ -289,6 +292,8 @@ Sie sind für alle gleich, werden mit der App ausgeliefert und nicht abgeglichen
 | `lessons.ts` | 112 Grammatik-Lektionen in 12 Themen mit Rolle je Wort, Linien, Vergleich, Fehler und Übungen, davon 102 in grammar.json |
 | `stories.ts` | 10 kurze Geschichten mit Übersetzung |
 
+Kurze Sätze aus Lektionen und Geschichten dienen zusätzlich als Hörsätze.
+
 ### Persönliche Daten
 
 Jedes Ereignis hat eine `id` (UUID), eine Zeit `t` und eine Art `k`. In Table Storage liegt es in der Tabelle `answers`, getrennt nach Nutzer und sortiert nach Eingangszeit.
@@ -304,7 +309,12 @@ Jedes Ereignis hat eine `id` (UUID), eine Zeit `t` und eine Art `k`. In Table St
 | `read` | Text gelesen | Text, Anteil bekannter Wörter, Wortzahl |
 | `split` | Worttrennung berichtigt | falsch erkanntes Wort |
 | `gram` | Grammatik geübt | Thema, richtig oder falsch, Zeit |
-| `set` | Einstellung geändert, auch die Button-Farbe | geänderter Wert |
+| `mark` | Wort pausiert oder fortgesetzt, Familienwort oder Worttrennung zurückgenommen | Wort, Merkmal ja oder nein |
+| `say` | vom Deutschen aus auf Chinesisch gesagt | Wort, gewusst oder nicht, Zeit |
+| `ear` | Töne gehört oder ähnliche Zeichen unterschieden | Art, gefragt, geantwortet, Zeit |
+| `flag` | Fehler im Inhalt gemeldet | Stelle, Hinweis |
+| `undo` | Antwort zurückgenommen | ID des Ereignisses |
+| `set` | Einstellung geändert, auch Button-Farbe und Profilbild | geänderter Wert |
 
 Bei Wörtern mit mehreren Lesungen, etwa 行 (xíng, háng), zeigt die App nur die häufigste.
 
@@ -312,7 +322,7 @@ Bei Wörtern mit mehreren Lesungen, etwa 行 (xíng, háng), zeigt die App nur d
 
 - App und Erweiterung schicken neue Ereignisse und holen fehlende. Doppelte IDs entfallen, Konflikte gibt es dadurch nicht.
 - Danach wird der Stand aus der vereinten Liste neu berechnet.
-- Bei Einstellungen gilt die neueste Änderung. Entfernte Texte werden nur ausgeblendet.
+- Bei Einstellungen gilt die neueste Änderung. Entfernte Texte werden nur ausgeblendet. Ersetzte Profilfotos löscht der Server wirklich.
 
 ## KI-Texte und Familienwörter
 

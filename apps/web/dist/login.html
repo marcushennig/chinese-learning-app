@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11171B" />
+    <title>Hanzi – Anmeldung</title>
+    <script defer src="/login.js"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #11171b;
+        color: #e9eff0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 520px;
+        margin: auto;
+        padding: 40px 20px;
+      }
+      a {
+        color: #f2b84b;
+      }
+      .login {
+        display: block;
+        margin: 24px 0;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f2b84b;
+        color: #1c1503;
+        text-align: center;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hanzi</h1>
+      <p>
+        Diese App ist nur für eingeladene Personen. Bitte nimm zuerst deinen Einladungslink mit deinem
+        Microsoft-Konto an.
+      </p>
+      <a class="login" href="/.auth/login/aad?post_login_redirect_uri=/">Mit Microsoft anmelden</a>
+      <p>
+        Mit dem falschen Konto angemeldet?
+        <a href="/.auth/logout?post_logout_redirect_uri=/login">Abmelden und Konto wechseln</a>
+      </p>
+      <p id="storage-error" role="alert"></p>
+    </main>
+  </body>
+</html>

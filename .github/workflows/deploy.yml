@@ -1,0 +1,105 @@
+name: Testen und veröffentlichen
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm test
+      - name: App bauen
+        run: |
+          # 2.0.0 in package.json und Lauf 17 ergeben Version 2.0.17
+          export APP_VERSION="$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')").$GITHUB_RUN_NUMBER"
+          export APP_COMMIT="$GITHUB_SHA"
+          npm run build
+          echo "Version $APP_VERSION" >> "$GITHUB_STEP_SUMMARY"
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright, path: apps/web/test-results }
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: apps/web/dist }
+
+  api:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/api } }
+    services:
+      azurite:
+        image: mcr.microsoft.com/azure-storage/azurite
+        ports: ['10002:10002']
+    env:
+      # Öffentlich dokumentierter Schlüssel des Emulators, kein Geheimnis
+      TEST_STORAGE: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;TableEndpoint=http://127.0.0.1:10002/devstoreaccount1;
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/api/package-lock.json }
+      - run: npm ci
+      - run: npm test
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+        working-directory: apps/web
+      - run: npm ci && npm test
+        working-directory: apps/extension
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [web, api, extension]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # für die Versionsmarke
+    env:
+      SWA_CLI_DEPLOYMENT_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Zugang prüfen
+        run: '[[ -n "$SWA_CLI_DEPLOYMENT_TOKEN" ]] || { echo "::error::Secret fehlt. Einmal infra/deploy.sh mit --github ausführen."; exit 1; }'
+      - run: rm -rf apps/web/dist
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: apps/web/dist }
+      - run: npm ci --omit=dev
+        working-directory: apps/api
+      - name: Auf Azure veröffentlichen
+        run: |
+          set -o pipefail
+          npx -y @azure/static-web-apps-cli@2 deploy apps/web/dist --api-location apps/api --api-language node --api-version 22 --env production 2>&1 | tee deploy.log
+      - name: Prüfen, ob die neue Version online ist
+        run: |
+          want="$(jq -r .version apps/web/dist/version.json)"
+          url="$(sed 's/\x1b\[[0-9;]*m//g' deploy.log | grep -oE 'https://[a-z0-9.-]+\.azurestaticapps\.net' | tail -1 || true)"
+          [[ -n "$url" ]] || { echo "::error::Azure hat keine Adresse gemeldet. Siehe Schritt davor."; exit 1; }
+          for i in $(seq 1 20); do
+            got="$(curl -fsS --max-time 10 "$url/version.json" | jq -r .version || true)"
+            if [[ "$got" == "$want" ]]; then echo "Version $want ist online: $url" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 6
+          done
+          echo "::error::Online ist Version ${got:-unbekannt}, erwartet war $want."; exit 1
+      - name: Version markieren
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tag="v$(jq -r .version apps/web/dist/version.json)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes
