@@ -398,16 +398,12 @@ test('Schreiben: vormachen und selbst nachzeichnen', async ({ page }) => {
     await page.mouse.move(b.x + b.width * x2, b.y + b.height * y2, { steps: 8 })
     await page.mouse.up()
   }
-  // WebKit unter Linux verschluckt gelegentlich das Loslassen. Dann bleibt die Anzeige stehen,
-  // und man zeichnet den Strich wie von Hand noch einmal.
-  const until = (text: string, ...l: Parameters<typeof draw>) =>
-    expect(async () => {
-      if (!(await page.getByText(text).isVisible())) await draw(...l)
-      await expect(page.getByText(text)).toBeVisible({ timeout: 1500 })
-    }).toPass({ timeout: 10000 })
-  await until('Achte auf Anfang und Richtung', 0.9, 0.45, 0.1, 0.45) // falsche Richtung
-  await until('Zeichne Strich 2 von 2', 0.1, 0.47, 0.9, 0.42)
-  await until('alle Striche stimmen', 0.5, 0.08, 0.5, 0.95)
+  await draw(0.9, 0.45, 0.1, 0.45) // falsche Richtung
+  await expect(page.getByText('Achte auf Anfang und Richtung')).toBeVisible()
+  await draw(0.1, 0.47, 0.9, 0.42)
+  await expect(page.getByText('Zeichne Strich 2 von 2')).toBeVisible()
+  await draw(0.5, 0.08, 0.5, 0.95)
+  await expect(page.getByText('alle Striche stimmen')).toBeVisible()
 })
 
 test('Themen: alle neuen Wörter auf einmal vormerken', async ({ page }) => {

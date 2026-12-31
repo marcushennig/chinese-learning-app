@@ -67,6 +67,9 @@ export function Write({ z }: { z: string }) {
           role="img"
           aria-label={`Strichfolge von ${z}, ${total} ${total === 1 ? 'Strich' : 'Striche'}`}
           className={mode === 'draw' && n < total ? 'draw' : ''}
+          // Sonst markiert oder zieht der Browser mitten im Strich, und der Rest kommt nicht mehr an.
+          onMouseDown={(e) => mode === 'draw' && e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
             if (mode !== 'draw' || n >= total) return
             e.currentTarget.setPointerCapture(e.pointerId)
