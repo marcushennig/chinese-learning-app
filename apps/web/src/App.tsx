@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, type CSSProperties } from 'react'
 import { accent, ink, isHex, shades } from './color'
+import { DrillView } from './Drill'
 import { Fatal } from './Fatal'
 import { Find } from './Find'
 import { GramView, LessonView, TopicView } from './Gram'
@@ -80,7 +81,7 @@ export function App() {
         </div>
       </div>
     )
-  const full = view.v === 'learn' || view.v === 'place' || view.v === 'text',
+  const full = view.v === 'learn' || view.v === 'place' || view.v === 'drill' || view.v === 'text',
     tab =
       view.v === 'word'
         ? 'dict'
@@ -104,6 +105,7 @@ export function App() {
         {view.v === 'topic' && <TopicView key={view.t} t={view.t} go={go} />}
         {view.v === 'lesson' && <LessonView key={view.g} g={view.g} from={view.from} go={go} />}
         {view.v === 'learn' && <Learn done={() => go({ v: 'home' })} />}
+        {view.v === 'drill' && <DrillView key={view.d} d={view.d} done={() => go({ v: 'home' })} />}
         {view.v === 'place' && <Place done={() => go({ v: 'home' })} />}
         {!full && (
           <nav className="tabs" aria-label="Hauptmenü">
@@ -150,7 +152,9 @@ export function App() {
             close={() => setFind(false)}
             // Eine Lerneinheit oder Einstufung soll die Suche nicht abbrechen.
             more={
-              view.v === 'learn' || view.v === 'place' ? undefined : (z) => go({ v: 'word', z, from: view })
+              view.v === 'learn' || view.v === 'place' || view.v === 'drill'
+                ? undefined
+                : (z) => go({ v: 'word', z, from: view })
             }
           />
         )}

@@ -28,6 +28,9 @@ export type Ev =
   | (Base & { k: 'gram'; g: string; ok: boolean; ms: number }) // Grammatik-Übung
   | (Base & { k: 'mark'; z: string; fam?: boolean; pause?: boolean; split?: boolean }) // Merkmal setzen oder zurücknehmen
   | (Base & { k: 'undo'; x: string }) // macht das Ereignis mit dieser ID ungeschehen
+  | (Base & { k: 'say'; z: string; g: 1 | 3; ms: number }) // vom Deutschen aus auf Chinesisch gesagt
+  | (Base & { k: 'ear'; m: 'tone' | 'pair'; z: string; a: string; ms: number }) // Töne oder Verwechslung: gefragt, geantwortet
+  | (Base & { k: 'flag'; z: string; note: string }) // gemeldeter Fehler im Inhalt
   | (Base & { k: 'set'; v: Partial<Settings> }) // Einstellungen, damit sie eine Neuinstallation überstehen
 
 export type Word = { z: string; py: string; de: string; en: string; lv: number; fr: number }
@@ -48,6 +51,7 @@ export type CardX = Card & { ok: boolean; syn: boolean; born: number; again?: bo
 export type St = {
   rec: Map<string, CardX>
   typ: Map<string, CardX>
+  out: Map<string, CardX> // vom Deutschen ins Chinesische
   prior: Map<string, number>
   rated: Set<string> // Zeichen der laufenden Einstufung
   skill: Map<string, Skill>
@@ -69,6 +73,8 @@ export type St = {
   gram: Map<string, CardX>
   gramT: number[]
   gramNew: number[] // Zeitpunkte neuer Lektionen
+  tones: Map<string, { n: number; ok: number }> // je Ton 1 bis 4
+  flags: { id: string; z: string; note: string; t: number }[]
   set: Partial<Settings>
 }
 export type TextX = {
@@ -184,6 +190,7 @@ const fresh = (t: number): CardX => ({ ...createEmptyCard(new Date(t)), ok: fals
 const newState = (): St => ({
   rec: new Map(),
   typ: new Map(),
+  out: new Map(),
   prior: new Map(),
   rated: new Set(),
   skill: new Map(),
@@ -205,6 +212,8 @@ const newState = (): St => ({
   gram: new Map(),
   gramT: [],
   gramNew: [],
+  tones: new Map(),
+  flags: [],
   set: {},
 })
 
@@ -276,7 +285,9 @@ export function cleanSet(v: Partial<Settings>): Partial<Settings> {
   if (typeof v.en === 'boolean') o.en = v.en
   if (typeof v.btn === 'string') o.btn = v.btn
   if (['all', 'new', 'off'].includes(v.pin!)) o.pin = v.pin
+  if (Number.isInteger(v.goal) && v.goal! >= 5 && v.goal! <= 500) o.goal = v.goal
   if (isAvatar(v.ava)) o.ava = v.ava
+  if (typeof v.rank === 'string' && v.rank.trim().length <= 24) o.rank = v.rank.trim()
   return o
 }
 const toggle = (s: Set<string>, z: string, on?: boolean) => {
@@ -345,7 +356,28 @@ export function replay(evs: Ev[], d: Dict, onDay?: (day: number, st: St, t: numb
       st.gramT.push(ev.t)
       st.n++
       st.days.set(day, (st.days.get(day) ?? 0) + 1)
-    } else if (ev.k === 'set') Object.assign(st.set, cleanSet(ev.v))
+    } else if (ev.k === 'say') {
+      review(st.out, ev.z, ev.g, ev.t)
+      st.n++
+      st.days.set(day, (st.days.get(day) ?? 0) + 1)
+    } else if (ev.k === 'ear') {
+      const ok = ev.z === ev.a
+      st.n++
+      st.days.set(day, (st.days.get(day) ?? 0) + 1)
+      if (ev.m === 'tone') {
+        const t = ev.z.slice(-1),
+          c = st.tones.get(t) ?? { n: 0, ok: 0 }
+        st.tones.set(t, { n: c.n + 1, ok: c.ok + (ok ? 1 : 0) })
+      } else {
+        touch(st, ev.z, { c: ok ? 0 : 1 }, ok ? 0 : 2)
+        if (!ok) {
+          st.errs.c++
+          const key = [ev.z, ev.a].sort().join('')
+          st.conf.set(key, (st.conf.get(key) ?? 0) + 1)
+        }
+      }
+    } else if (ev.k === 'flag') st.flags.push({ id: ev.id, z: ev.z, note: ev.note, t: ev.t })
+    else if (ev.k === 'set') Object.assign(st.set, cleanSet(ev.v))
     else if (ev.k === 'done') assess(st, d, ev.t)
     else if (ev.k === 'rev') {
       const p = review(st.rec, ev.z, ev.g, ev.t)
@@ -507,6 +539,8 @@ export type Settings = {
   btn: string
   pin: 'all' | 'new' | 'off'
   ava: string // Profilbild, siehe avatar.ts
+  goal: number // Antworten am Tag
+  rank: string // Name in der Rangliste, leer: macht nicht mit
 }
 export const defaults: Settings = {
   minutes: 25,
@@ -516,6 +550,8 @@ export const defaults: Settings = {
   btn: '#F2B84B',
   pin: 'new',
   ava: '',
+  goal: 40,
+  rank: '',
 }
 
 export function problems(st: St) {
@@ -528,6 +564,8 @@ export function problems(st: St) {
     .sort((a, b) => b.v - a.v)
 }
 
+const OWN = 5 // Plätze für selbst gewählte Wörter
+export const sessionCap = (set: Settings) => Math.round(set.minutes * 1.4)
 export function queue(st: St, d: Dict, set: Settings, now: number) {
   const B = (z: string) => (st.fam.has(z) ? 1.5 : 1),
     eod = (dayOf(now) + 1) * DAY + new Date(now).getTimezoneOffset() * 60000
@@ -549,8 +587,11 @@ export function queue(st: St, d: Dict, set: Settings, now: number) {
   const rest = d.words
     .filter((w) => w.lv > 0 && w.lv <= next && !st.rec.has(w.z) && !st.paused.has(w.z) && !pend.includes(w))
     .sort((a, b) => freqF(b) * B(b.z) - freqF(a) * B(a.z))
-  const neu = due.length < 60 ? [...pend, ...rest].slice(0, Math.max(0, set.newPerDay - intro)) : []
-  const cap = Math.round(set.minutes * 1.4)
+  // Selbst gewählte Wörter kommen immer dran, auch bei vielen fälligen. Von der HSK-Liste nur, wenn Platz ist.
+  const left = Math.max(0, set.newPerDay - intro),
+    own = pend.slice(0, Math.max(left, OWN)),
+    neu = due.length < 60 ? [...own, ...rest.slice(0, Math.max(0, left - own.length))] : own
+  const cap = sessionCap(set)
   const prob = new Set(
       problems(st)
         .slice(0, 3)
@@ -576,7 +617,62 @@ export function queue(st: St, d: Dict, set: Settings, now: number) {
   const cards = due.slice(0, cap),
     step = Math.max(2, Math.floor(cards.length / (neu.length + 1)))
   neu.forEach((w, i) => cards.splice(Math.min(cards.length, (i + 1) * step + i), 0, w))
-  return { cards, due: due.length, neu: neu.length, sents }
+  return { cards, due: due.length, neu: neu.length, sents, says: says(st, d, set, now, cards) }
+}
+
+// Reine Grammatikwörter lassen sich ohne Satz nicht sinnvoll abfragen.
+const FUNC =
+  /^(的|地|得|了|着|过|吗|呢|吧|啊|呀|嘛|把|被|给|就|才|都|也|还|又|再|个|只|条|件|位|本|张|次|所|之|其|而|于|以|与|及|则|即|将|向|对|对于|关于|为|由|从|在|是|有|这|那|这个|那个|这些|那些|一个|一些|上|下|里|中|来|去|到|会|能|要|可以|很|不|没|没有|和|跟)$/
+/** Wörter, die vom Deutschen aus gesagt werden: nur, was beim Lesen schon sitzt und heute nicht als Karte kommt. */
+export function says(st: St, d: Dict, set: Settings, now: number, skip: Word[] = [], max?: number) {
+  const n = max ?? Math.max(2, Math.round(set.minutes / 5)),
+    no = new Set(skip.map((w) => w.z))
+  const fit = d.words.filter((w) => {
+    const c = st.rec.get(w.z)
+    return (
+      w.lv > 0 &&
+      !FUNC.test(w.z) &&
+      !/^(verbindet|Partikel|Zähl|ZEW|markiert|zeigt|bildet)/i.test(w.de) &&
+      c?.ok &&
+      c.stability >= 7 &&
+      !no.has(w.z) &&
+      !st.paused.has(w.z) &&
+      w.de
+    )
+  })
+  const due = fit
+      .filter((w) => +(st.out.get(w.z)?.due ?? Infinity) <= now)
+      .sort((a, b) => +st.out.get(a.z)!.due - +st.out.get(b.z)!.due),
+    neu = fit.filter((w) => !st.out.has(w.z)).sort((a, b) => freqF(b) - freqF(a))
+  // Ein Platz bleibt für Neues, sonst wächst der Vorrat nicht.
+  const old = due.slice(0, neu.length ? Math.max(1, n - 1) : n)
+  return [...old, ...neu.slice(0, n - old.length)]
+}
+
+/** Tage, bis kein Rückstand mehr bleibt, bei einer Lerneinheit am Tag ohne neue Wörter. null: so nicht zu schaffen. */
+export function catchUp(st: St, d: Dict, set: Settings, now: number): number | null {
+  const cap = sessionCap(set),
+    cards = [...st.rec].filter(([z]) => d.byZ.has(z) && !st.paused.has(z)).map(([, c]) => c as Card)
+  for (let day = 0; day < 180; day++) {
+    const t = now + day * DAY,
+      due: number[] = []
+    cards.forEach((c, i) => {
+      if (+c.due <= t) due.push(i)
+    })
+    if (due.length <= cap) return day
+    due.sort((a, b) => +cards[a].due - +cards[b].due)
+    for (const i of due.slice(0, cap)) cards[i] = f.next(cards[i], new Date(t), 3).card
+  }
+  return null
+}
+
+/** Lerntage in Folge. Der heutige Tag darf noch fehlen. */
+export function streak(st: St, now: number) {
+  let day = dayOf(now),
+    n = 0
+  if (!st.days.has(day)) day--
+  while (st.days.has(day--)) n++
+  return n
 }
 
 export const BINS = [0, 0.35, 0.75, 1.25, 1.75, 2.5, 4]

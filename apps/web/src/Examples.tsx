@@ -11,7 +11,8 @@ const short = (s: string, n = 70) => (s.length > n ? s.slice(0, n - 2).replace(/
 
 /** Satz mit Pinyin. Maus darüber oder Antippen zeigt Aussprache und Bedeutung von Wort und Zeichen. */
 export function Gloss({ toks }: { toks: [string, string][] }) {
-  const [tip, setTip] = useState<Tip | null>(null)
+  const [tip, setTip] = useState<Tip | null>(null),
+    by = useRef('') // Safari meldet beim Klick nach einem Tippen manchmal eine Maus
   useEffect(() => {
     if (!tip) return
     const away = (e: Event) => {
@@ -45,11 +46,15 @@ export function Gloss({ toks }: { toks: [string, string][] }) {
               type="button"
               className={`tok tap${tip?.k === k ? ' on' : ''}`}
               aria-expanded={tip?.k === k}
+              onPointerDown={(e) => {
+                by.current = e.pointerType
+              }}
               onPointerOver={hover(k)}
               onPointerLeave={(e) => e.pointerType === 'mouse' && setTip(null)}
               onClick={(e) => {
                 const c = at(e.target),
-                  mouse = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse'
+                  mouse = by.current === 'mouse'
+                by.current = ''
                 setTip(!mouse && tip?.k === k && tip.c === c ? null : { k, c, el: e.currentTarget })
               }}
             >

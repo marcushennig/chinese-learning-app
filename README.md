@@ -71,7 +71,9 @@ Richte im Portal unter „Kostenverwaltung“ ein Budget von 1 € mit Mail-Bena
 
 Die App ist online nur für eingeladene Microsoft-Konten zugänglich. Beim ersten Mal braucht jede Person Internet und muss ihren Einladungslink annehmen. Danach in der App unter „Einstellungen“ abmelden; für einen Kontowechsel mit dem anderen Microsoft-Konto wieder anmelden. Jede Person hat ihren eigenen Lernstand und Abgleich.
 
-**Profilbild:** Unter „Einstellungen → Profilbild“ wählt jede Person ein Tier oder ein eigenes Foto, unabhängig vom Bild des Microsoft-Kontos. Fotos werden auf dem Gerät zugeschnitten und verkleinert, ohne Aufnahmeort, und wie andere Einstellungen abgeglichen. „Bild entfernen“ blendet das Foto überall aus; frühere Bilder bleiben wie alle Einträge im Verlauf und in Sicherungsdateien.
+**Profilbild:** Unter „Einstellungen → Profilbild“ wählt jede Person ein Tier oder ein eigenes Foto, unabhängig vom Bild des Microsoft-Kontos. Fotos werden auf dem Gerät zugeschnitten und verkleinert, ohne Aufnahmeort, und wie andere Einstellungen abgeglichen. Ein neues Bild oder „Bild entfernen“ löscht das alte Foto auf dem Server und beim nächsten Abgleich auf den anderen Geräten. Nur in Sicherungsdateien, die du vorher gespeichert hast, bleibt es enthalten.
+
+**Rangliste:** Unter „Statistik“ kann jede Person freiwillig mitmachen. Nur Teilnehmer sehen einander, und zwar Name, Profilbild, Antworten und Lerntage der Woche, sichere Zeichen und HSK-Stand, nie die Mailadresse. „Nicht mehr mitmachen“ löscht den Eintrag auf dem Server. Wer 60 Tage nicht da war, wird nicht mehr angezeigt. Die Werte berechnet die App jeder Person selbst; der Server prüft nur ihre Form.
 
 Weitere Personen lädst du im [Azure-Portal](https://portal.azure.com) bei der Static Web App unter **Settings → Role Management → Invite** ein: Provider **Microsoft Entra ID**, die E-Mail-Adresse des Microsoft-Kontos und Rolle `learner` eintragen. Den erzeugten Link selbst an die Person schicken. Hier lassen sich Rollen auch entziehen. Das Skript erstellt nur die erste Einladung; der Gratis-Tarif erlaubt bis zu 25 Nutzer mit eingeladenen Rollen.
 
@@ -101,6 +103,12 @@ Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüss
 
 - **Vertippt?** Der Pfeil oben in der Lerneinheit nimmt die letzte Kartenantwort zurück.
 - **Karte pausieren:** nach dem Aufdecken oder in der Wortansicht. Unter „Einstellungen → Deine Korrekturen“ setzt du pausierte Wörter fort und machst „Falsch getrennt“ rückgängig.
+- **Extra üben:** Auf der Startseite gibt es Töne hören, Auf Chinesisch sagen und Ähnliche Zeichen. Die beiden letzten kommen auch in der Lerneinheit vor.
+- **Schreiben:** Auf der Seite eines Zeichens zeigt „Vormachen“ die Strichfolge, „Selbst schreiben“ prüft deine Striche.
+- **Aufnehmen:** „Mich aufnehmen“ dient nur dem Vergleich mit dem Vorbild. Die Aufnahme bleibt im Arbeitsspeicher und wird nie verschickt.
+- **Themen:** Unter „Wörter“ gibt es Wortfelder wie „Beim Arzt“. „Alle neuen lernen“ merkt sie vor; sie verteilen sich über die nächsten Lerneinheiten.
+- **Erinnerung:** Unter „Einstellungen → Lernen“ entsteht ein täglicher Kalendereintrag.
+- **Fehler im Inhalt:** „Fehler melden“ sammelt sie unter „Einstellungen → Gemeldete Fehler“, zum Weitergeben als Datei.
 - **Wort suchen:** Die Lupe gibt es in jeder Ansicht, auch mitten in der Lerneinheit; am Computer auch mit `/` oder `Strg`/`Cmd`+`K`. Gesucht wird nach Zeichen, Pinyin oder Deutsch, auch außerhalb des HSK-Wortschatzes. „Lernen“ nimmt das Wort auf.
 - **Am Computer:** Enter deckt auf, `1` bis `4` bewertet, danach wählt `1` bis `3` die Fehlerart.
 - **Einstufung:** Jede Seite wird sofort gespeichert. Beim Wiederholen ändern sich nur Zeichen, die du neu bewertest. Echte Antworten zählen mehr als „kenne ich“.
@@ -172,6 +180,12 @@ Mit laufendem Speicher-Emulator [Azurite](https://learn.microsoft.com/azure/stor
 Die Form der Ereignisse steht in `apps/api/src/events.js` und gilt für App, Erweiterung und Server.
 
 Neue Fassung veröffentlichen: `bash infra/deploy.sh deine@mail.de --build` (bei anderer Gruppe und Region `RG` und `REGION` wie oben angeben). App, API und Browser-Erweiterung nach diesem Update zusammen aktualisieren: ältere Clients können wegen des Kontenschutzes nicht mehr abgleichen.
+
+Aufnahmen und Strichfolgen neu laden (dauert je nach Verbindung etwa 20 Minuten, lässt sich fortsetzen):
+
+```bash
+python3 -I tools/media/fetch.py /tmp/hanzi-media && python3 tools/media/build.py /tmp/hanzi-media
+```
 
 Wörterbuch neu bauen (braucht `pip install pypinyin` und beide Quellen als Git-Klon):
 `python3 tools/import/build_dict.py <complete-hsk-vocabulary> <HanDeDict> apps/web/src/data/dict.json`

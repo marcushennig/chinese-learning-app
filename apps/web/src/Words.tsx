@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react'
 import { story } from './ai'
 import { date, Forget } from './charts'
-import { DAY, f, joinPy, recall, type Err } from './core'
+import { DAY, f, joinPy, recall, type Err, type Word } from './core'
 import { ExampleList } from './Examples'
 import { LearnBtn, useSearch, WordRow } from './Find'
 import { allTexts, ReadTitle, useLex } from './Read'
+import { Recorder } from './Recorder'
+import { Report } from './Report'
 import { RootCard, RootLine } from './Roots'
 import { log, useApp } from './store'
-import { look } from './text'
+import { look, status } from './text'
+import { TOPICS_W } from './topics'
+import { Write } from './Write'
 import { D, de, ERR, FindBtn, Head, I, mean, Say, type View } from './ui'
 
 const STEP = 60
@@ -30,7 +34,17 @@ export function DictView({ go }: { go: (v: View) => void }) {
       const [lv, n] = (sessionStorage.getItem('dict') ?? '').split(',').map(Number)
       return { lv: lv || (mine.length ? 0 : 1), n: n || STEP }
     }),
+    [tid, setTid] = useState(() => sessionStorage.getItem('topic') ?? ''),
+    theme = (id: string) => {
+      setTid(id)
+      try {
+        sessionStorage.setItem('topic', id)
+      } catch {
+        /* egal */
+      }
+    },
     choose = (lv: number, n = STEP) => {
+      theme('')
       setPick({ lv, n })
       try {
         sessionStorage.setItem('dict', `${lv},${n}`)
@@ -42,7 +56,15 @@ export function DictView({ go }: { go: (v: View) => void }) {
       () => a.d.words.filter((w) => w.lv === pick.lv).sort((x, y) => x.fr - y.fr),
       [a.d, pick.lv],
     ),
-    list = q.trim() ? hits : pick.lv ? level.slice(0, pick.n) : mine
+    { lex, err: lexErr } = useLex(),
+    topic = TOPICS_W.find((t) => t.id === tid),
+    field = useMemo(
+      () => topic?.words.map((z): Word => a.d.byZ.get(z) ?? { ...look(z, a.d, lex), fr: 1e6 }) ?? [],
+      [topic, a.d, lex, a.evs],
+    ),
+    fresh = field.filter((w) => status(a.st, w.z) === 'new' && w.de),
+    list = q.trim() ? hits : topic ? field : pick.lv ? level.slice(0, pick.n) : mine,
+    byLevel = !topic && pick.lv > 0
   return (
     <main className="col wide">
       <Head t="Wörter" find={false} />
@@ -68,18 +90,52 @@ export function DictView({ go }: { go: (v: View) => void }) {
       {!q.trim() && (
         <div className="pills" role="group" aria-label="Wörter auswählen">
           {mine.length > 0 && (
-            <button aria-pressed={!pick.lv} onClick={() => choose(0)}>
+            <button aria-pressed={!pick.lv && !topic} onClick={() => choose(0)}>
               Zuletzt gelernt
             </button>
           )}
           {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-            <button key={n} aria-pressed={pick.lv === n} onClick={() => choose(n)}>
+            <button key={n} aria-pressed={pick.lv === n && !topic} onClick={() => choose(n)}>
               HSK {n === 7 ? '7–9' : n}
             </button>
           ))}
         </div>
       )}
-      {!q.trim() && pick.lv > 0 && (
+      {!q.trim() && (
+        <div className="pills" role="group" aria-label="Thema auswählen">
+          {TOPICS_W.map((t) => (
+            <button key={t.id} aria-pressed={tid === t.id} onClick={() => theme(tid === t.id ? '' : t.id)}>
+              {t.t}
+            </button>
+          ))}
+        </div>
+      )}
+      {!q.trim() && topic && (
+        <div className="between">
+          <p className="sm mu">
+            {field.length} Wörter, {fresh.length} davon neu für dich
+          </p>
+          {fresh.length > 0 && (
+            <button
+              className="sec"
+              disabled={!lex && !lexErr} // sonst fehlten Wörter, die nur im großen Wörterbuch stehen
+              onClick={() =>
+                void log(
+                  fresh.map((w) => ({
+                    k: 'add' as const,
+                    z: w.z,
+                    fam: false,
+                    ...(a.d.byZ.has(w.z) ? {} : { py: w.py, de: w.de }),
+                  })),
+                )
+              }
+            >
+              Alle neuen lernen
+            </button>
+          )}
+        </div>
+      )}
+      {!q.trim() && byLevel && (
         <p className="sm mu">{level.length.toLocaleString('de-DE')} Wörter, die häufigsten zuerst</p>
       )}
       {note && <p className="mu">{note}</p>}
@@ -89,12 +145,12 @@ export function DictView({ go }: { go: (v: View) => void }) {
           <WordRow
             key={w.z}
             w={w}
-            hsk={!!q.trim() || !pick.lv}
+            hsk={!!q.trim() || !byLevel}
             onClick={() => go({ v: 'word', z: w.z, from: { v: 'dict' } })}
           />
         ))}
       </div>
-      {!q.trim() && pick.lv > 0 && level.length > pick.n && (
+      {!q.trim() && byLevel && level.length > pick.n && (
         <button className="sec" onClick={() => choose(pick.lv, pick.n + STEP)}>
           Mehr anzeigen
         </button>
@@ -164,6 +220,7 @@ export function WordView({ z, from, go }: { z: string; from: View; go: (v: View)
               }
             />
           )}
+          {[...z].length === 1 && <Write z={z} />}
           {[...z].length > 1 && (
             <section>
               <h2>Zeichen</h2>
@@ -224,7 +281,7 @@ export function WordView({ z, from, go }: { z: string; from: View; go: (v: View)
             (w || x.de) &&
             (wait ? (
               <button className="main" disabled>
-                Kommt als Nächstes dran
+                Vorgemerkt, kommt bald dran
               </button>
             ) : (
               <LearnBtn w={x} />
@@ -303,7 +360,12 @@ export function WordView({ z, from, go }: { z: string; from: View; go: (v: View)
               ))}
             </section>
           )}
+          <section className="stack">
+            <h2>Aussprache üben</h2>
+            <Recorder />
+          </section>
           <Mini z={z} go={go} here={here} />
+          <Report z={z} />
         </div>
       </div>
     </main>

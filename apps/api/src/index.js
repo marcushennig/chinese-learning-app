@@ -2,6 +2,7 @@ import { app } from '@azure/functions'
 import { ai } from './ai.js'
 import { handle } from './handler.js'
 import { page } from './page.js'
+import { rank } from './rank.js'
 import { tableStore } from './tables.js'
 
 let store
@@ -27,5 +28,6 @@ const route = (name, run) =>
     },
   })
 route('sync', (q) => handle({ ...q, store: open() }))
+route('rank', (q) => rank({ ...q, store: open() }))
 route('ai', (q) => ai({ ...q, counter: (u, d) => open().count(u, d) }))
 route('page', (q) => page({ ...q, counter: (u, d) => open().count(u, d, 'page') }))

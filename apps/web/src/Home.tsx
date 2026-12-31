@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Backup } from './Backup'
-import { charRecall, dayOf, problems, queue } from './core'
+import { date } from './charts'
+import { catchUp, charRecall, DAY, dayOf, problems, queue, sessionCap, streak } from './core'
 import { useSuggest } from './Gram'
 import { etaText, Steps, useLevel } from './level'
 import { Avatar } from './Profile'
@@ -46,7 +47,10 @@ export function Home({ go }: { go: Go }) {
   const pick = usePick(),
     gram = useSuggest().due
   const today = a.st.days.get(dayOf(Date.now())) ?? 0,
-    pr = problems(a.st).slice(0, 3)
+    pr = problems(a.st).slice(0, 3),
+    row = streak(a.st, Date.now()),
+    behind = q.due - Math.min(q.due, sessionCap(a.set)),
+    back = useMemo(() => (behind > 0 ? catchUp(a.st, a.d, a.set, Date.now()) : 0), [behind, a.st, a.d, a.set])
   const secure = useMemo(
     () => [...charRecall(a.st, Date.now()).values()].filter((r) => r >= 0.8).length,
     [a.st],
@@ -115,7 +119,7 @@ export function Home({ go }: { go: Go }) {
               z="认"
               py="rèn"
               t="Erkennen"
-              s={`${q.cards.length} Wörter${q.neu ? `, davon ${q.neu} neu` : ''}${q.due > q.cards.length - q.neu ? `. ${q.due - q.cards.length + q.neu} weitere warten` : ''}`}
+              s={`${q.cards.length} Wörter${q.neu ? `, davon ${q.neu} neu` : ''}`}
             />
             <Row
               z={gram ? '语' : '听'}
@@ -123,6 +127,14 @@ export function Home({ go }: { go: Go }) {
               t={gram ? 'Grammatik' : 'Tippen nach Gehör'}
               s={gram ? (a.st.gram.has(gram) ? 'Wiederholung' : 'Neue Lektion') : `${q.sents.length} Sätze`}
             />
+            {q.says.length > 0 && (
+              <Row
+                z="说"
+                py="shuō"
+                t="Auf Chinesisch sagen"
+                s={`${q.says.length} ${q.says.length === 1 ? 'Wort' : 'Wörter'} vom Deutschen aus`}
+              />
+            )}
             {pick && (
               <Row
                 z="读"
@@ -134,7 +146,55 @@ export function Home({ go }: { go: Go }) {
             <button className="main" onClick={() => go({ v: 'learn' })}>
               {today ? 'Weiterlernen' : 'Jetzt lernen'}
             </button>
-            {today > 0 && <div className="sm mu">Heute schon {today} Antworten</div>}
+            {behind > 0 && (
+              <p className="sm mu">
+                {behind} weitere Wörter warten. Das ist kein Problem: Die App holt zuerst die wichtigsten.{' '}
+                {back === null
+                  ? 'Mit mehr Zeit am Tag wird der Rückstand kleiner.'
+                  : `Mit einer Lerneinheit am Tag bist du etwa am ${date(Date.now() + back * DAY)} wieder auf dem Laufenden.`}
+              </p>
+            )}
+          </section>
+          <section className="card" aria-label="Tagesziel">
+            <div className="between">
+              <h2>{today >= a.set.goal ? 'Tagesziel geschafft' : 'Tagesziel'}</h2>
+              <span className="mono sm">
+                {today} / {a.set.goal}
+              </span>
+            </div>
+            <div className="bar">
+              <i style={{ width: `${Math.min(1, today / a.set.goal) * 100}%` }} />
+            </div>
+            <span className="sm mu">
+              {row > 1
+                ? `${row} Tage in Folge${today ? '' : '. Lerne heute, damit es weitergeht.'}`
+                : row === 1
+                  ? today
+                    ? 'Der erste Tag. Morgen wird eine Serie daraus.'
+                    : 'Gestern gelernt. Heute wird eine Serie daraus.'
+                  : 'Antworten zählen für dein Tagesziel.'}
+            </span>
+          </section>
+          <section className="stack">
+            <h2>Extra üben</h2>
+            <div className="tiles drills">
+              {(
+                [
+                  ['tone', '听', 'Töne hören'],
+                  ['say', '说', 'Auf Chinesisch sagen'],
+                  ['pair', '买卖', 'Ähnliche Zeichen'],
+                ] as const
+              ).map(([d, z, t]) => (
+                <button key={d} onClick={() => go({ v: 'drill', d })}>
+                  <span className="hz lc" style={{ fontSize: 26 }} aria-hidden="true">
+                    {z}
+                  </span>
+                  <span className="sm" style={{ display: 'block' }}>
+                    {t}
+                  </span>
+                </button>
+              ))}
+            </div>
           </section>
         </div>
         <div className="colstack">

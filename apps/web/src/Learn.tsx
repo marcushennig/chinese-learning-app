@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Forget } from './charts'
 import { align, DAY, f, joinPy, plain, queue, strip, type Err, type Ev, type Sent, type Word } from './core'
+import { PairCard, SayCard } from './Drill'
 import { ExampleList, Gloss } from './Examples'
+import { loadExamples } from './examples-data'
 import { Build, LessonBody, useSuggest } from './Gram'
 import { usePick } from './Home'
+import { quizzes, type Quiz } from './pairs'
 import { Reader, useLex } from './Read'
+import { Report } from './Report'
 import { RootLine } from './Roots'
 import { say, useSpeech } from './speech'
 import { log, sync, useApp } from './store'
@@ -17,6 +21,9 @@ export function Learn({ done }: { done: () => void }) {
     [cards, setCards] = useState(q.cards),
     [i, setI] = useState(0),
     [si, setSi] = useState(0),
+    [vi, setVi] = useState(0), // gesprochene Wörter
+    [pi, setPi] = useState(0), // Verwechslungen
+    [pairs, setPairs] = useState<Quiz[]>([]),
     [ok, setOk] = useState({ n: 0, r: 0 }),
     // Stand vor jeder Karte, damit sich ein Fehlgriff zurücknehmen lässt
     [past, setPast] = useState<
@@ -29,8 +36,18 @@ export function Learn({ done }: { done: () => void }) {
     [rd, setRd] = useState(false)
   const sents = g ? [] : q.sents,
     again = useRef(new Set<string>()),
-    total = cards.length + sents.length + (g ? 1 : 0) + (text ? 1 : 0),
-    pos = i + si + (g && gd ? 1 : 0) + (rd ? 1 : 0)
+    total = cards.length + q.says.length + pairs.length + sents.length + (g ? 1 : 0) + (text ? 1 : 0),
+    pos = i + vi + pi + si + (g && gd ? 1 : 0) + (rd ? 1 : 0)
+  useEffect(() => {
+    let on = true
+    loadExamples().then(
+      (ex) => on && setPairs(quizzes(a.st, a.d, ex, 2)),
+      () => {},
+    )
+    return () => {
+      on = false
+    }
+  }, []) // eslint-disable-line
   const mark = (r: boolean) => setOk((o) => ({ n: o.n + 1, r: o.r + (r ? 1 : 0) }))
   const step = (evs?: Promise<Ev[]>) => {
     setPast((p) => [...p, { evs, cards, i, ok, again: new Set(again.current) }])
@@ -49,7 +66,7 @@ export function Learn({ done }: { done: () => void }) {
     if (evs) await log(evs.map((e) => ({ k: 'undo' as const, x: e.id })))
   }
   // Solange nach den Karten noch nichts anderes erledigt ist
-  const canUndo = past.length > 0 && !gd && !rd && si === 0
+  const canUndo = past.length > 0 && !gd && !rd && vi + pi + si === 0
   let body: ReactNode
   if (i < cards.length) {
     const w = cards[i],
@@ -92,6 +109,30 @@ export function Learn({ done }: { done: () => void }) {
         big
         onDone={() => {
           setGd(true)
+          scrollTo(0, 0)
+        }}
+      />
+    )
+  else if (vi < q.says.length)
+    body = (
+      <SayCard
+        key={`s${vi}`}
+        w={q.says[vi]}
+        next={(r) => {
+          mark(r)
+          setVi(vi + 1)
+          scrollTo(0, 0)
+        }}
+      />
+    )
+  else if (pi < pairs.length)
+    body = (
+      <PairCard
+        key={`p${pi}`}
+        q={pairs[pi]}
+        next={(r) => {
+          mark(r)
+          setPi(pi + 1)
           scrollTo(0, 0)
         }}
       />
@@ -349,6 +390,7 @@ function Card({
           Diese Karte pausieren
         </button>
       )}
+      {step === 'show' && !rep && <Report z={w.z} />}
       {step === 'why' && (
         <div className="stack">
           <div>Was hat gefehlt?</div>

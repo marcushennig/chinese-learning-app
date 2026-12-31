@@ -5,6 +5,7 @@ package-lock.json
 apps/web/src/data/
 apps/web/public/lex.csv
 apps/web/public/examples.csv
+apps/web/public/strokes/
 concept/
 tools/
 test-results/

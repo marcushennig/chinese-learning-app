@@ -14,6 +14,25 @@ export default defineConfig(({ mode }) => ({
         includeAssets: ['icon-180.png'],
         workbox: {
           globPatterns: ['**/*.{js,css,html,woff2,png,csv}'],
+          globIgnores: ['strokes/**', 'audio/**'],
+          // Aufnahmen und Strichfolgen bleiben nach dem ersten Mal auf dem Gerät.
+          runtimeCaching: [
+            {
+              urlPattern: /\/audio\/.*\.mp3$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'audio',
+                rangeRequests: true,
+                cacheableResponse: { statuses: [200] },
+                expiration: { maxEntries: 3000 },
+              },
+            },
+            {
+              urlPattern: /\/strokes\/\d+\.json$/,
+              handler: 'CacheFirst',
+              options: { cacheName: 'strokes', cacheableResponse: { statuses: [200] } },
+            },
+          ],
           maximumFileSizeToCacheInBytes: 8_000_000,
           navigateFallbackDenylist: [/^\/\.auth/, /^\/api/, /^\/login/, /^\/logout/],
         },

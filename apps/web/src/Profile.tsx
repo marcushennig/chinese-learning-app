@@ -3,9 +3,10 @@ import { area, AVATARS, isPhoto, paint, shrink, type Crop } from './avatar'
 import { saveSet, useApp } from './store'
 import { D, I } from './ui'
 
-/** Rundes Profilbild. Ohne Auswahl erscheint das angegebene Symbol. */
-export function Avatar({ s = 28, icon = D.user }: { s?: number; icon?: string }) {
-  const { ava } = useApp().set
+/** Rundes Profilbild, ohne Angabe das eigene. Ohne Auswahl erscheint das angegebene Symbol. */
+export function Avatar({ s = 28, icon = D.user, ava: own }: { s?: number; icon?: string; ava?: string }) {
+  const mine = useApp().set.ava,
+    ava = own ?? mine
   if (!ava) return <I d={icon} s={Math.min(s, 40)} />
   return isPhoto(ava) ? (
     <img className="ava" src={ava} alt="" width={s} height={s} />

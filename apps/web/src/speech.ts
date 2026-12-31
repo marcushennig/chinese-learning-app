@@ -1,5 +1,34 @@
-// Sprachausgabe des Geräts: Stimme wählen, längere Texte satzweise vorlesen, anhalten.
+// Aussprache: für häufige Wörter echte Aufnahmen, sonst die Sprachausgabe des Geräts.
 import { useSyncExternalStore } from 'react'
+import audio from './data/audio.json'
+
+const words = new Set(audio.w.split(' ')),
+  chars = audio.c as Record<string, string>
+/** Einzelne Zeichen kommen als Silbe mit der Lesung der App, damit 长 nicht falsch klingt. */
+export const recording = (text: string) =>
+  chars[text] ? `syl/${chars[text]}` : text && words.has(text) ? `hsk/${text}` : null
+/** Silben mit Aufnahmen in mehreren Tönen, etwa mai: 1234 */
+export const TONES = audio.t as Record<string, string>
+// Ein einziges Element: iPhones erlauben weiteres Abspielen nur dort, wo schon einmal getippt wurde.
+let player: HTMLAudioElement | undefined
+export function play(file: string, slow = false, failed = () => {}) {
+  stop()
+  if (typeof Audio === 'undefined') return failed()
+  const p = (player ??= new Audio()),
+    id = run,
+    url = `${import.meta.env.BASE_URL}audio/${file.split('/').map(encodeURIComponent).join('/')}.mp3`
+  let done = false
+  const fail = () => {
+    if (!done && id === run) failed()
+    done = true
+  }
+  p.onerror = fail
+  p.src = url
+  p.playbackRate = slow ? 0.7 : 1
+  p.play().catch(fail)
+  // Einmal ganz laden, damit die Aufnahme später ohne Netz da ist
+  if (navigator.serviceWorker?.controller) void fetch(url).catch(() => {})
+}
 
 const synth = () => (typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis)
 type State = { speaking: string; missing: boolean }
@@ -37,12 +66,18 @@ export const useSpeech = () =>
 export function stop() {
   run++
   synth()?.cancel()
+  player?.pause()
   if (state.speaking) put({ speaking: '' })
 }
 /** Teilt nach Satzenden, weil manche Browser lange Texte nach rund 15 Sekunden abbrechen. */
 export const chunks = (text: string) =>
   (text.match(/[^。！？!?\n]+[。！？!?]*[”"’」]?/g) ?? []).map((s) => s.trim()).filter(Boolean)
 export function say(text: string, rate = 0.9) {
+  const file = recording(text)
+  if (file) play(file, rate < 0.7, () => speak(text, rate))
+  else speak(text, rate)
+}
+function speak(text: string, rate: number) {
   const s = synth()
   if (!s) return
   stop()

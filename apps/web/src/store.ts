@@ -1,10 +1,11 @@
 import Dexie, { type Table } from 'dexie'
 import { useSyncExternalStore } from 'react'
 import { NetworkError, readSession, validAccount, type Account } from './account'
-import { usable, valid } from '../../api/src/events.js'
+import { oldPhotos, setsPicture, usable, valid, withoutPhoto } from '../../api/src/events.js'
+import { monday, score, type RankRow } from './rank'
 import { extraSentences } from './sentences'
 import { parseLex, type Lex } from './text'
-import { defaults, extend, makeDict, replay, type Dict, type Ev, type Settings, type St } from './core'
+import { dayOf, defaults, extend, makeDict, replay, type Dict, type Ev, type Settings, type St } from './core'
 
 type Row = Ev & { synced: 0 | 1 | 2 } // 0: offen, 1: gesichert, 2: vom Server abgelehnt
 class Db extends Dexie {
@@ -188,6 +189,7 @@ export async function log(list: NewEv[]): Promise<Ev[]> {
   } catch {
     put({ volatile: true })
   }
+  if (add.some(setsPicture)) await forgetPhotos()
   clearTimeout(later)
   later = setTimeout(() => void sync(), 5000)
   return add
@@ -208,7 +210,24 @@ async function merge(list: Ev[], synced: 0 | 1) {
   extend(snap.d, add)
   const st = replay(evs, snap.d)
   put({ evs, st, set: { ...snap.set, ...st.set } })
+  if (add.some(setsPicture)) await forgetPhotos()
   return add.length
+}
+/** Nimmt ersetzte Profilfotos auch auf diesem Gerät aus dem Verlauf. Der Server macht dasselbe. */
+async function forgetPhotos() {
+  const old = new Set(oldPhotos(snap.evs).map((e) => e.id))
+  if (!old.size) return
+  put({ evs: snap.evs.map((e) => (old.has(e.id) ? withoutPhoto(e) : e)) })
+  try {
+    await db?.ev
+      .where('id')
+      .anyOf([...old])
+      .modify((r) => {
+        Object.assign(r, withoutPhoto(r))
+      })
+  } catch {
+    put({ volatile: true })
+  }
 }
 
 /** Weiterlernen bleibt möglich, die Antworten warten auf dem Gerät. */
@@ -278,6 +297,8 @@ export async function sync() {
     await db?.kv.put({ k: 'format', v: FORMAT })
     await db?.kv.put({ k: 'syncedAt', v: at })
     put({ sync: { state: 'ok', user, at, open: await count(0), rejected: await count(2) } })
+    // Eigener Platz bleibt aktuell, auch wenn man die Rangliste nicht öffnet. Fehler stören hier nicht.
+    void rank(false).catch(() => {})
   } catch (e) {
     put({
       sync: {
@@ -296,6 +317,43 @@ export async function sync() {
   }
 }
 
+let shared = ''
+/** Teilt den eigenen Stand und holt die Rangliste. Wer nicht mehr mitmacht, wird gelöscht. */
+export async function rank(list = true): Promise<RankRow[]> {
+  const { rank: name, ava } = snap.set,
+    me = name ? { name, ava, ...score(snap.st, snap.d, Date.now()) } : null
+  if (DEMO) return me ? [{ ...me, me: true }, ...sampleRanks()] : []
+  if (!account) return []
+  if (!me && !(await db?.kv.get('ranked'))?.v) return []
+  const now = JSON.stringify(me)
+  if (!list && now === shared) return []
+  // Vor dem Senden merken: Kommt nur die Antwort nicht an, wird später trotzdem gelöscht.
+  if (me) await db?.kv.put({ k: 'ranked', v: true })
+  const r = await fetch('/api/rank', {
+    method: 'POST',
+    redirect: 'manual',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ expectedUser: account.id, me, list }),
+  }).catch(() => {
+    throw new Error('Kein Netz. Die Rangliste braucht eine Verbindung.')
+  })
+  if (r.status === 401 || r.type === 'opaqueredirect')
+    throw new Error('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.')
+  if (!r.ok) throw new Error('Die Rangliste ist gerade nicht erreichbar.')
+  const body = (await r.json()) as { list: RankRow[] }
+  shared = now
+  if (!me) await db?.kv.put({ k: 'ranked', v: false })
+  return body.list
+}
+const sampleRanks = (): RankRow[] => {
+  const week = monday(dayOf(Date.now()))
+  return [
+    { name: 'Lena', ava: '🦊', week, n: 214, chars: 811, hsk: 3.4, days: 5 },
+    { name: 'Jonas', ava: '🐼', week, n: 96, chars: 402, hsk: 2.1, days: 3 },
+    { name: 'Mei', ava: '', week, n: 41, chars: 655, hsk: 2.9, days: 2 },
+  ]
+}
+
 /** Direkt zur Anmeldung. Die Seite /login würde das gemerkte Konto auf diesem Gerät vergessen. */
 export const LOGIN = '/.auth/login/aad?post_login_redirect_uri=/'
 export function logout() {
@@ -311,7 +369,7 @@ type Claude = {
 }
 export type Sample = { (q: string, o?: object): Promise<{ text: string }> }
 export const host = () => (window as unknown as { claude?: Claude }).claude
-async function download(name: string, type: string, text: string) {
+export async function download(name: string, type: string, text: string) {
   const h = DEMO ? host() : undefined
   if (h) {
     const d = await h.use('downloads')
@@ -362,11 +420,13 @@ export async function exportCsv() {
   const undone = new Set(snap.evs.flatMap((e) => (e.k === 'undo' ? [e.x] : [])))
   const rows = snap.evs
     .filter((e) => !undone.has(e.id))
-    .filter((e) => e.k === 'rev' || e.k === 'typ')
+    .filter((e) => e.k === 'rev' || e.k === 'typ' || e.k === 'say')
     .map((e) =>
       e.k === 'rev'
         ? [new Date(e.t).toISOString(), 'erkennen', e.z, e.g, e.e ?? '', '', e.ms]
-        : [new Date(e.t).toISOString(), 'tippen', e.s, '', '', e.a, e.ms],
+        : e.k === 'say'
+          ? [new Date(e.t).toISOString(), 'sagen', e.z, e.g, '', '', e.ms]
+          : [new Date(e.t).toISOString(), 'tippen', e.s, '', '', e.a, e.ms],
     )
   await download(
     `hanzi-${stamp()}.csv`,

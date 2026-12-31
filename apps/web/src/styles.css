@@ -981,6 +981,119 @@ th.r + th.r {
   cursor: grab;
 }
 
+.rank {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rank li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 10px;
+  border-radius: 12px;
+}
+.rank li > :first-child {
+  width: 28px;
+}
+.rank .me {
+  background: var(--s2);
+}
+.rank b {
+  font-weight: 500;
+}
+.rank .pic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  color: var(--mu);
+}
+
+/* Übungen */
+.gap {
+  display: inline-block;
+  min-width: 1.2em;
+  text-align: center;
+  border-bottom: 2px solid var(--acc);
+}
+.grid .tone {
+  padding: 14px 16px;
+  background: var(--s2);
+  text-align: left;
+  gap: 2px;
+}
+.tone b {
+  font-size: 26px;
+  font-weight: 500;
+}
+.tone.good {
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.tone.bad {
+  box-shadow: inset 0 0 0 2px var(--err);
+}
+.drills button {
+  text-align: left;
+}
+.report {
+  min-height: 36px;
+  align-self: center;
+}
+.writebox {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.writebox svg {
+  width: min(220px, 55%);
+  aspect-ratio: 1;
+  flex: none;
+  background: var(--s1);
+  border-radius: 14px;
+}
+.writebox svg.draw {
+  touch-action: none;
+  cursor: crosshair;
+}
+.writebox path {
+  fill: none;
+}
+.writebox .guide {
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-dasharray: 20 20;
+}
+.writebox .done {
+  fill: var(--tx);
+}
+.writebox .todo {
+  fill: var(--line);
+}
+.writebox .run {
+  stroke: var(--acc);
+  stroke-width: 200;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: run linear forwards;
+}
+.writebox :is(.ink, .hint) {
+  stroke: var(--acc);
+  stroke-width: 36;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.writebox .hint {
+  opacity: 0.45;
+}
+@keyframes run {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Wortsuche: am Handy ganzer Bildschirm, sonst ein Fenster in der Mitte */
 .find {
   width: 100%;

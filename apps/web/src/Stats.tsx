@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Calib, date, Hist, LevelChart } from './charts'
 import { charRecall, DAY, dayOf, problems, type Err } from './core'
 import { etaText, Steps, useLevel } from './level'
+import { Ranking } from './Ranking'
 import { exportCsv, useApp } from './store'
 import { de, ERR, Head, lvl, Seg, type View } from './ui'
 
@@ -92,6 +93,7 @@ export function Stats({ go }: { go: (v: View) => void }) {
             </div>
           ))}
         </section>
+        <Ranking />
         <section className="card">
           <div>
             <h2>
@@ -193,6 +195,27 @@ export function Stats({ go }: { go: (v: View) => void }) {
             </table>
           )}
         </section>
+        {a.st.tones.size > 0 && (
+          <section className="card">
+            <div>
+              <h2>Töne hören</h2>
+              <p className="sm mu">So oft hast du den Ton richtig erkannt.</p>
+            </div>
+            {['1', '2', '3', '4']
+              .flatMap((t) => (a.st.tones.has(t) ? [[t, a.st.tones.get(t)!] as const] : []))
+              .map(([t, x]) => (
+                <div key={t} className="row">
+                  <span style={{ width: 60 }}>{t}. Ton</span>
+                  <div className="bar grow">
+                    <i style={{ width: `${(x.ok / x.n) * 100}%` }} />
+                  </div>
+                  <span className="mono sm" style={{ width: 84, textAlign: 'right' }}>
+                    {x.ok} von {x.n}
+                  </span>
+                </div>
+              ))}
+          </section>
+        )}
         {a.st.reads.length > 0 && (
           <section className="card">
             <div>

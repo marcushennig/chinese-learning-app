@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { usable, valid } from './events.js'
+import { oldPhotos, usable, valid } from './events.js'
 import { handle, principal } from './handler.js'
 import { tableStore } from './tables.js'
 const memory = () => {
@@ -118,4 +118,24 @@ test('Ereignisse: Form wird je Art geprüft, neue Arten bleiben berechenbar', ()
     assert.ok(!valid(e) && !usable(e), JSON.stringify(e))
   assert.ok(usable({ ...b, k: 'zukunft' }) && !valid({ ...b, k: 'zukunft' }))
   assert.ok(!valid({ ...b, k: 'constructor' }))
+})
+
+test('ein ersetztes oder entferntes Profilfoto wird wirklich gelöscht', async () => {
+  const pic = (x) => 'data:image/jpeg;base64,' + x.repeat(40)
+  const s = (id, t, ava) => ({ id, t, k: 'set', v: { ava, en: true } })
+  assert.deepEqual(
+    oldPhotos([s('a', 1, pic('A')), s('b', 3, pic('B')), s('c', 2, '🐼')]).map((e) => e.id),
+    ['a'],
+  )
+  if (!real) return
+  const { store, a } = setup(),
+    send = (events, now) => handle({ header: head(a), body: { expectedUser: a, events }, store, now })
+  await send([s('eins', 1, pic('A')), ev('antwort')], 1e9)
+  let r = await send([s('zwei', 2, pic('B'))], 1e9 + 1)
+  const text = () => JSON.stringify(r.jsonBody.events)
+  assert.ok(!text().includes('AAAA') && text().includes('BBBB'))
+  r = await send([s('drei', 3, '')], 1e9 + 2)
+  assert.ok(!text().includes('BBBB'))
+  assert.deepEqual(ids(r), ['antwort', 'drei', 'eins', 'zwei'])
+  assert.ok(r.jsonBody.events.filter((e) => e.k === 'set').every((e) => e.v.en === true && valid(e)))
 })

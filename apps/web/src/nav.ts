@@ -4,7 +4,7 @@ import type { Go, View } from './ui'
 
 // find: Die Wortsuche liegt offen über der Ansicht und hat einen eigenen Eintrag, damit „Zurück“ sie schließt.
 type Entry = { view: View; prev?: View; y?: number; find?: boolean }
-const VIEWS = 'home dict stats more learn place read gram family word text lesson topic'.split(' ')
+const VIEWS = 'home dict stats more learn place read gram family word text lesson topic drill'.split(' ')
 const entry = (): Entry | null => {
   const s = history.state as Entry | null
   return s && VIEWS.includes(s.view?.v) ? s : null

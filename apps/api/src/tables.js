@@ -4,8 +4,10 @@
 // Kommt eine Sendung nach einem Netzabbruch doppelt an, entsteht eine zweite Zeile mit derselben ID.
 // Das ist unschädlich, denn die App übernimmt jede ID nur einmal.
 import { TableClient, odata } from '@azure/data-tables'
+import { oldPhotos, withoutPhoto } from './events.js'
 
 export const TABLE = 'answers'
+const RANK = '~rank' // eigener Bereich, „~“ kommt in Nutzer-IDs nicht vor
 const key = (st) => String(Math.max(0, Math.floor(st))).padStart(15, '0')
 
 export function tableStore(connection, options) {
@@ -28,6 +30,21 @@ export function tableStore(connection, options) {
         i = j
       }
     },
+    /** Nimmt ersetzte Profilfotos aus den gespeicherten Einträgen. */
+    async scrub(user) {
+      const rows = []
+      const q = c.listEntities({
+        queryOptions: { filter: odata`PartitionKey eq ${user}`, select: ['rowKey', 'e'] },
+      })
+      for await (const r of q) if (r.e.includes('"ava"')) rows.push({ rowKey: r.rowKey, e: JSON.parse(r.e) })
+      const old = new Set(oldPhotos(rows.map((r) => r.e)).map((e) => e.id))
+      for (const r of rows)
+        if (old.has(r.e.id))
+          await c.upsertEntity(
+            { partitionKey: user, rowKey: r.rowKey, e: JSON.stringify(withoutPhoto(r.e)) },
+            'Replace',
+          )
+    },
     /** Tageszähler je Nutzer und Dienst, in einem eigenen Bereich der Tabelle. */
     async count(user, day, kind = 'ai') {
       const id = { partitionKey: `${kind}_${user}`, rowKey: day }
@@ -48,6 +65,23 @@ export function tableStore(connection, options) {
         } // gleichzeitig geändert, noch einmal
       }
       return Infinity
+    },
+    async setRank(user, row, at) {
+      await c.upsertEntity(
+        { partitionKey: RANK, rowKey: user, at: String(at), e: JSON.stringify(row) },
+        'Replace',
+      )
+    },
+    async dropRank(user) {
+      await c.deleteEntity(RANK, user).catch((e) => {
+        if (e.statusCode !== 404) throw e
+      })
+    },
+    async ranks() {
+      const out = []
+      for await (const r of c.listEntities({ queryOptions: { filter: odata`PartitionKey eq ${RANK}` } }))
+        out.push({ user: r.rowKey, at: Number(r.at), row: JSON.parse(r.e) })
+      return out
     },
     async list(user, since, limit) {
       const out = []

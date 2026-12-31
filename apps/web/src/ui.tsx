@@ -12,6 +12,7 @@ export type View =
   | { v: 'text'; x: string; from: View }
   | { v: 'lesson'; g: string; from: View }
   | { v: 'topic'; t: string }
+  | { v: 'drill'; d: 'say' | 'tone' | 'pair' }
 export type Go = (v: View) => void
 
 export const I = ({ d, s = 24 }: { d: string; s?: number }) => (
@@ -42,6 +43,7 @@ export const D = {
   trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
   back: 'M15 5l-7 7 7 7',
   undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+  mic: 'M12 4a2.500 2.500 0 0 0-2.500 2.500v5a2.500 2.500 0 0 0 5 0v-5A2.500 2.500 0 0 0 12 4zM6 11a6 6 0 0 0 12 0M12 17v4',
   stop: 'M7 7h10v10H7z',
   close: 'M6 6l12 12M18 6L6 18',
   say: 'M4 9.5h3.500L12 6v12l-4.500-3.500H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11',

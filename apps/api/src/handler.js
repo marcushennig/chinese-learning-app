@@ -1,5 +1,5 @@
-// Abgleich: Antworten werden nur angehängt, nie geändert oder gelöscht.
-import { valid } from './events.js'
+// Abgleich: Antworten werden nur angehängt, nie geändert oder gelöscht. Ausnahme: ersetzte Profilfotos.
+import { setsPicture, valid } from './events.js'
 
 export const PAGE = 1000
 const OVERLAP = 5 * 60 * 1000 // fängt Uhrenabweichung und parallele Schreibvorgänge ab
@@ -32,6 +32,8 @@ export async function handle({ header, body, store, now = Date.now() }) {
   // Dieselbe ID darf in einer Sendung nur einmal vorkommen, sonst lehnt der Speicher das ganze Paket ab.
   const once = [...new Map(good.map((e) => [e.id, e])).values()]
   if (once.length) await store.add(user, once, now)
+  // Ein neues oder entferntes Profilbild löscht die früheren Fotos auch aus dem Speicher.
+  if (once.some(setsPicture)) await store.scrub?.(user)
   const rows = await store.list(user, since, PAGE),
     more = rows.length === PAGE,
     last = rows.at(-1)?.st ?? since

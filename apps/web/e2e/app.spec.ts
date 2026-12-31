@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
 type Server = {
@@ -86,7 +87,7 @@ test('abgelaufene Anmeldung unterbricht die Lerneinheit nicht', async ({ page })
   await page.getByRole('button', { name: 'Beenden' }).click()
   await expect(page.getByText('Deine Anmeldung ist abgelaufen')).toBeVisible()
   await page.reload()
-  await expect(page.getByText('Heute schon 1 Antworten')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Tagesziel' })).toContainText('1 / 40')
   s.state = 'in'
   await page.reload()
   await expect.poll(() => s.got.filter((e) => e.k === 'rev').length).toBe(1)
@@ -293,4 +294,166 @@ test('Profilbild: Tier oder eigenes Foto, bleibt nach dem Neuladen', async ({ pa
   await expect(page.getByRole('alert')).toContainText('lässt sich nicht öffnen')
   await page.getByRole('button', { name: 'Bild entfernen' }).click()
   await expect(pic).toHaveCount(0)
+})
+
+test('Rangliste: erst nach Zustimmung, vergleicht mit anderen, Abmelden löscht', async ({ page }) => {
+  await open(page, placed)
+  const got: { me: { name: string } | null; list: boolean }[] = []
+  await page.route('**/api/rank', async (r) => {
+    const b = r.request().postDataJSON()
+    got.push(b)
+    const list = b.me
+      ? [
+          { ...b.me, me: true },
+          { ...b.me, name: 'Lena', ava: '🦊', n: 50, chars: 0 },
+        ]
+      : []
+    await r.fulfill({ json: { list } })
+  })
+  await page.getByRole('button', { name: 'Statistik', exact: true }).click()
+  await expect(heading(page, 'Rangliste')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Mitmachen' })).toBeDisabled()
+  expect(got).toEqual([])
+  await page.getByLabel('Dein Name in der Rangliste').fill('Anna')
+  await page.getByRole('button', { name: 'Mitmachen' }).click()
+  const rows = page.locator('.rank li')
+  await expect(rows).toHaveText([/1\..*Lena.*50/, /2\..*Anna \(du\).*0/])
+  expect(JSON.stringify(got)).not.toContain('test@example.com')
+  await page.getByRole('button', { name: 'Zeichen', exact: true }).click()
+  await expect(rows).toHaveText([/1\..*Anna/, /1\..*Lena/])
+  await page.getByRole('button', { name: 'Nicht mehr mitmachen' }).click()
+  await expect(page.getByRole('button', { name: 'Mitmachen' })).toBeVisible()
+  await expect.poll(() => got.at(-1)?.me).toBeNull()
+})
+
+// Eingestuft, alles aus HSK 1 bis 3 sitzt: genug Stoff für alle Übungen
+const chars = Object.keys(JSON.parse(readFileSync('src/data/audio.json', 'utf8')).c as Record<string, string>)
+const knows = [
+  ...chars.map((z, i) => ({ id: `p${i}`, t: T - 9e6 + i, k: 'place', z, v: 2 })),
+  { id: 'd', t: T, k: 'done' },
+]
+
+test('Töne hören: Aufnahme wird geladen, Antwort gezählt', async ({ page }) => {
+  const s = await open(page, knows)
+  const file = page.waitForResponse((r) => /\/audio\/syl\/\w+\.mp3$/.test(r.url()))
+  await page.getByRole('button', { name: 'Töne hören' }).click()
+  const r = await file
+  expect([200, 206]).toContain(r.status())
+  await expect(heading(page, 'Welchen Ton hörst du?')).toBeVisible()
+  const tone = /(\d)\.mp3$/.exec(r.url())![1]
+  await page.getByRole('button', { name: new RegExp(`${tone}\\. Ton`) }).click()
+  await expect(heading(page, 'Richtig')).toBeVisible()
+  await expect(page.getByText('nicht erreichbar')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Weiter', exact: true }).click()
+  await expect(page.getByText('2 / 10')).toBeVisible()
+  await page.getByRole('button', { name: 'Beenden' }).click()
+  await expect.poll(() => s.got.filter((e) => e.k === 'ear')).toMatchObject([{ m: 'tone' }])
+  await page.getByRole('button', { name: 'Statistik', exact: true }).click()
+  await expect(page.getByText('1 von 1')).toBeVisible()
+})
+
+test('Auf Chinesisch sagen und ähnliche Zeichen', async ({ page }) => {
+  const s = await open(page, knows)
+  await page.getByRole('button', { name: 'Auf Chinesisch sagen' }).click()
+  await expect(page.getByText('Wie heißt das auf Chinesisch?')).toBeVisible()
+  await expect(page.locator('main [lang=zh-CN]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  await expect(page.locator('main [lang=zh-CN]')).toHaveCount(1)
+  await page.getByRole('button', { name: /Gewusst$/ }).click()
+  await expect(page.getByText('2 / 10')).toBeVisible()
+  await page.getByRole('button', { name: 'Beenden' }).click()
+  await page.getByRole('button', { name: 'Ähnliche Zeichen' }).click()
+  await expect(heading(page, 'Welches Zeichen passt?')).toBeVisible()
+  await page.keyboard.press('1')
+  await expect(page.getByRole('status')).toHaveText(/Richtig|ist richtig, nicht/)
+  await page.getByRole('button', { name: 'Weiter', exact: true }).click()
+  await page.getByRole('button', { name: 'Beenden' }).click()
+  await expect
+    .poll(() =>
+      s.got
+        .map((e) => e.k)
+        .filter((k) => /say|ear/.test(k))
+        .sort(),
+    )
+    .toEqual(['ear', 'say'])
+})
+
+test('Schreiben: vormachen und selbst nachzeichnen', async ({ page }) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByLabel('Wörterbuch durchsuchen').fill('十')
+  await page.locator('.item').first().click()
+  const pad = page.getByRole('img', { name: 'Strichfolge von 十, 2 Striche' })
+  await page.getByRole('button', { name: 'Vormachen' }).click()
+  await expect(pad.locator('.done')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Selbst schreiben' }).click()
+  await pad.scrollIntoViewIfNeeded()
+  const b = (await pad.boundingBox())!
+  const draw = async (x1: number, y1: number, x2: number, y2: number) => {
+    await page.mouse.move(b.x + b.width * x1, b.y + b.height * y1)
+    await page.mouse.down()
+    await page.mouse.move(b.x + b.width * x2, b.y + b.height * y2, { steps: 8 })
+    await page.mouse.up()
+  }
+  await draw(0.9, 0.45, 0.1, 0.45) // falsche Richtung
+  await expect(page.getByText('Achte auf Anfang und Richtung')).toBeVisible()
+  await draw(0.1, 0.47, 0.9, 0.42)
+  await expect(page.getByText('Zeichne Strich 2 von 2')).toBeVisible()
+  await draw(0.5, 0.08, 0.5, 0.95)
+  await expect(page.getByText('alle Striche stimmen')).toBeVisible()
+})
+
+test('Themen: alle neuen Wörter auf einmal vormerken', async ({ page }) => {
+  const s = await open(page, placed)
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByRole('button', { name: 'Beim Arzt' }).click()
+  await expect(page.getByRole('button', { name: /头疼/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Alle neuen lernen' }).click()
+  await expect(page.getByText(/, 0 davon neu/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Alle neuen lernen' })).toHaveCount(0)
+  await expect.poll(() => s.got.filter((e) => e.k === 'add').length, { timeout: 12000 }).toBeGreaterThan(20)
+})
+
+test('Fehler melden, Tagesziel und Erinnerung', async ({ page }) => {
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Grammatik', exact: true }).click()
+  await page.locator('.item.les, .topics button').first().click()
+  if (await page.locator('.item.les').count()) await page.locator('.item.les').first().click()
+  await page.getByRole('button', { name: 'Fehler melden' }).click()
+  await page.getByLabel('Was stimmt nicht?').fill('Ton falsch')
+  await page.getByRole('button', { name: 'Melden', exact: true }).click()
+  await expect(page.getByText('Gemeldet.')).toBeVisible()
+  await page.getByRole('button', { name: 'Heute', exact: true }).click()
+  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await expect(page.getByText('Ton falsch')).toBeVisible()
+  await page.getByRole('button', { name: /erledigt$/ }).click()
+  await expect(heading(page, 'Gemeldete Fehler')).toHaveCount(0)
+  const got = page.waitForEvent('download')
+  await page.getByLabel('Uhrzeit der Erinnerung').fill('07:30')
+  await page.getByRole('button', { name: 'In den Kalender' }).click()
+  const text = readFileSync(await (await got).path(), 'utf8')
+  expect(text).toContain('T073000')
+})
+
+test('eigene Aussprache aufnehmen', async ({ page }) => {
+  // Ein Ton aus dem Rechner statt eines Mikrofons
+  await page.addInitScript(() => {
+    MediaDevices.prototype.getUserMedia = async () => {
+      const c = new AudioContext(),
+        o = c.createOscillator(),
+        out = c.createMediaStreamDestination()
+      o.connect(out)
+      o.start()
+      return out.stream
+    }
+  })
+  await open(page, placed)
+  await page.getByRole('button', { name: 'Wörter', exact: true }).click()
+  await page.getByLabel('Wörterbuch durchsuchen').fill('银行')
+  await page.locator('.item').first().click()
+  await page.getByRole('button', { name: 'Mich aufnehmen' }).click()
+  await page.waitForTimeout(400)
+  await page.getByRole('button', { name: 'Aufnahme beenden' }).click()
+  await page.getByRole('button', { name: 'Meine Aufnahme' }).click()
+  await expect(page.getByRole('alert')).toHaveCount(0)
 })

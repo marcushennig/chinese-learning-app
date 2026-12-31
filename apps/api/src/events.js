@@ -24,7 +24,24 @@ const SHAPE = {
   set: (e) => !!e.v && typeof e.v === 'object' && !Array.isArray(e.v),
   mark: (e) => word(e.z) && flag(e.fam) && flag(e.pause) && flag(e.split),
   undo: (e) => word(e.x),
+  say: (e) => word(e.z) && [1, 3].includes(e.g) && num(e.ms),
+  ear: (e) => ['tone', 'pair'].includes(e.m) && word(e.z) && word(e.a) && num(e.ms),
+  flag: (e) => word(e.z) && str(e.note),
 }
+/** Fotos, die ein neueres Profilbild ersetzt hat. Sie werden wirklich gelöscht, nicht nur ausgeblendet. */
+const photo = (e) => e.k === 'set' && str(e.v?.ava) && e.v.ava.startsWith('data:')
+export function oldPhotos(events) {
+  let last = null
+  for (const e of events)
+    if (e.k === 'set' && str(e.v?.ava) && (!last || e.t > last.t || (e.t === last.t && e.id > last.id)))
+      last = e
+  return events.filter((e) => photo(e) && e.id !== last?.id)
+}
+export const withoutPhoto = (e) => {
+  const { ava: _, ...v } = e.v
+  return { ...e, v }
+}
+export const setsPicture = (e) => e.k === 'set' && str(e.v?.ava)
 const known = (k) => Object.hasOwn(SHAPE, k)
 const base = (e) =>
   !!e && typeof e === 'object' && str(e.id) && e.id.length > 0 && num(e.t) && Math.abs(e.t) < 8e15 && str(e.k)

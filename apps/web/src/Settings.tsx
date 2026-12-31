@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Backup } from './Backup'
+import { date } from './charts'
 import { COLORS, isHex } from './color'
 import { Profile } from './Profile'
+import { calendar } from './reminder'
 import { say } from './speech'
 import {
   DEMO,
+  download,
   exportJson,
   exportLegacy,
   importJson,
@@ -40,6 +43,42 @@ function Pick({ v }: { v: string }) {
         onInput={(e) => previewSet({ btn: e.currentTarget.value })}
       />
     </label>
+  )
+}
+function Reminder() {
+  const [t, setT] = useState('19:00'),
+    [ok, setOk] = useState(false)
+  return (
+    <div className="stack">
+      <span className="sm mu">Tägliche Erinnerung</span>
+      <div className="row">
+        <input
+          type="time"
+          className="field"
+          aria-label="Uhrzeit der Erinnerung"
+          style={{ width: 120 }}
+          value={t}
+          onChange={(e) => setT(e.target.value)}
+        />
+        <button
+          className="sec grow"
+          disabled={!t}
+          onClick={() =>
+            void download('hanzi-erinnerung.ics', 'text/calendar', calendar(t)).then(
+              () => setOk(true),
+              () => {},
+            )
+          }
+        >
+          In den Kalender
+        </button>
+      </div>
+      <span className="sm mu">
+        {ok
+          ? 'Öffne die Datei, um den Termin zu übernehmen. Ändern oder löschen kannst du ihn im Kalender.'
+          : 'Dein Kalender erinnert dich dann jeden Tag, auch ohne Netz.'}
+      </span>
+    </div>
   )
 }
 export function More({ go }: { go: (v: View) => void }) {
@@ -78,6 +117,20 @@ export function More({ go }: { go: (v: View) => void }) {
               ]}
             />
           </div>
+          <div className="stack">
+            <span className="sm mu">Tagesziel: Antworten am Tag</span>
+            <Seg
+              v={s.goal}
+              set={(goal) => void saveSet({ goal })}
+              o={[
+                [20, '20'],
+                [40, '40'],
+                [60, '60'],
+                [100, '100'],
+              ]}
+            />
+          </div>
+          <Reminder />
           <div className="stack">
             <span className="sm mu">Bedeutungen</span>
             <Seg
@@ -220,6 +273,45 @@ export function More({ go }: { go: (v: View) => void }) {
             )}
           </section>
         )}
+        {a.st.flags.length > 0 && (
+          <section className="card">
+            <div>
+              <h2>Gemeldete Fehler</h2>
+              <p className="sm mu">
+                Sichere die Liste als Datei und gib sie jemandem, der Chinesisch spricht.
+              </p>
+            </div>
+            {a.st.flags.map((x) => (
+              <div key={x.id} className="row">
+                <span className="grow" style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+                  {x.z}
+                  <span className="sm mu" style={{ display: 'block' }}>
+                    {x.note || 'ohne Hinweis'}
+                  </span>
+                </span>
+                <button
+                  className="sm mu"
+                  aria-label={`${x.z} erledigt`}
+                  onClick={() => void log([{ k: 'undo', x: x.id }])}
+                >
+                  Erledigt
+                </button>
+              </div>
+            ))}
+            <button
+              className="sec"
+              onClick={() =>
+                void download(
+                  'hanzi-fehler.txt',
+                  'text/plain',
+                  a.st.flags.map((x) => `${date(x.t)}\t${x.z}\t${x.note}`).join('\n'),
+                ).catch(() => {})
+              }
+            >
+              Liste als Datei sichern
+            </button>
+          </section>
+        )}
         {!DEMO && (
           <section className="card">
             <h2>Alter Lernstand</h2>
@@ -259,9 +351,11 @@ export function More({ go }: { go: (v: View) => void }) {
       </div>
       <p className="sm mu">
         HSK-Liste: drkameleon/complete-hsk-vocabulary (MIT), Englisch: CC-CEDICT (CC BY-SA), Deutsch:
-        HanDeDict (CC BY-SA), angepasst. Bausteine: Make Me a Hanzi (LGPL). Beispielsätze: Tatoeba (CC BY 2.0
-        FR), Schriftzeichen vereinfacht. Zeichenerklärungen, eigene Beispielsätze, Geschichten und Grammatik
-        sind KI-erstellt und noch nicht von Muttersprachlern geprüft.
+        HanDeDict (CC BY-SA), angepasst. Bausteine: Make Me a Hanzi (LGPL). Strichfolge: Make Me a Hanzi und
+        Arphic (Arphic Public License). Aufnahmen: Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas
+        Vion, Hugo Pierre Lopez. Beispielsätze: Tatoeba (CC BY 2.0 FR), Schriftzeichen vereinfacht.
+        Zeichenerklärungen, eigene Beispielsätze, Geschichten und Grammatik sind KI-erstellt und noch nicht
+        von Muttersprachlern geprüft.
       </p>
     </main>
   )

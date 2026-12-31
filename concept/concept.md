@@ -38,7 +38,9 @@ Alle Funktionen der Tabelle sind gebaut. Die Spalte „Version“ zeigt, in welc
 2. **Tippen nach Gehör** (5 Minuten): bevorzugt mit den drei größten Problemzeichen
 3. **Lesen** (10 Minuten): ein kurzer Text mit höchstens drei neuen Wörtern
 
-Neue Wörter kommen nur dazu, wenn weniger als 60 Karten fällig sind. So wächst kein Berg an Wiederholungen.
+Dazwischen kommen einige Wörter vom Deutschen aus und bis zu zwei Paare ähnlicher Zeichen.
+
+Neue Wörter aus der HSK-Liste kommen nur dazu, wenn weniger als 60 Karten fällig sind. So wächst kein Berg an Wiederholungen. Selbst gewählte Wörter bekommen immer mindestens fünf Plätze.
 
 ## Lernalgorithmus
 
@@ -308,6 +310,9 @@ Jedes Ereignis hat eine `id` (UUID), eine Zeit `t` und eine Art `k`. In Table St
 | `split` | Worttrennung berichtigt | falsch erkanntes Wort |
 | `gram` | Grammatik geübt | Thema, richtig oder falsch, Zeit |
 | `mark` | Wort pausiert oder fortgesetzt, Familienwort oder Worttrennung zurückgenommen | Wort, Merkmal ja oder nein |
+| `say` | vom Deutschen aus auf Chinesisch gesagt | Wort, gewusst oder nicht, Zeit |
+| `ear` | Töne gehört oder ähnliche Zeichen unterschieden | Art, gefragt, geantwortet, Zeit |
+| `flag` | Fehler im Inhalt gemeldet | Stelle, Hinweis |
 | `undo` | Antwort zurückgenommen | ID des Ereignisses |
 | `set` | Einstellung geändert, auch Button-Farbe und Profilbild | geänderter Wert |
 
@@ -317,7 +322,7 @@ Bei Wörtern mit mehreren Lesungen, etwa 行 (xíng, háng), zeigt die App nur d
 
 - App und Erweiterung schicken neue Ereignisse und holen fehlende. Doppelte IDs entfallen, Konflikte gibt es dadurch nicht.
 - Danach wird der Stand aus der vereinten Liste neu berechnet.
-- Bei Einstellungen gilt die neueste Änderung. Entfernte Texte werden nur ausgeblendet.
+- Bei Einstellungen gilt die neueste Änderung. Entfernte Texte werden nur ausgeblendet. Ersetzte Profilfotos löscht der Server wirklich.
 
 ## KI-Texte und Familienwörter
 

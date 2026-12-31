@@ -5,6 +5,7 @@ import { LESSONS, rich, ROLES, STAGES, toks, TOPICS, type Lesson, type Role, typ
 import { say } from './speech'
 import { log, useApp } from './store'
 import { allTexts } from './Read'
+import { Report } from './Report'
 import { D, Head, I, type Go, type View } from './ui'
 
 const st = (c: Role) => ({
@@ -333,6 +334,7 @@ export function LessonView({ g, from, go }: { g: string; from: View; go: Go }) {
     <main className="col">
       <Head t={l.title} sub={`${t.title}, ${i + 1} von ${t.ids.length}`} back={() => go(from)} />
       <LessonBody key={g} g={g} />
+      <Report key={`r${g}`} z={`Grammatik: ${l.title}`} />
       {nx && (
         <button
           className="item"
