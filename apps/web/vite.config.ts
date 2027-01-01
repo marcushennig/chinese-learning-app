@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => ({
         useCredentials: true, // das Manifest liegt hinter der Anmeldung
         includeAssets: ['favicon.ico', 'icon-180.png'],
         workbox: {
-          globPatterns: ['**/*.{js,css,html,woff2,png,csv}'],
+          globPatterns: ['**/*.{js,css,html,woff2,png,webp,csv}'],
           globIgnores: ['strokes/**', 'audio/**'],
           // Aufnahmen und Strichfolgen bleiben nach dem ersten Mal auf dem Gerät.
           runtimeCaching: [

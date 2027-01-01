@@ -25,7 +25,7 @@
   },
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/audio/*", "/strokes/*", "/*.{ico,png,js,csv,webmanifest}"]
+    "exclude": ["/assets/*", "/audio/*", "/strokes/*", "/*.{ico,png,webp,js,csv,webmanifest}"]
   },
   "globalHeaders": {
     "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
