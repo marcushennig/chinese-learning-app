@@ -210,12 +210,27 @@ Beim ersten Aufruf wird das Sprachmodell geladen (mehrere GB). Die entstandene `
 
 | Ordner | Inhalt |
 | --- | --- |
-| `apps/web` | Oberfläche; `src/core.ts` enthält die gesamte Lernlogik |
+| `apps/web` | die App, Aufbau siehe unten |
 | `apps/api` | Azure Functions: Abgleich, KI-Texte, Webseiten laden |
 | `apps/extension` | Browser-Erweiterung, nutzt dieselbe Lernlogik (`npm ci && npm run build`) |
 | `tools/import` | baut die Wörterbücher, wandelt Aufnahmen in Text um |
 | `infra` | Einrichtung auf Azure |
+| `docs` | Konzept und Vorlagen für die Comics |
 | `.github/workflows` | testet und veröffentlicht jede Änderung auf `main` |
+
+In `apps/web/src` liegt der Code nach Aufgabe geordnet, Tests stehen neben der Datei, die sie prüfen:
+
+| Ordner | Inhalt |
+| --- | --- |
+| `app` | Rahmen der App: Menü, Navigation, Version |
+| `views` | eine Datei je Ansicht, z. B. `Learn.tsx` oder `Read.tsx` |
+| `ui` | Bausteine, die mehrere Ansichten benutzen |
+| `logic` | Regeln ohne Oberfläche; `core.ts` ist die Lernlogik, `text.ts` die Worttrennung |
+| `services` | Speicher und Abgleich, Anmeldung, Sprachausgabe, KI |
+| `content` | Lektionen, Geschichten, Wortfelder |
+| `data` | von `tools` erzeugte Daten, nicht von Hand ändern; Ausnahme: `comics.json` |
+
+Außer in Tests greift `logic` nie auf `views`, `ui` oder `services` zu. Deshalb kann die Browser-Erweiterung es direkt benutzen.
 
 Es wird nur gespeichert, was du geantwortet hast. Karten, Fehlerwerte und HSK-Stand werden daraus immer neu berechnet. Änderungen am Algorithmus gelten deshalb auch rückwirkend.
 

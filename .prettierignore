@@ -6,7 +6,7 @@ apps/web/src/data/
 apps/web/public/lex.csv
 apps/web/public/examples.csv
 apps/web/public/strokes/
-concept/
+docs/concept/
 tools/
 test-results/
 playwright-report/
