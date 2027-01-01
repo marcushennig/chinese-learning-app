@@ -155,8 +155,25 @@ Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüss
 ## Chinesische Webseiten lesen
 
 - Im Leser schaltet **Pinyin / Nur neue / Aus** die Aussprache für Text und Titel um. Beispielsätze zeigen Pinyin ebenfalls an. Bei unbekannten Zeichen in eigenen Texten steht `?`, wenn das Wörterbuch keine Aussprache kennt.
+- Sehr lange Wörter mit nicht eindeutig zuordenbarem Pinyin lassen sich in Beispielsätzen seitlich scrollen, damit ihre Aussprache unverändert bleibt.
 - **Am Handy:** Link in der App unter „Lesen“, „Text einfügen“ einsetzen. Seiten hinter einer Anmeldung gehen nicht, dort den Text kopieren.
 - **Am Computer (Chrome oder Edge):** `chrome://extensions` öffnen, „Entwicklermodus“ einschalten, „Entpackte Erweiterung laden“ und den Ordner `apps/extension/dist` wählen. In den Optionen der Erweiterung die Adresse der App eintragen und dich im selben Browser in der App anmelden. Die Erweiterung braucht Internet und eine aktive Anmeldung; jeder Lernstand wird nach App-Adresse und Konto getrennt. Danach färbt ein Klick auf das Symbol die geöffnete Seite.
+
+## Comics
+
+Unter „Lesen“ gibt es Manga-Folgen mit antippbaren Sprechblasen. „DE“ zeigt den ganzen Satz. Die nächste Folge öffnet sich, wenn die vorige gelesen ist und danach 5 Karten wiederholt wurden.
+
+**Neue Folge anlegen:**
+
+1. Bilder ohne Text als `webp` nach `apps/web/public/comics/<Folgen-ID>/` legen, 900 px breit.
+2. In `apps/web/src/data/comics.json` bei der Serie die Folge ergänzen, am besten eine vorhandene kopieren. Die ID muss eindeutig sein und darf sich später nicht ändern, sonst gilt die Folge wieder als ungelesen.
+3. Blasen setzen: `x`, `y`, `w`, `h` sind Prozent des Panels, `de` ist die Mitte des Knopfs in Prozent der Blase. `form` ist `rund`, `zacken` oder `handy`, `zipfel` zeigt zum Sprecher, `zeilen` ist der feste Umbruch. Vorbild für Maße und Aussehen: `docs/manga/vorlage.png`.
+4. Hat ein Wort hier eine andere Bedeutung als im Wörterbuch, kommt sie unter `gloss`. Sie gilt nur in dieser Folge.
+5. In `apps/web` `npm test` ausführen. Der Test meldet fehlende Bilder, Übersetzungen und Bedeutungen. Danach die Folge bei 360 und 560 px Breite ansehen.
+
+Eine Folge mit leeren `panels` erscheint als „Kommt bald“.
+
+**Noch offen:** Die Dialoge sind nicht von einem Muttersprachler geprüft. Das muss vor dem Weitergeben passieren.
 
 ## Korrigieren und bedienen
 

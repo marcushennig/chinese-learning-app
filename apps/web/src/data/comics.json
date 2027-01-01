@@ -1,0 +1,206 @@
+{
+ "serien": [
+  {
+   "id": "dicke-katze",
+   "titel": "胖猫的秘密",
+   "titelDe": "Das Geheimnis der dicken Katze",
+   "text": "Xiao bekommt abends eine seltsame Nachricht. Dahinter steckt eine Katze mit einem Schlüssel.",
+   "bild": "comics/dicke-katze-1/4.webp",
+   "folgen": [
+    {
+     "id": "dicke-katze-1",
+     "titel": "别回头！",
+     "titelDe": "Dreh dich nicht um!",
+     "gloss": {
+      "回头": "sich umdrehen",
+      "别": "nicht! (Verbot)",
+      "发": "senden, schicken",
+      "消息": "Nachricht",
+      "包子": "Baozi, gefülltes Dampfbrötchen"
+     },
+     "panels": [
+      {
+       "bild": "comics/dicke-katze-1/1.webp",
+       "breite": 900,
+       "hoehe": 841,
+       "alt": "Ein Junge steht abends allein auf dem Schulhof und schaut auf sein Handy.",
+       "blasen": [
+        {
+         "x": 13.7,
+         "y": 5.8,
+         "w": 74.3,
+         "h": 28.1,
+         "form": "rund",
+         "zipfel": {
+          "seite": "unten",
+          "bei": 44
+         },
+         "zeilen": [
+          "谁给我发消息？"
+         ],
+         "uebersetzung": "Wer schreibt mir da?",
+         "de": {
+          "x": 83.1,
+          "y": 102.1
+         }
+        }
+       ]
+      },
+      {
+       "bild": "comics/dicke-katze-1/2.webp",
+       "breite": 900,
+       "hoehe": 838,
+       "alt": "Nahaufnahme eines Handys in einer Hand.",
+       "blasen": [
+        {
+         "x": 32.2,
+         "y": 32.9,
+         "w": 33.3,
+         "h": 25.2,
+         "form": "handy",
+         "von": "小美",
+         "dreh": 11,
+         "zeilen": [
+          "别回头！"
+         ],
+         "uebersetzung": "Dreh dich nicht um!",
+         "de": {
+          "x": 50.0,
+          "y": 123.3
+         }
+        }
+       ]
+      },
+      {
+       "bild": "comics/dicke-katze-1/3.webp",
+       "breite": 900,
+       "hoehe": 882,
+       "alt": "Großaufnahme: Der Junge reißt die Augen auf.",
+       "blasen": [
+        {
+         "x": -0.5,
+         "y": -3.3,
+         "w": 48.1,
+         "h": 38.5,
+         "form": "zacken",
+         "zeilen": [
+          "什么？！"
+         ],
+         "uebersetzung": "Was?!",
+         "de": {
+          "x": 50.0,
+          "y": 100.0
+         }
+        },
+        {
+         "x": 2.7,
+         "y": 80.5,
+         "w": 74.9,
+         "h": 25.6,
+         "form": "rund",
+         "zipfel": {
+          "seite": "oben",
+          "bei": 79
+         },
+         "zeilen": [
+          "我后面有人吗？"
+         ],
+         "uebersetzung": "Ist da jemand hinter mir?",
+         "de": {
+          "x": 107.3,
+          "y": 58.7
+         }
+        }
+       ]
+      },
+      {
+       "bild": "comics/dicke-katze-1/4.webp",
+       "breite": 900,
+       "hoehe": 879,
+       "alt": "Hinter dem Jungen ragt ein riesiger Schatten mit leuchtenden Augen auf.",
+       "blasen": [
+        {
+         "x": 23.0,
+         "y": 71.5,
+         "w": 56.3,
+         "h": 25.2,
+         "form": "rund",
+         "zipfel": {
+          "seite": "oben",
+          "bei": 49
+         },
+         "zeilen": [
+          "谁在那儿？"
+         ],
+         "uebersetzung": "Wer ist da?",
+         "de": {
+          "x": 110.7,
+          "y": 51.1
+         }
+        }
+       ]
+      },
+      {
+       "bild": "comics/dicke-katze-1/5.webp",
+       "breite": 900,
+       "hoehe": 979,
+       "alt": "Eine dicke Katze sitzt auf dem Rucksack und frisst ein Dampfbrötchen.",
+       "blasen": [
+        {
+         "x": 0.5,
+         "y": -4.5,
+         "w": 68.3,
+         "h": 28.6,
+         "form": "zacken",
+         "zeilen": [
+          "我的包子！"
+         ],
+         "uebersetzung": "Mein Baozi!",
+         "de": {
+          "x": 21.6,
+          "y": 100.0
+         }
+        }
+       ]
+      },
+      {
+       "bild": "comics/dicke-katze-1/6.webp",
+       "breite": 900,
+       "hoehe": 975,
+       "alt": "Das Mädchen lacht. Neben ihr sitzt die Katze mit einem Schlüssel am Halsband.",
+       "blasen": [
+        {
+         "x": 53.0,
+         "y": 2.0,
+         "w": 45.4,
+         "h": 37.3,
+         "form": "rund",
+         "zipfel": {
+          "seite": "links",
+          "bei": 79
+         },
+         "zeilen": [
+          "我说了，",
+          "别回头！"
+         ],
+         "uebersetzung": "Ich hab doch gesagt: Dreh dich nicht um!",
+         "de": {
+          "x": 78.3,
+          "y": 100.0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dicke-katze-2",
+     "titel": "猫的钥匙",
+     "titelDe": "Der Schlüssel der Katze",
+     "gloss": {},
+     "panels": []
+    }
+   ]
+  }
+ ]
+}

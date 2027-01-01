@@ -32,6 +32,26 @@ const T = Date.now() - 86400000
 const placed = [{ id: 'd', t: T, k: 'done' }]
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
 
+test('App und Anmeldung bieten ein erreichbares Lesezeichen-Icon', async ({ page, request }) => {
+  for (const path of ['/', '/login.html']) {
+    await page.goto(path)
+    const icon = page.locator('link[rel="icon"][type="image/png"]')
+    await expect(icon).toHaveAttribute('href', /icon-192\.png$/)
+    const response = await request.get(new URL((await icon.getAttribute('href'))!, page.url()).href)
+    expect(response.ok()).toBeTruthy()
+    expect(response.headers()['content-type']).toContain('image/png')
+  }
+  const fallback = await request.get('/favicon.ico')
+  expect(fallback.ok()).toBeTruthy()
+  expect((await fallback.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]))
+  const config = await (await request.get('/staticwebapp.config.json')).json()
+  for (const route of ['/favicon.ico', '/icon-192.png']) {
+    expect(config.routes.find((r: { route: string }) => r.route === route)?.allowedRoles).toContain(
+      'anonymous',
+    )
+  }
+})
+
 test('Einstufung wird je Seite gespeichert und nach dem Neuladen fortgesetzt', async ({ page }) => {
   await open(page)
   await page.getByRole('button', { name: 'Einstufung starten' }).click()
@@ -199,6 +219,74 @@ test('Karte zeigt drei Beispiele, Wörter darin erklären sich im kleinen Fenste
   if (isMobile) await words.first().tap()
   else await page.mouse.move(2, 2)
   await expect(tip).toHaveCount(0)
+})
+
+test('lange Beispiele passen sich der Kartenbreite an', async ({ page }) => {
+  const dict = JSON.parse(readFileSync('src/data/dict.json', 'utf8')) as { words: [string, ...unknown[]][] }
+  const word = '甲乙丙丁戊己庚辛'
+  const unaligned = '壬癸天地玄黃宇宙'
+  const sentence = `我们今天一起学习中文，明天一起去学校。${word}，${unaligned}。ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ`
+  const csv = `${sentence}\tEinsehrlangeszusammengesetztesdeutscheswortohneumbrüche\n\n${dict.words
+    .map(([z]) => `${z}\t0`)
+    .join('\n')}`
+  await page.route('**/examples.csv', (route) => route.fulfill({ contentType: 'text/plain', body: csv }))
+  await open(page, [
+    ...placed,
+    {
+      id: 'long-word',
+      t: T + 1,
+      k: 'know',
+      z: word,
+      py: 'chuāng chuāng ā chuāng chuāng chuāng chuāng chuāng',
+    },
+    { id: 'unaligned', t: T + 2, k: 'know', z: unaligned, py: 'chuāng'.repeat(12) },
+  ])
+  await page.getByRole('button', { name: 'Jetzt lernen' }).click()
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  const example = page.locator('.exs li').last()
+  await expect(example).toContainText('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+  await expect(example.locator('.tok').filter({ hasText: '甲乙' })).toBeVisible()
+  await expect(example.locator('.nb.long')).toContainText(unaligned)
+  for (const [width, zoom] of [
+    [320, 1],
+    [375, 1],
+    [768, 1],
+    [1280, 1],
+    [768, 1.5],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.evaluate((value) => {
+      document.body.style.zoom = String(value)
+    }, zoom)
+    const sizes = await example.evaluate((el) => {
+      const card = el.closest('.card')!.getBoundingClientRect()
+      return {
+        cardWidth: card.width,
+        exampleWidth: el.getBoundingClientRect().width,
+        exampleOverflow: el.scrollWidth - el.clientWidth,
+        pageOverflow: document.documentElement.scrollWidth - innerWidth,
+        lines: new Set([...el.querySelectorAll('.tok')].map((e) => Math.round(e.getBoundingClientRect().top)))
+          .size,
+      }
+    })
+    const label = `${width}px, ${zoom * 100}%`
+    expect(sizes.exampleWidth, `${label}: example exceeds card`).toBeLessThanOrEqual(sizes.cardWidth)
+    expect(sizes.exampleOverflow, `${label}: example overflows`).toBeLessThanOrEqual(1)
+    expect(sizes.pageOverflow, `${label}: page overflows`).toBeLessThanOrEqual(1)
+    if (width === 320) expect(sizes.lines).toBeGreaterThan(1)
+  }
+  await page.evaluate(() => {
+    document.body.style.zoom = ''
+  })
+  const pieces = example.locator('.nb').filter({ has: page.locator('.tok.on') })
+  const second = example.locator('.tok').filter({ hasText: '丙丁' })
+  await second.click()
+  await expect(page.getByRole('tooltip')).toContainText(word)
+  await expect(pieces).toHaveCount(4)
+  expect((await pieces.locator('rt').allTextContents()).join('')).toBe(
+    'chuāngchuāng’āchuāngchuāngchuāngchuāngchuāng',
+  )
+  await expect(pieces.last()).toContainText('，')
 })
 
 test('Kurve zeigt Schrift in normaler Größe und schneidet nichts ab', async ({ page }) => {
@@ -527,4 +615,69 @@ test('Version steht in den Einstellungen, eine neue wird angeboten', async ({ pa
   await page.getByRole('button', { name: 'Jetzt aktualisieren' }).click()
   await again
   await expect(page.getByText(`Version ${mine}`)).toBeVisible()
+})
+
+test('Comic: Wort und Satz antippen, zu Ende lesen', async ({ page }) => {
+  const s = await open(page, placed)
+  await page.getByRole('button', { name: 'Lesen', exact: true }).click()
+  await page.getByRole('button', { name: /Das Geheimnis der dicken Katze/ }).click()
+  await expect(page.getByRole('button', { name: /Der Schlüssel der Katze/ })).toBeDisabled()
+  await page.getByRole('button', { name: /Dreh dich nicht um/ }).click()
+  await expect(page.getByRole('navigation')).toHaveCount(0)
+  const last = page.locator('.blase').last(),
+    sheet = page.locator('.sheet')
+  await last.getByRole('button', { name: '回头', exact: true }).click()
+  // hier gilt die Bedeutung aus der Folge, nicht die aus dem Wörterbuch
+  await expect(sheet).toContainText('sich umdrehen')
+  await sheet.getByRole('button', { name: 'Lernen' }).click()
+  await expect(sheet.getByRole('button', { name: 'Wird gelernt' })).toBeDisabled()
+  await last.getByRole('button', { name: /Ganzen Satz übersetzen/ }).click()
+  await expect(sheet).toContainText('Ich hab doch gesagt: Dreh dich nicht um!')
+  await expect(sheet).toContainText('Wǒ shuō le, bié huítóu!')
+  // Die Karte liegt über den Blasen und verdeckt die angetippte nicht.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const k = document.querySelector('.sheet')!.getBoundingClientRect(),
+          b = [...document.querySelectorAll('.blase')].at(-1)!.getBoundingClientRect(),
+          top = document.elementFromPoint(k.left + k.width / 2, k.top + 8)
+        return !!top?.closest('.sheet') && (b.bottom <= k.top || b.right <= k.left)
+      }),
+    )
+    .toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  await sheet.getByRole('button', { name: 'Schließen' }).click()
+  await page.getByRole('button', { name: 'Fertig gelesen' }).click()
+  await expect(page.getByText('Noch 5 Wiederholungen')).toBeVisible()
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await expect(page.getByRole('button', { name: /Der Schlüssel der Katze/ })).toContainText(
+    'Noch 5 Wiederholungen',
+  )
+  await page.reload() // gleicht sofort ab
+  await expect
+    .poll(() => s.got.filter((e) => e.k === 'add' || e.k === 'read').sort((x, y) => x.k.localeCompare(y.k)))
+    .toMatchObject([
+      { k: 'add', z: '回头', s: '我说了，别回头！' },
+      { k: 'read', x: 'comic:dicke-katze-1' },
+    ])
+})
+
+test('Comic: freigeschaltete Folge ohne Bilder bleibt zu, Leser behält seine Bedeutungen', async ({
+  page,
+}) => {
+  await open(page, [
+    ...placed,
+    { id: 'c1', t: T + 1, k: 'read', x: 'comic:dicke-katze-1', kn: 1, n: 20 },
+    ...[1, 2, 3, 4, 5].map((i) => ({ id: `r${i}`, t: T + 1 + i, k: 'rev', z: '我', g: 3, ms: 900 })),
+    { id: 't1', t: T + 9, k: 'text', x: 't1', title: '回头', body: '你别回头。', src: 'own' },
+  ])
+  await page.getByRole('button', { name: 'Lesen', exact: true }).click()
+  await page.getByRole('button', { name: /Das Geheimnis der dicken Katze/ }).click()
+  const zwei = page.getByRole('button', { name: /Der Schlüssel der Katze/ })
+  await expect(zwei).toContainText('Kommt bald')
+  await expect(zwei).toBeDisabled()
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await page.getByRole('button', { name: /Eigener Text/ }).click()
+  await page.locator('.read .w').filter({ hasText: '回头' }).click()
+  await expect(page.locator('.sheet')).toContainText('wenden, umlenken')
 })

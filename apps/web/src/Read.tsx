@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { explain, fromUrl, story } from './ai'
+import { ComicCard } from './Comic'
 import { joinPy, type TextX } from './core'
 import { LESSONS, WORD } from './lessons'
 import { say, stop, useSpeech } from './speech'
@@ -17,7 +18,8 @@ import {
   type Cand,
   type Lex,
 } from './text'
-import { closing, D, Head, I, mean, Ruby, Say, Seg, type Go, type View, FindBtn } from './ui'
+import { WordSheet } from './WordSheet'
+import { closing, D, Head, I, mean, Ruby, Seg, type Go, type View, FindBtn } from './ui'
 
 let ready: Lex | null = null
 export function useLex() {
@@ -229,6 +231,7 @@ export function ReadView({ go }: { go: Go }) {
       <button className="note" style={{ textAlign: 'left' }} onClick={() => go({ v: 'family' })}>
         Familienwörter aus Chats oder Aufnahmen übernehmen
       </button>
+      <ComicCard go={go} />
       <div className="list2">
         {rows.map(({ t, c }) => (
           <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}>
@@ -286,9 +289,6 @@ export function Reader({
     playing = useSpeech().speaking === (t?.body ?? null)
   useEffect(() => stop, [])
   if (!t) return <p className="mu">Dieser Text wurde gelöscht.</p>
-  const info = sel ? look(sel.z, a.d, lex) : null,
-    stt = sel ? status(a.st, sel.z) : 'new',
-    own = info && info.lv === 0 && !a.d.byZ.has(info.z) ? { py: info.py, de: info.de } : {}
   const tip = sel && WORD[sel.z],
     les = tip && LESSONS.find((l) => l.id === tip)
   const act = (e: NewEv) => void log([e]),
@@ -398,60 +398,19 @@ export function Reader({
       >
         {doneLabel}
       </button>
-      {sel && info && (
-        <section className="sheet" aria-live="polite">
-          <div className="row">
-            <span className="hz" style={{ fontSize: 38, lineHeight: 1.2 }}>
-              {info.z}
-            </span>
-            <span className="grow">
-              <b style={{ fontWeight: 500, fontSize: 17 }}>{joinPy(info.py)}</b>
-              <span className="sm mu" style={{ display: 'block' }}>
-                {(a.set.en ? info.en : info.de) || 'Nicht im Wörterbuch'}
-              </span>
-            </span>
-            <Say t={info.z} />
-            <button className="ico" aria-label="Schließen" onClick={() => setSel(null)}>
-              <I d={D.close} s={20} />
-            </button>
-          </div>
-          <div className="row">
-            <button
-              className="main grow"
-              style={{ minHeight: 46 }}
-              disabled={stt === 'learn'}
-              onClick={() =>
-                act({
-                  k: 'add',
-                  z: info.z,
-                  fam: false,
-                  s: sent,
-                  ...(t.u ? { u: t.u.slice(0, 500) } : {}),
-                  ...own,
-                })
-              }
-            >
-              {stt === 'learn' ? 'Wird gelernt' : stt === 'known' ? 'Wieder üben' : 'Lernen'}
-            </button>
-            <button
-              className="sec grow"
-              disabled={stt === 'known'}
-              onClick={() => act({ k: 'know', z: info.z, ...own })}
-            >
-              {stt === 'known' ? 'Bekannt' : 'Kenne ich'}
-            </button>
-          </div>
+      {sel && (
+        <WordSheet z={sel.z} lex={lex} s={sent} u={t.u} close={() => setSel(null)}>
           <div className="row links">
             {sent && (
               <button className="lc sm" onClick={() => void tell()}>
                 Satz erklären
               </button>
             )}
-            {info.z.length > 1 && (
+            {sel.z.length > 1 && (
               <button
                 className="lc sm"
                 onClick={() => {
-                  act({ k: 'split', z: info.z })
+                  act({ k: 'split', z: sel.z })
                   setSel(null)
                 }}
               >
@@ -463,8 +422,8 @@ export function Reader({
                 Grammatik: {les.title}
               </button>
             )}
-            {a.d.byZ.has(info.z) && go && from && (
-              <button className="lc sm" onClick={() => go({ v: 'word', z: info.z, from })}>
+            {a.d.byZ.has(sel.z) && go && from && (
+              <button className="lc sm" onClick={() => go({ v: 'word', z: sel.z, from })}>
                 Mehr
               </button>
             )}
@@ -474,7 +433,7 @@ export function Reader({
               {ex[sent]}
             </p>
           )}
-        </section>
+        </WordSheet>
       )}
     </>
   )

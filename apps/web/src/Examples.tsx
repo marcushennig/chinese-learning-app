@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { joinPy, type Word } from './core'
 import { loadExamples, type Example, type Examples } from './examples-data'
 import { useLex } from './Read'
@@ -38,41 +38,62 @@ export function Gloss({ toks }: { toks: [string, string][] }) {
     if (tip?.k !== k || tip.c !== c) setTip({ k, c, el: e.currentTarget })
   }
   return (
-    <span className="hz sent">
-      {toks.map(([z, py], k) =>
-        py ? (
-          <span className="nb" key={k}>
-            <button
-              type="button"
-              className={`tok tap${tip?.k === k ? ' on' : ''}`}
-              aria-expanded={tip?.k === k}
-              onPointerDown={(e) => {
-                by.current = e.pointerType
-              }}
-              onPointerOver={hover(k)}
-              onPointerLeave={(e) => e.pointerType === 'mouse' && setTip(null)}
-              onClick={(e) => {
-                const c = at(e.target),
-                  mouse = by.current === 'mouse'
-                by.current = ''
-                setTip(!mouse && tip?.k === k && tip.c === c ? null : { k, c, el: e.currentTarget })
-              }}
-            >
-              <ruby>
-                {[...z].map((x, i) => (
-                  <span key={i} data-c={i}>
-                    {x}
-                  </span>
-                ))}
-                <rt>{joinPy(py)}</rt>
-              </ruby>
-            </button>
-            {!toks[k + 1]?.[1] && closing(toks[k + 1]?.[0])}
-          </span>
-        ) : (
-          <span key={k}>{toks[k - 1]?.[1] ? z.slice(closing(z).length) : z}</span>
-        ),
-      )}
+    <span className="hz sent gloss">
+      {toks.map(([z, py], k) => {
+        if (!py) return <span key={k}>{toks[k - 1]?.[1] ? z.slice(closing(z).length) : z}</span>
+        const chars = [...z],
+          syllables = py.split(' '),
+          aligned = chars.length === syllables.length && syllables.every((s) => s && s.length <= 12),
+          split = chars.length > 4 && aligned,
+          size = split ? 2 : chars.length,
+          parts = Array.from({ length: Math.ceil(chars.length / size) }, (_, i) => {
+            const start = i * size,
+              end = Math.min(start + size, chars.length)
+            const reading = split
+              ? joinPy(syllables.slice(0, end).join(' ')).slice(
+                  joinPy(syllables.slice(0, start).join(' ')).length,
+                )
+              : joinPy(py)
+            return { start, end, reading }
+          })
+        return (
+          <Fragment key={k}>
+            {parts.map(({ start, end, reading }) => (
+              <Fragment key={start}>
+                <span className={`nb${!split && (chars.length > 4 || py.length > 28) ? ' long' : ''}`}>
+                  <button
+                    type="button"
+                    className={`tok tap${tip?.k === k ? ' on' : ''}`}
+                    aria-expanded={tip?.k === k}
+                    onPointerDown={(e) => {
+                      by.current = e.pointerType
+                    }}
+                    onPointerOver={hover(k)}
+                    onPointerLeave={(e) => e.pointerType === 'mouse' && setTip(null)}
+                    onClick={(e) => {
+                      const c = at(e.target),
+                        mouse = by.current === 'mouse'
+                      by.current = ''
+                      setTip(!mouse && tip?.k === k && tip.c === c ? null : { k, c, el: e.currentTarget })
+                    }}
+                  >
+                    <ruby>
+                      {chars.slice(start, end).map((x, i) => (
+                        <span key={start + i} data-c={start + i}>
+                          {x}
+                        </span>
+                      ))}
+                      <rt>{reading}</rt>
+                    </ruby>
+                  </button>
+                  {end === chars.length && !toks[k + 1]?.[1] && closing(toks[k + 1]?.[0])}
+                </span>
+                <wbr />
+              </Fragment>
+            ))}
+          </Fragment>
+        )
+      })}
       {tip && toks[tip.k] && <Bubble z={toks[tip.k][0]} py={toks[tip.k][1]} c={tip.c} el={tip.el} />}
     </span>
   )

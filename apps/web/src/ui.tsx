@@ -7,9 +7,10 @@ export const de = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 export const lvl = (x: number) => de(Math.floor(x * 10 + 1e-9) / 10)
 export const ERR: Record<Err, string> = { m: 'Bedeutung', s: 'Aussprache', c: 'Verwechslung' }
 export type View =
-  | { v: 'home' | 'dict' | 'stats' | 'more' | 'learn' | 'place' | 'read' | 'gram' | 'family' }
+  | { v: 'home' | 'dict' | 'stats' | 'more' | 'learn' | 'place' | 'read' | 'gram' | 'family' | 'comics' }
   | { v: 'word'; z: string; from: View }
   | { v: 'text'; x: string; from: View }
+  | { v: 'comic'; c: string; from: View }
   | { v: 'lesson'; g: string; from: View }
   | { v: 'topic'; t: string }
   | { v: 'drill'; d: 'say' | 'tone' | 'pair' }
