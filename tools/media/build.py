@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from fetch import DRILL, ROOT, numbered, words
 
 SRC, WEB = pathlib.Path(sys.argv[1]), ROOT / 'apps/web'
-PACKS = 100  # wie in apps/web/src/strokes.ts
+PACKS = 100  # wie in apps/web/src/logic/strokes.ts
 
 
 def mp3(p):

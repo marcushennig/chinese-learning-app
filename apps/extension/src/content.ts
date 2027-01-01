@@ -1,5 +1,5 @@
 // Färbt den Text der Seite. Ein zweiter Klick auf das Symbol stellt die Seite wieder her.
-import { joinPy } from '../../web/src/core'
+import { joinPy } from '../../web/src/logic/core'
 declare const chrome: any
 const ID = 'hanzi-leser',
   HAN = /[\u4e00-\u9fff]/,

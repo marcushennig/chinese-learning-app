@@ -1,8 +1,8 @@
 // Hält Wörterbuch und Lernstand getrennt je App und angemeldetem Konto.
 import { usable } from '../../api/src/events.js'
-import { readSession } from '../../web/src/account'
-import { extend, makeDict, replay, type Dict, type Ev, type St } from '../../web/src/core'
-import { look, parseLex, segment, status, type Lex } from '../../web/src/text'
+import { readSession } from '../../web/src/services/account'
+import { extend, makeDict, replay, type Dict, type Ev, type St } from '../../web/src/logic/core'
+import { look, parseLex, segment, status, type Lex } from '../../web/src/logic/text'
 declare const chrome: any
 
 type Data = { d: Dict; lex: Lex; evs: Ev[]; st: St }

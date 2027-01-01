@@ -8,9 +8,9 @@ const { createServer } = await import(
   pathToFileURL(createRequire(process.cwd() + '/package.json').resolve('vite')).href
 )
 const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' })
-const { makeDict, strip, plain } = await vite.ssrLoadModule('/src/core.ts')
-const { segment, look, parseLex, fixPy } = await vite.ssrLoadModule('/src/text.ts')
-const { extraSentences } = await vite.ssrLoadModule('/src/sentences.ts')
+const { makeDict, strip, plain } = await vite.ssrLoadModule('/src/logic/core.ts')
+const { segment, look, parseLex, fixPy } = await vite.ssrLoadModule('/src/logic/text.ts')
+const { extraSentences } = await vite.ssrLoadModule('/src/logic/sentences.ts')
 const d = makeDict(JSON.parse(readFileSync('src/data/dict.json', 'utf8')))
 const lex = parseLex(readFileSync('public/lex.csv', 'utf8'))
 const here = new URL('.', import.meta.url)
