@@ -254,7 +254,7 @@ Für eine Person kostet der Betrieb voraussichtlich unter 1 Cent im Monat. Dazu 
 | Functions, in Static Web Apps enthalten | Abgleich, KI-Aufruf | im Gratis-Tarif enthalten |
 | [Table Storage](https://azure.microsoft.com/en-us/pricing/details/storage/tables/) | Antworten und Wortstand | keine, dafür nur 0,045 $ je GB im Monat |
 
-- **Anmeldung:** mit dem Microsoft-Konto. Nur eingeladene Konten erhalten Zugriff.
+- **Anmeldung:** mit einem Microsoft- oder GitHub-Konto. Nur eingeladene Konten erhalten Zugriff.
 - **Neuinstallation:** Wird die App vom Home-Bildschirm gelöscht, holt sie nach dem Anmelden alle Antworten zurück und berechnet den Stand neu.
 - **Ohne Netz:** Die App lernt lokal weiter und gleicht später ab. Sie zeigt an, wann zuletzt gesichert wurde.
 - **Kostenschutz:** Der Speicher hat keine feste Grundgebühr. Zur Sicherheit eine Kostenwarnung bei 1 € setzen.

@@ -19,7 +19,10 @@
     },
     { "route": "/*", "allowedRoles": ["learner"] }
   ],
-  "responseOverrides": { "401": { "redirect": "/login", "statusCode": 302 } },
+  "responseOverrides": {
+    "401": { "redirect": "/login", "statusCode": 302 },
+    "403": { "rewrite": "/login.html" }
+  },
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": ["/assets/*", "/audio/*", "/strokes/*", "/*.{ico,png,js,csv,webmanifest}"]

@@ -93,7 +93,7 @@ export function Profile() {
               </button>
             ))}
           </div>
-          <p className="sm mu">Gilt nur in dieser App, unabhängig von deinem Microsoft-Konto.</p>
+          <p className="sm mu">Gilt nur in dieser App, unabhängig von deinem Microsoft- oder GitHub-Konto.</p>
         </>
       )}
       {msg && (
