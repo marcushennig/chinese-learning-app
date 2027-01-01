@@ -32,6 +32,26 @@ const T = Date.now() - 86400000
 const placed = [{ id: 'd', t: T, k: 'done' }]
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
 
+test('App und Anmeldung bieten ein erreichbares Lesezeichen-Icon', async ({ page, request }) => {
+  for (const path of ['/', '/login.html']) {
+    await page.goto(path)
+    const icon = page.locator('link[rel="icon"][type="image/png"]')
+    await expect(icon).toHaveAttribute('href', /icon-192\.png$/)
+    const response = await request.get(new URL((await icon.getAttribute('href'))!, page.url()).href)
+    expect(response.ok()).toBeTruthy()
+    expect(response.headers()['content-type']).toContain('image/png')
+  }
+  const fallback = await request.get('/favicon.ico')
+  expect(fallback.ok()).toBeTruthy()
+  expect((await fallback.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]))
+  const config = await (await request.get('/staticwebapp.config.json')).json()
+  for (const route of ['/favicon.ico', '/icon-192.png']) {
+    expect(config.routes.find((r: { route: string }) => r.route === route)?.allowedRoles).toContain(
+      'anonymous',
+    )
+  }
+})
+
 test('Einstufung wird je Seite gespeichert und nach dem Neuladen fortgesetzt', async ({ page }) => {
   await open(page)
   await page.getByRole('button', { name: 'Einstufung starten' }).click()
@@ -150,6 +170,74 @@ test('Karte zeigt drei Beispiele, Wörter darin erklären sich im kleinen Fenste
   if (isMobile) await words.first().tap()
   else await page.mouse.move(2, 2)
   await expect(tip).toHaveCount(0)
+})
+
+test('lange Beispiele passen sich der Kartenbreite an', async ({ page }) => {
+  const dict = JSON.parse(readFileSync('src/data/dict.json', 'utf8')) as { words: [string, ...unknown[]][] }
+  const word = '甲乙丙丁戊己庚辛'
+  const unaligned = '壬癸天地玄黃宇宙'
+  const sentence = `我们今天一起学习中文，明天一起去学校。${word}，${unaligned}。ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ`
+  const csv = `${sentence}\tEinsehrlangeszusammengesetztesdeutscheswortohneumbrüche\n\n${dict.words
+    .map(([z]) => `${z}\t0`)
+    .join('\n')}`
+  await page.route('**/examples.csv', (route) => route.fulfill({ contentType: 'text/plain', body: csv }))
+  await open(page, [
+    ...placed,
+    {
+      id: 'long-word',
+      t: T + 1,
+      k: 'know',
+      z: word,
+      py: 'chuāng chuāng ā chuāng chuāng chuāng chuāng chuāng',
+    },
+    { id: 'unaligned', t: T + 2, k: 'know', z: unaligned, py: 'chuāng'.repeat(12) },
+  ])
+  await page.getByRole('button', { name: 'Jetzt lernen' }).click()
+  await page.getByRole('button', { name: 'Aufdecken' }).click()
+  const example = page.locator('.exs li').last()
+  await expect(example).toContainText('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+  await expect(example.locator('.tok').filter({ hasText: '甲乙' })).toBeVisible()
+  await expect(example.locator('.nb.long')).toContainText(unaligned)
+  for (const [width, zoom] of [
+    [320, 1],
+    [375, 1],
+    [768, 1],
+    [1280, 1],
+    [768, 1.5],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.evaluate((value) => {
+      document.body.style.zoom = String(value)
+    }, zoom)
+    const sizes = await example.evaluate((el) => {
+      const card = el.closest('.card')!.getBoundingClientRect()
+      return {
+        cardWidth: card.width,
+        exampleWidth: el.getBoundingClientRect().width,
+        exampleOverflow: el.scrollWidth - el.clientWidth,
+        pageOverflow: document.documentElement.scrollWidth - innerWidth,
+        lines: new Set([...el.querySelectorAll('.tok')].map((e) => Math.round(e.getBoundingClientRect().top)))
+          .size,
+      }
+    })
+    const label = `${width}px, ${zoom * 100}%`
+    expect(sizes.exampleWidth, `${label}: example exceeds card`).toBeLessThanOrEqual(sizes.cardWidth)
+    expect(sizes.exampleOverflow, `${label}: example overflows`).toBeLessThanOrEqual(1)
+    expect(sizes.pageOverflow, `${label}: page overflows`).toBeLessThanOrEqual(1)
+    if (width === 320) expect(sizes.lines).toBeGreaterThan(1)
+  }
+  await page.evaluate(() => {
+    document.body.style.zoom = ''
+  })
+  const pieces = example.locator('.nb').filter({ has: page.locator('.tok.on') })
+  const second = example.locator('.tok').filter({ hasText: '丙丁' })
+  await second.click()
+  await expect(page.getByRole('tooltip')).toContainText(word)
+  await expect(pieces).toHaveCount(4)
+  expect((await pieces.locator('rt').allTextContents()).join('')).toBe(
+    'chuāngchuāng’āchuāngchuāngchuāngchuāngchuāng',
+  )
+  await expect(pieces.last()).toContainText('，')
 })
 
 test('Kurve zeigt Schrift in normaler Größe und schneidet nichts ab', async ({ page }) => {

@@ -738,10 +738,16 @@ kbd {
   padding: 0;
   list-style: none;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .exs a {
   color: inherit;
+}
+.gloss {
+  overflow-wrap: anywhere;
 }
 .tok.tap {
   font: inherit;
@@ -820,6 +826,12 @@ kbd {
 }
 .nb {
   white-space: nowrap;
+}
+.nb.long {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
 }
 .learnc {
   color: var(--learn);

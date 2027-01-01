@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
       VitePWA({
         registerType: 'autoUpdate',
         useCredentials: true, // das Manifest liegt hinter der Anmeldung
-        includeAssets: ['icon-180.png'],
+        includeAssets: ['favicon.ico', 'icon-180.png'],
         workbox: {
           globPatterns: ['**/*.{js,css,html,woff2,png,csv}'],
           globIgnores: ['strokes/**', 'audio/**'],

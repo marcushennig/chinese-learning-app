@@ -106,6 +106,7 @@ Ist `ANTHROPIC_API_KEY` in der Shell gesetzt, benutzt das Skript diesen Schlüss
 ## Chinesische Webseiten lesen
 
 - Im Leser schaltet **Pinyin / Nur neue / Aus** die Aussprache für Text und Titel um. Beispielsätze zeigen Pinyin ebenfalls an. Bei unbekannten Zeichen in eigenen Texten steht `?`, wenn das Wörterbuch keine Aussprache kennt.
+- Sehr lange Wörter mit nicht eindeutig zuordenbarem Pinyin lassen sich in Beispielsätzen seitlich scrollen, damit ihre Aussprache unverändert bleibt.
 - **Am Handy:** Link in der App unter „Lesen“, „Text einfügen“ einsetzen. Seiten hinter einer Anmeldung gehen nicht, dort den Text kopieren.
 - **Am Computer (Chrome oder Edge):** `chrome://extensions` öffnen, „Entwicklermodus“ einschalten, „Entpackte Erweiterung laden“ und den Ordner `apps/extension/dist` wählen. In den Optionen der Erweiterung die Adresse der App eintragen und dich im selben Browser in der App anmelden. Die Erweiterung braucht Internet und eine aktive Anmeldung; jeder Lernstand wird nach App-Adresse und Konto getrennt. Danach färbt ein Klick auf das Symbol die geöffnete Seite.
 
