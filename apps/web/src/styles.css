@@ -1334,3 +1334,255 @@ th.r + th.r {
     background: var(--s2);
   }
 }
+
+/* Comics. Die Blasen bleiben in beiden Modi weiß, deshalb eigene Farben. */
+.ccard {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+}
+.ccard img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: none;
+}
+.ccard .grow {
+  min-width: 0;
+}
+.ccard .grow > * {
+  display: block;
+}
+.ccard b {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.ccover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 18px;
+}
+.col.full.comic {
+  max-width: 576px;
+  padding-inline: 8px;
+}
+.comic > :not(.strip, .sheet) {
+  margin-inline: 8px;
+}
+.comic > button {
+  width: auto;
+}
+.item:disabled {
+  opacity: 0.75;
+}
+/* Legende in den Farben der Blasen */
+.comic .k-n,
+.comic .k-l {
+  width: 20px;
+  height: 14px;
+  border: 0;
+  border-bottom: 3px dashed var(--neu);
+  border-radius: 2px;
+  background: var(--papier);
+}
+.comic .k-l {
+  border-bottom: 3px dotted var(--lerne);
+}
+.comic {
+  --papier: #fff;
+  --tusche: #111;
+  --pinyin: #4a4a4a;
+  --neu: #1b5fb4;
+  --lerne: #855600;
+  --wahl: #f2b84b;
+}
+.strip {
+  container-type: inline-size;
+  position: relative;
+  /* eigene Ebene: nichts daraus kann über der Wortkarte liegen */
+  isolation: isolate;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.panel {
+  /* Maß aus der Vorlage: 1/366 der Panelbreite ohne den weißen Rand */
+  --m: calc((100cqw - 8px) / 366);
+  position: relative;
+  border: 4px solid var(--papier);
+  border-radius: 3px;
+  background: var(--papier);
+}
+.panel > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--tusche);
+}
+.blase {
+  position: absolute;
+  z-index: 1;
+  color: var(--tusche);
+}
+.blase .form {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.blase span.form {
+  background: var(--papier);
+  border: 3px solid var(--tusche);
+  border-radius: 50% / 46%;
+}
+.blase polygon {
+  fill: var(--papier);
+  stroke: var(--tusche);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.zipfel {
+  position: absolute;
+  width: calc(var(--m) * 34);
+  height: calc(var(--m) * 34);
+}
+.zipfel .fl {
+  fill: var(--papier);
+}
+.zipfel .li {
+  fill: none;
+  stroke: var(--tusche);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.zipfel.unten,
+.zipfel.oben {
+  left: calc(var(--bei) - var(--m) * 17);
+}
+.zipfel.unten {
+  bottom: calc(var(--m) * -29);
+}
+.zipfel.oben {
+  top: calc(var(--m) * -29);
+  transform: scaleY(-1);
+}
+.zipfel.links,
+.zipfel.rechts {
+  top: calc(var(--bei) - var(--m) * 17);
+}
+.zipfel.links {
+  left: calc(var(--m) * -12);
+  transform: rotate(62deg);
+}
+.zipfel.rechts {
+  right: calc(var(--m) * -12);
+  transform: scaleX(-1) rotate(62deg);
+}
+.blase .text {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 max(20px, calc(var(--m) * 24)) / 1.17 'PingFang SC',
+    'Noto Sans SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.zeile {
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+.zeile > span {
+  padding-bottom: calc(var(--m) * 8);
+}
+.von {
+  font-size: max(11px, calc(var(--m) * 13));
+  font-weight: 500;
+  color: var(--pinyin);
+}
+.cw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: calc(var(--m) * 32);
+  min-height: max(44px, calc(var(--m) * 48));
+  padding: calc(var(--m) * 3) calc(var(--m) * 3) calc(var(--m) * 5);
+  border-radius: 7px;
+  font: inherit;
+  color: inherit;
+}
+.cw i {
+  font:
+    500 max(11px, calc(var(--m) * 13)) / 1.23 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  color: var(--pinyin);
+}
+.cw b {
+  border-bottom: 3px dashed transparent;
+}
+.cw.new b {
+  color: var(--neu);
+  border-color: var(--neu);
+}
+.cw.learn b {
+  border-bottom-style: dotted;
+  border-color: var(--lerne);
+}
+.cw.on {
+  background: var(--wahl);
+}
+.cw.on b {
+  color: var(--tusche);
+  border-color: transparent;
+}
+.cw.on i {
+  color: var(--tusche);
+}
+.np .cw {
+  justify-content: center;
+}
+.np .zeile {
+  align-items: center;
+}
+.np .zeile > span {
+  padding-bottom: 0;
+}
+.blase :focus-visible {
+  outline: 3px solid var(--neu);
+  outline-offset: 1px;
+}
+.deknopf {
+  position: absolute;
+  translate: -50% -50%;
+  min-width: 48px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.deknopf span {
+  background: var(--tusche);
+  color: var(--papier);
+  font:
+    600 max(12px, calc(var(--m) * 13)) / 1.85 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  border: 2px solid var(--papier);
+  border-radius: 99px;
+  padding: 0 0.77em;
+}
+.deknopf.on span {
+  background: var(--wahl);
+  color: var(--tusche);
+}

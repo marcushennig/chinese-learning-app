@@ -616,3 +616,68 @@ test('Version steht in den Einstellungen, eine neue wird angeboten', async ({ pa
   await again
   await expect(page.getByText(`Version ${mine}`)).toBeVisible()
 })
+
+test('Comic: Wort und Satz antippen, zu Ende lesen', async ({ page }) => {
+  const s = await open(page, placed)
+  await page.getByRole('button', { name: 'Lesen', exact: true }).click()
+  await page.getByRole('button', { name: /Das Geheimnis der dicken Katze/ }).click()
+  await expect(page.getByRole('button', { name: /Der Schlüssel der Katze/ })).toBeDisabled()
+  await page.getByRole('button', { name: /Dreh dich nicht um/ }).click()
+  await expect(page.getByRole('navigation')).toHaveCount(0)
+  const last = page.locator('.blase').last(),
+    sheet = page.locator('.sheet')
+  await last.getByRole('button', { name: '回头', exact: true }).click()
+  // hier gilt die Bedeutung aus der Folge, nicht die aus dem Wörterbuch
+  await expect(sheet).toContainText('sich umdrehen')
+  await sheet.getByRole('button', { name: 'Lernen' }).click()
+  await expect(sheet.getByRole('button', { name: 'Wird gelernt' })).toBeDisabled()
+  await last.getByRole('button', { name: /Ganzen Satz übersetzen/ }).click()
+  await expect(sheet).toContainText('Ich hab doch gesagt: Dreh dich nicht um!')
+  await expect(sheet).toContainText('Wǒ shuō le, bié huítóu!')
+  // Die Karte liegt über den Blasen und verdeckt die angetippte nicht.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const k = document.querySelector('.sheet')!.getBoundingClientRect(),
+          b = [...document.querySelectorAll('.blase')].at(-1)!.getBoundingClientRect(),
+          top = document.elementFromPoint(k.left + k.width / 2, k.top + 8)
+        return !!top?.closest('.sheet') && (b.bottom <= k.top || b.right <= k.left)
+      }),
+    )
+    .toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  await sheet.getByRole('button', { name: 'Schließen' }).click()
+  await page.getByRole('button', { name: 'Fertig gelesen' }).click()
+  await expect(page.getByText('Noch 5 Wiederholungen')).toBeVisible()
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await expect(page.getByRole('button', { name: /Der Schlüssel der Katze/ })).toContainText(
+    'Noch 5 Wiederholungen',
+  )
+  await page.reload() // gleicht sofort ab
+  await expect
+    .poll(() => s.got.filter((e) => e.k === 'add' || e.k === 'read').sort((x, y) => x.k.localeCompare(y.k)))
+    .toMatchObject([
+      { k: 'add', z: '回头', s: '我说了，别回头！' },
+      { k: 'read', x: 'comic:dicke-katze-1' },
+    ])
+})
+
+test('Comic: freigeschaltete Folge ohne Bilder bleibt zu, Leser behält seine Bedeutungen', async ({
+  page,
+}) => {
+  await open(page, [
+    ...placed,
+    { id: 'c1', t: T + 1, k: 'read', x: 'comic:dicke-katze-1', kn: 1, n: 20 },
+    ...[1, 2, 3, 4, 5].map((i) => ({ id: `r${i}`, t: T + 1 + i, k: 'rev', z: '我', g: 3, ms: 900 })),
+    { id: 't1', t: T + 9, k: 'text', x: 't1', title: '回头', body: '你别回头。', src: 'own' },
+  ])
+  await page.getByRole('button', { name: 'Lesen', exact: true }).click()
+  await page.getByRole('button', { name: /Das Geheimnis der dicken Katze/ }).click()
+  const zwei = page.getByRole('button', { name: /Der Schlüssel der Katze/ })
+  await expect(zwei).toContainText('Kommt bald')
+  await expect(zwei).toBeDisabled()
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  await page.getByRole('button', { name: /Eigener Text/ }).click()
+  await page.locator('.read .w').filter({ hasText: '回头' }).click()
+  await expect(page.locator('.sheet')).toContainText('wenden, umlenken')
+})

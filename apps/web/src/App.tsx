@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, type CSSProperties } from 'react'
 import { accent, ink, isHex, shades } from './color'
+import { ComicsView, ComicView } from './Comic'
 import { DrillView } from './Drill'
 import { Fatal } from './Fatal'
 import { Find } from './Find'
@@ -81,13 +82,18 @@ export function App() {
         </div>
       </div>
     )
-  const full = view.v === 'learn' || view.v === 'place' || view.v === 'drill' || view.v === 'text',
+  const full =
+      view.v === 'learn' ||
+      view.v === 'place' ||
+      view.v === 'drill' ||
+      view.v === 'text' ||
+      view.v === 'comic',
     tab =
       view.v === 'word'
         ? 'dict'
         : view.v === 'lesson' || view.v === 'topic'
           ? 'gram'
-          : view.v === 'family'
+          : view.v === 'family' || view.v === 'comics'
             ? 'read'
             : view.v
   return (
@@ -100,6 +106,8 @@ export function App() {
         {view.v === 'more' && <More go={go} />}
         {view.v === 'read' && <ReadView go={go} />}
         {view.v === 'text' && <TextView key={view.x} x={view.x} from={view.from} go={go} />}
+        {view.v === 'comics' && <ComicsView go={go} />}
+        {view.v === 'comic' && <ComicView key={view.c} c={view.c} from={view.from} go={go} />}
         {view.v === 'family' && <Family go={go} />}
         {view.v === 'gram' && <GramView go={go} />}
         {view.v === 'topic' && <TopicView key={view.t} t={view.t} go={go} />}
