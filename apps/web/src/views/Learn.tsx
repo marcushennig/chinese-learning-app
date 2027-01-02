@@ -339,7 +339,11 @@ function Card({
   })
   return (
     <>
-      <section className={`card grow lcard${step === 'ask' ? '' : ' open'}`}>
+      {/* Die ganze Karte lässt sich antippen. Für Tastatur und Vorlesen gibt es den Knopf darunter. */}
+      <section
+        className={`card grow lcard${step === 'ask' ? ' zu' : ' open'}`}
+        onClick={step === 'ask' ? show : undefined}
+      >
         <div className="lfront">
           <span className="sm lc" style={{ minHeight: 20 }}>
             {rep ? 'Noch einmal' : isNew ? 'Neues Wort' : ''}
@@ -409,10 +413,20 @@ function Card({
           </div>
         )}
       </section>
+      {step === 'show' && !rep && (
+        <div className="neben">
+          <button className="sm mu" onClick={pause}>
+            Diese Karte pausieren
+          </button>
+          <Report z={w.z} />
+        </div>
+      )}
       {step === 'ask' && (
-        <button className="main" autoFocus onClick={show}>
-          Aufdecken
-        </button>
+        <div className="dock">
+          <button className="main" autoFocus onClick={show}>
+            Aufdecken
+          </button>
+        </div>
       )}
       {step === 'show' &&
         (rep ? (
@@ -442,18 +456,17 @@ function Card({
             ))}
           </div>
         ))}
-      {step === 'show' && !rep && (
-        <button className="sm mu" style={{ minHeight: 36 }} onClick={pause}>
-          Diese Karte pausieren
-        </button>
-      )}
-      {step === 'show' && !rep && <Report z={w.z} />}
       {step === 'why' && (
-        <div className="stack">
-          <div>Was hat gefehlt?</div>
-          <div className="grades" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
+        <div className="dock" role="group" aria-label="Was hat gefehlt?">
+          <div className="between">
+            <b style={{ fontWeight: 600 }}>Was hat gefehlt?</b>
+            <button className="sm mu" style={{ minHeight: 44 }} onClick={() => answer(1, undefined, ms)}>
+              Überspringen
+            </button>
+          </div>
+          <div className="grades drei">
             {(['m', 's', 'c'] as Err[]).map((e, k) => (
-              <button key={e} style={{ fontSize: 14, fontWeight: 500 }} onClick={() => answer(1, e, ms)}>
+              <button key={e} onClick={() => answer(1, e, ms)}>
                 <kbd>{k + 1}</kbd>
                 {ERR[e]}
               </button>
@@ -573,7 +586,7 @@ function Type({ s, next, skip }: { s: Sent; next: (ok: boolean) => void; skip: (
           </div>
         </section>
       ))}
-      <div className="stack" style={{ marginTop: 'auto' }}>
+      <div className="stack dock" style={{ marginTop: 'auto' }}>
         {res ? (
           <button className="main" type="submit" autoFocus>
             Weiter

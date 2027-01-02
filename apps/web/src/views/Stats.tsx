@@ -106,7 +106,7 @@ export function Stats({ from, go }: { from?: View; go: (v: View) => void }) {
               {fc.eta
                 ? `${Math.round(fc.eta.days / k)} Tage bei ${de(fc.eta.rate * k)} ± ${de(fc.eta.srate * k)} ${fc.eta.unit} am Tag`
                 : fc.readyDay
-                  ? `Die App braucht 14 Tage Daten. Die Prognose erscheint am ${date(fc.readyDay * DAY)}.`
+                  ? `Die App braucht 14 Tage Daten. Die Prognose erscheint am ${date(fc.readyDay * DAY).replace(/\.$/, '')}.`
                   : 'Dein Stand wächst gerade nicht. Mit ein paar Lerntagen erscheint wieder eine Prognose.'}
             </p>
           </div>
