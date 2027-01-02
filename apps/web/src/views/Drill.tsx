@@ -65,16 +65,18 @@ export function SayCard({ w, next }: { w: Word; next: (ok: boolean) => void }) {
           </button>
         </div>
       ) : (
-        <button
-          className="main"
-          autoFocus
-          onClick={() => {
-            setMs(clock())
-            say(w.z)
-          }}
-        >
-          Aufdecken
-        </button>
+        <div className="dock">
+          <button
+            className="main"
+            autoFocus
+            onClick={() => {
+              setMs(clock())
+              say(w.z)
+            }}
+          >
+            Aufdecken
+          </button>
+        </div>
       )}
     </>
   )
@@ -137,9 +139,11 @@ export function PairCard({ q, next }: { q: Quiz; next: (ok: boolean) => void }) 
         </div>
       </section>
       {pick && (
-        <button className="main" autoFocus onClick={() => next(pick === q.z)}>
-          Weiter
-        </button>
+        <div className="dock">
+          <button className="main" autoFocus onClick={() => next(pick === q.z)}>
+            Weiter
+          </button>
+        </div>
       )}
     </>
   )
@@ -196,10 +200,14 @@ function ToneCard({ id, s, t, next }: { id: string; s: string; t: string; next: 
             {pick === t ? 'Richtig' : `Es war der ${t}. Ton: ${tones(s + t)}`}
           </h2>
           <p className="sm mu">Tippe die Töne an, um sie zu vergleichen.</p>
+        </section>
+      )}
+      {pick && (
+        <div className="dock" style={{ marginTop: 'auto' }}>
           <button className="main" autoFocus onClick={() => next(pick === t)}>
             Weiter
           </button>
-        </section>
+        </div>
       )}
     </>
   )

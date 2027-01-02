@@ -326,12 +326,14 @@ function Frage({
               onChange={(e) => setText(e.target.value)}
             />
           </label>
-          <button className="main" disabled={!strip(text)}>
-            {ab}
-          </button>
-          <button type="button" className="sec" onClick={() => weiter('-')}>
-            Weiß ich nicht
-          </button>
+          <div className="stack dock unten">
+            <button className="main" disabled={!strip(text)}>
+              {ab}
+            </button>
+            <button type="button" className="sec" onClick={() => weiter('-')}>
+              Weiß ich nicht
+            </button>
+          </div>
         </>
       ) : (
         <>
@@ -350,12 +352,14 @@ function Frage({
               </button>
             ))}
           </div>
-          <button className="main" disabled={wahl === null}>
-            {ab}
-          </button>
           <p className="sm mu">
             Unsicher? Dann rate. Die Auswertung rechnet heraus, was man durch Raten trifft.
           </p>
+          <div className="dock unten">
+            <button className="main" disabled={wahl === null}>
+              {ab}
+            </button>
+          </div>
         </>
       )}
     </form>

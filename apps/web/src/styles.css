@@ -806,6 +806,34 @@ kbd {
   padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
   background: var(--bg);
 }
+/* Langer Inhalt läuft weich unter die Knöpfe, statt hart abgeschnitten zu sein. */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: -24px 0 100%;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+.dock.unten {
+  margin-top: auto;
+}
+.grades.drei {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grades.drei button {
+  font-size: 14px;
+  min-height: 58px;
+  padding: 4px;
+}
+.neben {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 24px;
+}
+.neben button {
+  min-height: 44px;
+}
 
 .legend {
   display: flex;
@@ -888,6 +916,33 @@ th.r + th.r {
   border-top: 1px solid var(--line);
   padding-top: 8px;
   margin-top: 8px;
+}
+
+/* Verdeckt: Das Wort steht in der Mitte, Antippen deckt auf. */
+.lcard.zu {
+  justify-content: center;
+  cursor: pointer;
+}
+.lcard.zu .big {
+  font-size: 112px;
+}
+.lcard.zu .big.l3 {
+  font-size: 84px;
+}
+.lcard.zu .big.l4 {
+  font-size: 64px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lcard.open .lfront > :nth-child(n + 3),
+  .lcard.open .lback {
+    /* Nur Deckkraft: Eine Verschiebung würde das Fenster mit der Worterklärung versetzen. */
+    animation: auf 0.25s ease-out;
+  }
+  @keyframes auf {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 /* Spalten: am Handy untereinander, am Computer nebeneinander */
