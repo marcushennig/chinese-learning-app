@@ -69,7 +69,7 @@ test('Kurztest durchspielen, Ergebnis bleibt nach dem Neuladen', async ({ page, 
   await expect(page.locator('.loesungen li')).toHaveCount(20)
   // Der Test zählt nicht als Lerntag.
   await page.getByRole('button', { name: 'Heute', exact: true }).click()
-  await expect(page.getByText('0 / 40')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Tagesziel' })).toContainText('0von 40')
 })
 
 test('abbrechen nur mit Rückfrage, auch über „Zurück“, nichts wird gespeichert', async ({

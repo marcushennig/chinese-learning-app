@@ -41,6 +41,14 @@ export function stufe(z: string, d: Dict): number {
   if (teile) return teile.every(Boolean) ? Math.max(...teile) : 0
   return c.length === 2 && c[0] === c[1] ? lv(c[0]) : 0
 }
+/** Kleinste Stufe, mit der neun von zehn Wörtern eines Textes abgedeckt sind, null ab HSK 7 */
+export function textStufe(toks: Tok[], d: Dict): number | null {
+  const lv = toks
+    .filter((t) => t.w)
+    .map((t) => stufe(t.t, d) || Math.max(...[...t.t].map((c) => stufe(c, d) || 9)))
+  for (let k = 1; k <= 6; k++) if (lv.length && lv.filter((x) => x <= k).length >= 0.9 * lv.length) return k
+  return null
+}
 /** saetze: die schon zerlegten Sätze, siehe trenne() in comics.ts */
 export function pruefe(saetze: Tok[][], d: Dict, { hsk, extra = [], namen = [] }: Ziel): Bericht {
   const zahl = new Map<string, number>()

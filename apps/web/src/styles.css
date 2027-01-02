@@ -209,6 +209,7 @@ button:disabled {
   display: block;
   height: 100%;
   background: var(--acc);
+  transition: width 0.35s ease-out;
 }
 .bar.e > i {
   background: var(--err);
@@ -1986,4 +1987,196 @@ th.r + th.r {
   gap: 4px;
   padding: 14px 0;
   border-top: 1px solid var(--line);
+}
+
+/* Fortschrittsring */
+.ring {
+  position: relative;
+  flex: none;
+}
+.ring svg {
+  display: block;
+  transform: rotate(-90deg);
+  fill: none;
+}
+.ring .voll {
+  transition: stroke-dasharray 0.5s ease-out;
+}
+.ring > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+.ring b {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+}
+.week span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.week i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.week .an i {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--bg);
+}
+/* Heute: Start */
+.start {
+  gap: 18px;
+  padding: 20px;
+}
+.start h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.teile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.teile li {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1.35;
+}
+.teile .hz {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.teile li > :last-child {
+  min-width: 0;
+}
+.teile .sm {
+  display: block;
+}
+/* Lernkarte: Zusatzwissen auf Wunsch */
+.mehr {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 500;
+}
+/* Abschluss */
+.ende {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.ende .ring b {
+  font-size: 38px;
+}
+.ende .week {
+  max-width: 360px;
+}
+.wieder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wieder li {
+  padding: 10px 14px 6px;
+  border-radius: 12px;
+  background: var(--s1);
+  font-size: 24px;
+}
+/* Lesen */
+.texte {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+}
+.card.text {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 14px 12px;
+  text-align: left;
+}
+.card.text .grow {
+  min-width: 0;
+}
+.card.text .sub {
+  display: block;
+}
+.card.text .bar {
+  margin-top: 6px;
+}
+.bildz {
+  flex: none;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  min-height: 72px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--acc);
+  font-size: 38px;
+}
+.row.eigene {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ende .ring .voll {
+    animation: fuell 0.9s ease-out;
+  }
+  @keyframes fuell {
+    from {
+      stroke-dasharray: 0 var(--u);
+    }
+  }
+  .pop {
+    animation: pop 0.35s ease-out;
+    transform-origin: left center;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+    }
+    60% {
+      transform: scale(1.08);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar > i,
+  .ring .voll {
+    transition: none;
+  }
 }

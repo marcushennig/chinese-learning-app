@@ -117,7 +117,7 @@ test('abgelaufene Anmeldung unterbricht die Lerneinheit nicht', async ({ page })
   await page.getByRole('button', { name: 'Beenden' }).click()
   await expect(page.getByText('Deine Anmeldung ist abgelaufen')).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('region', { name: 'Tagesziel' })).toContainText('1 / 40')
+  await expect(page.getByRole('region', { name: 'Tagesziel' })).toContainText('1von 40')
   s.state = 'in'
   await page.reload()
   await expect.poll(() => s.got.filter((e) => e.k === 'rev').length).toBe(1)
@@ -183,11 +183,7 @@ test('Grammatik, Lesen und Statistik lassen sich öffnen', async ({ page }) => {
   await stats(page)
   await expect(heading(page, 'Statistik')).toBeVisible()
   await page.getByRole('button', { name: 'Lesen', exact: true }).click()
-  await page
-    .locator('.list2')
-    .getByRole('button', { name: /Geschichte/ })
-    .first()
-    .click()
+  await page.getByRole('region', { name: 'Geschichten' }).getByRole('button').first().click()
   await page.getByRole('button', { name: 'Fertig gelesen' }).click()
   await expect(page.getByText('1 Texte gelesen')).toBeVisible()
   expect(errors).toEqual([])
@@ -216,6 +212,11 @@ test('Karte zeigt drei Beispiele, Wörter darin erklären sich im kleinen Fenste
   await page.getByRole('button', { name: 'Jetzt lernen' }).click()
   await expect(page.locator('.exs')).toHaveCount(0)
   await page.getByRole('button', { name: 'Aufdecken' }).click()
+  if (isMobile) {
+    await expect(page.locator('.exs li')).toHaveCount(1)
+    // tap statt click: Sonst läge danach eine gedachte Maus auf den Wörtern.
+    await page.getByRole('button', { name: 'Mehr zu diesem Wort' }).tap()
+  }
   await expect(page.locator('.exs li')).toHaveCount(3)
   await expect(page.getByRole('button', { name: /Gut/ })).toBeInViewport({ ratio: 1 })
   const words = page.locator('.exs .tok'),
@@ -256,6 +257,8 @@ test('lange Beispiele passen sich der Kartenbreite an', async ({ page }) => {
   ])
   await page.getByRole('button', { name: 'Jetzt lernen' }).click()
   await page.getByRole('button', { name: 'Aufdecken' }).click()
+  await page.setViewportSize({ width: 320, height: 900 })
+  await page.getByRole('button', { name: 'Mehr zu diesem Wort' }).click()
   const example = page.locator('.exs li').last()
   await expect(example).toContainText('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
   await expect(example.locator('.tok').filter({ hasText: '甲乙' })).toBeVisible()
@@ -690,7 +693,7 @@ test('Comic: freigeschaltete Folge ohne Bilder bleibt zu, Leser behält seine Be
   await expect(zwei).toContainText('Kommt bald')
   await expect(zwei).toBeDisabled()
   await page.getByRole('button', { name: 'Zurück' }).click()
-  await page.getByRole('button', { name: /Eigener Text/ }).click()
+  await page.getByRole('button', { name: /Eingefügt/ }).click()
   await page.locator('.read .w').filter({ hasText: '回头' }).click()
   await expect(page.locator('.sheet')).toContainText('wenden, umlenken')
 })
