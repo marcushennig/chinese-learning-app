@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { handle } from '../../../api/src/handler.js'
 import { memory } from '../../../api/src/memory.js'
 
+let anfragen = 0
 let store: ReturnType<typeof memory>, user: string, offline: boolean, gate: Promise<void> | null
 type Dev = { db: IDBFactory; local: Map<string, string>; tab: Map<string, string> }
 const device = (): Dev => ({ db: new IDBFactory(), local: new Map(), tab: new Map() })
@@ -26,6 +27,7 @@ beforeEach(() => {
         clientPrincipal: { userId: user, userDetails: `${user}@example.com`, userRoles: ['learner'] },
       })
     if (url !== '/api/sync') return Response.json({ list: [] })
+    anfragen++
     const r = await handle({ header: header(), body: JSON.parse(o!.body), store })
     await gate
     return Response.json(r.jsonBody, { status: r.status })
@@ -122,7 +124,11 @@ test('beim Verlassen wird sofort gesendet', async () => {
   const a = await open(device())
   await learn(a)
   await a.s.log([rev])
+  a.doc.visibilityState = 'hidden'
+  const vorher = anfragen
+  a.on.visibilitychange()
   a.on.pagehide()
+  expect(anfragen - vorher).toBe(1)
   await vi.waitFor(async () => expect((await store.getSpot(user))?.v.view).toEqual({ v: 'learn' }))
   expect((await store.list(user, 0, 99)).some((r) => r.e.k === 'rev')).toBe(true)
 })

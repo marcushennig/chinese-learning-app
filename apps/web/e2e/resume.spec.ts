@@ -140,7 +140,9 @@ test.describe('ohne Netz', () => {
   test('zweiter Start lädt nichts Großes, Comics kommen von selbst und gehen offline', async ({
     page,
     context,
+    browserName,
   }) => {
+    test.skip(browserName !== 'chromium', 'nur dort sieht der Test Anfragen des Service Workers')
     test.slow()
     const s = await placed()
     await serve(context, s)

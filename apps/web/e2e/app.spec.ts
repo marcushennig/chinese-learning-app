@@ -21,7 +21,8 @@ async function open(page: Page, seed: object[] = []): Promise<Server> {
   let sent = false
   await page.route('**/api/sync', async (r) => {
     const events = r.request().postDataJSON().events as Server['got']
-    s.got.push(...events)
+    // Kommt eine Antwort des Servers nicht an, sendet die App noch einmal. Der Server erkennt das an der ID.
+    for (const e of events) if (!s.got.some((g) => g.id === e.id)) s.got.push(e)
     await r.fulfill({ json: { events: sent ? [] : seed, cursor: 1, more: false, rejected: [] } })
     sent = true
   })

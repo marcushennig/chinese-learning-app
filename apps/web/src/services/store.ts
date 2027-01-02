@@ -550,12 +550,19 @@ export async function sync(now = false) {
     if (snap.opening) openSpot()
   }
 }
+let leaving = ''
 /** App wird verlassen: Was offen ist, sofort senden. Kommt es nicht an, bleibt es für später gespeichert. */
 function leave() {
   if (DEMO || !snap.ready || !account || idle() || navigator.onLine === false) return
   clearTimeout(later)
   due = 0
-  exchange(true).catch(() => {})
+  // Browser melden das Verlassen oft zweimal (ausgeblendet und geschlossen). Einmal senden genügt.
+  const what = `${changes}|${[...pending.keys()].join()}`
+  if (what === leaving) return
+  leaving = what
+  exchange(true)
+    .catch(() => {})
+    .finally(() => what === leaving && (leaving = ''))
 }
 
 const RANK_EVERY = 5 * 60000
