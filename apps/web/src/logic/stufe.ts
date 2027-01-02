@@ -15,13 +15,31 @@ function imNamen(text: string, namen: string[]): boolean[] {
     for (let i = n ? text.indexOf(n) : -1; i >= 0; i = text.indexOf(n, i + 1)) out.fill(true, i, i + n.length)
   return out
 }
-/** Wörter, die nicht selbst in der HSK-Liste stehen, aber aus einem Wort dort folgen */
-const WIE: Record<string, string> = { 没: '没有', 回家: '回' }
+/**
+ * Wörter, die nicht selbst in der HSK-Liste stehen, sich aber Teil für Teil daraus erklären.
+ * Es zählt der schwerste Teil. Nur ergänzen, wenn sich die Bedeutung wirklich aus den Teilen ergibt.
+ */
+const TEILE: Record<string, string> = {
+  没: '没有',
+  回家: '回 家',
+  汉语课: '汉语 课',
+  明天见: '明天 见',
+  开着: '开 着',
+  开门: '开 门',
+  关门: '关 门',
+  开灯: '开 灯',
+  关灯: '关 灯',
+  唱歌: '唱 歌',
+  写字: '写 字',
+}
 /** Stufe eines Worts, 0 ohne. Verdopplungen wie 看看 zählen wie das einfache Wort. */
 export function stufe(z: string, d: Dict): number {
-  const c = [...z],
-    lv = (x: string) => d.byZ.get(x)?.lv ?? 0
-  return lv(z) || lv(WIE[z] ?? '') || (c.length === 2 && c[0] === c[1] ? lv(c[0]) : 0)
+  const lv = (x: string) => d.byZ.get(x)?.lv ?? 0,
+    c = [...z],
+    teile = TEILE[z]?.split(' ').map(lv)
+  if (lv(z)) return lv(z)
+  if (teile) return teile.every(Boolean) ? Math.max(...teile) : 0
+  return c.length === 2 && c[0] === c[1] ? lv(c[0]) : 0
 }
 /** saetze: die schon zerlegten Sätze, siehe trenne() in comics.ts */
 export function pruefe(saetze: Tok[][], d: Dict, { hsk, extra = [], namen = [] }: Ziel): Bericht {

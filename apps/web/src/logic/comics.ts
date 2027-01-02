@@ -95,7 +95,7 @@ export function satzPinyin(toks: Tok[], d: Dict, lex?: Lex | null): string {
       .map(({ t, w }, i) => (w ? ` ${py[i]}` : [...t].map((c) => ZEICHEN[c] ?? c).join('')))
       .join('')
       .trim()
-  return s.charAt(0).toUpperCase() + s.slice(1)
+  return s.replace(/(^|[.!?] )(\p{Ll})/gu, (_, vor: string, c: string) => vor + c.toUpperCase())
 }
 
 export const gelesenAls = (id: string) => `comic:${id}`

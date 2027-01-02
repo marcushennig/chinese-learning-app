@@ -10,6 +10,7 @@ import { Learn } from '../views/Learn'
 import { useNav } from './nav'
 import { Place } from '../views/Place'
 import { Avatar } from '../views/Profile'
+import { ChatsView, ChatView } from '../views/Chat'
 import { Voices } from '../views/Voices'
 import { Family, ReadView, TextView } from '../views/Read'
 import { More } from '../views/Settings'
@@ -99,13 +100,14 @@ export function App() {
       view.v === 'drill' ||
       view.v === 'text' ||
       view.v === 'comic' ||
-      view.v === 'voices',
+      view.v === 'voices' ||
+      view.v === 'chat',
     tab =
       view.v === 'word'
         ? 'dict'
         : view.v === 'lesson' || view.v === 'topic'
           ? 'gram'
-          : view.v === 'family' || view.v === 'comics'
+          : view.v === 'family' || view.v === 'comics' || view.v === 'chats'
             ? 'read'
             : view.v
   return (
@@ -121,6 +123,8 @@ export function App() {
           {view.v === 'read' && <ReadView go={go} />}
           {view.v === 'text' && <TextView key={view.x} x={view.x} from={view.from} go={go} />}
           {view.v === 'comics' && <ComicsView go={go} />}
+          {view.v === 'chats' && <ChatsView go={go} />}
+          {view.v === 'chat' && <ChatView key={view.c} c={view.c} from={view.from} go={go} />}
           {view.v === 'voices' && <Voices key={view.c} c={view.c} go={go} />}
           {view.v === 'comic' && <ComicView key={view.c} c={view.c} from={view.from} go={go} />}
           {view.v === 'family' && <Family go={go} />}

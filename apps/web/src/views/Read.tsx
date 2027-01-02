@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { explain, fromUrl, story } from '../services/ai'
+import { ChatCard } from './Chat'
 import { ComicCard } from './Comic'
 import { joinPy, type TextX } from '../logic/core'
 import { LESSONS, WORD } from '../content/lessons'
@@ -207,7 +208,10 @@ export function ReadView({ go }: { go: Go }) {
       <button className="note" style={{ textAlign: 'left' }} onClick={() => go({ v: 'family' })}>
         Familienwörter aus Chats oder Aufnahmen übernehmen
       </button>
-      <ComicCard go={go} />
+      <div className="zweier">
+        <ComicCard go={go} />
+        <ChatCard go={go} />
+      </div>
       <div className="list2">
         {rows.map(({ t, c }) => (
           <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}>

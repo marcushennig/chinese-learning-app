@@ -37,6 +37,7 @@ import { bild, bilder, brauche, useOffline } from '../services/offline'
 import { useKept, usePos } from '../services/spot'
 import { DEMO, log, saveSet, useApp } from '../services/store'
 import { cover, status, type Lex } from '../logic/text'
+import { SatzSheet } from '../ui/SatzSheet'
 import { WordSheet } from '../ui/WordSheet'
 import { D, FindBtn, Head, I, Seg, type Go, type View } from '../ui/ui'
 
@@ -449,27 +450,13 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
         </WordSheet>
       )}
       {sel && !sel.z && (
-        <section className="sheet" aria-live="polite">
-          <div className="row">
-            <span className="hz grow" lang="zh-CN" style={{ fontSize: 25, lineHeight: 1.35 }}>
-              {satz(sel.b)}
-            </span>
-            <button
-              className="ico lc"
-              aria-label={`${satz(sel.b)} anhören`}
-              onClick={() => speakLine(satz(sel.b), stimmen.get(kennung(f, sel.id, satz(sel.b))))}
-            >
-              <I d={D.say} s={22} />
-            </button>
-            <button className="ico" aria-label="Schließen" onClick={() => setSel(null)}>
-              <I d={D.close} s={20} />
-            </button>
-          </div>
-          <p className="lc" lang="zh-Latn">
-            {satzPinyin(trenne(satz(sel.b), f, a.d, lex, a.st.split), a.d, lex)}
-          </p>
-          <p style={{ fontSize: 18 }}>{sel.b.uebersetzung}</p>
-        </section>
+        <SatzSheet
+          zh={satz(sel.b)}
+          py={satzPinyin(trenne(satz(sel.b), f, a.d, lex, a.st.split), a.d, lex)}
+          de={sel.b.uebersetzung}
+          say={() => speakLine(satz(sel.b), stimmen.get(kennung(f, sel.id, satz(sel.b))))}
+          close={() => setSel(null)}
+        />
       )}
     </main>
   )
