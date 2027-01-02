@@ -1,25 +1,42 @@
 // Ansichten liegen im Browserverlauf, damit „Zurück“ in der App bleibt.
 import { useCallback, useEffect, useState } from 'react'
-import type { Go, View } from '../ui/ui'
+import { same, VIEWS, type View } from '../logic/spot'
+import { enter } from '../services/spot'
+import type { Go } from '../ui/ui'
 
 // find: Die Wortsuche liegt offen über der Ansicht und hat einen eigenen Eintrag, damit „Zurück“ sie schließt.
 type Entry = { view: View; prev?: View; y?: number; find?: boolean }
-const VIEWS =
-  'home dict stats more learn place read gram family word text lesson topic drill comics comic'.split(' ')
 const entry = (): Entry | null => {
   const s = history.state as Entry | null
   return s && VIEWS.includes(s.view?.v) ? s : null
 }
-export const same = (a?: View, b?: View) => !!a && !!b && JSON.stringify(a) === JSON.stringify(b)
 
-export function useNav(): { view: View; go: Go; find: boolean; setFind: (on: boolean) => void } {
-  const [view, setView] = useState<View>(() => entry()?.view ?? { v: 'home' }),
+/** jump öffnet eine gemerkte Stelle, ohne dass „Zurück“ aus der App führt. */
+type Nav = {
+  view: View
+  go: Go
+  jump: (v: View, prev?: View) => void
+  find: boolean
+  setFind: (on: boolean) => void
+}
+export function useNav(): Nav {
+  const [view, show0] = useState<View>(() => {
+      const e = entry(),
+        v = e?.view ?? { v: 'home' as const }
+      enter(v, e?.prev)
+      return v
+    }),
+    // Erst den Platz vorbereiten, dann zeichnen: Die Ansicht findet so ihren gemerkten Stand vor.
+    setView = useCallback((v: View, prev?: View) => {
+      enter(v, prev)
+      show0(v)
+    }, []),
     [find, show] = useState(() => !!entry()?.find)
   useEffect(() => {
     history.scrollRestoration = 'manual'
     const pop = () => {
       const e = entry()
-      setView(e?.view ?? { v: 'home' })
+      setView(e?.view ?? { v: 'home' }, e?.prev)
       show(!!e?.find)
       requestAnimationFrame(() => scrollTo(0, e?.y ?? 0))
     }
@@ -33,7 +50,7 @@ export function useNav(): { view: View; go: Go; find: boolean; setFind: (on: boo
       if (same(now.view, v)) return history.back()
       history.replaceState({ view: v, prev: now.view } satisfies Entry, '')
       show(false)
-      setView(v)
+      setView(v, now.view)
       return scrollTo(0, 0)
     }
     if (same(now.view, v)) return scrollTo(0, 0)
@@ -45,8 +62,23 @@ export function useNav(): { view: View; go: Go; find: boolean; setFind: (on: boo
     } catch {
       /* eingebettete Vorschau ohne Verlauf */
     }
-    setView(v)
+    setView(v, now.view)
     scrollTo(0, 0)
+  }, [])
+  const jump = useCallback((v: View, prev?: View) => {
+    const now = entry()
+    if (!same(now?.view, v))
+      try {
+        if (!now && v.v !== 'home') {
+          history.replaceState({ view: prev ?? { v: 'home' } } satisfies Entry, '')
+          history.pushState({ view: v, prev: prev ?? { v: 'home' } } satisfies Entry, '')
+        } else if (!now) history.replaceState({ view: v } satisfies Entry, '')
+        else history.pushState({ view: v, prev: now.view } satisfies Entry, '')
+      } catch {
+        /* eingebettete Vorschau ohne Verlauf */
+      }
+    show(false)
+    setView(v, prev)
   }, [])
   const setFind = useCallback((on: boolean) => {
     const now: Entry = entry() ?? { view: { v: 'home' } }
@@ -60,5 +92,5 @@ export function useNav(): { view: View; go: Go; find: boolean; setFind: (on: boo
     }
     show(true)
   }, [])
-  return { view, go, find, setFind }
+  return { view, go, jump, find, setFind }
 }

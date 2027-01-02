@@ -13,8 +13,9 @@ import {
   type Tk,
 } from '../content/lessons'
 import { say } from '../services/speech'
+import { useClock, useKept } from '../services/spot'
 import { log, useApp } from '../services/store'
-import { allTexts } from './Read'
+import { allTexts } from '../content/texts'
 import { Report } from '../ui/Report'
 import { D, Head, I, type Go, type View } from '../ui/ui'
 
@@ -134,13 +135,18 @@ const Mark = ({ ok, s }: { ok: boolean; s: string }) => (
 
 export function Build({ g, onDone, big }: { g: string; onDone?: (ok: boolean) => void; big?: boolean }) {
   const l = LESSONS.find((x) => x.id === g)!,
-    [qi, setQi] = useState(() => Math.floor(Date.now() / DAY) % l.quiz.length),
+    [qi0, setQi] = useKept('quiz', () => Math.floor(Date.now() / DAY) % l.quiz.length, g),
+    qi = qi0 % l.quiz.length,
     q = l.quiz[qi],
+    id = `${g}:${qi0}`,
     W = useMemo(() => toks(q.q), [q]),
-    [c, setC] = useState<number[]>([]),
-    [res, setRes] = useState<null | boolean>(null),
-    first = useRef(true),
-    t0 = useRef(Date.now())
+    // c: gelegte Wörter, res: Ergebnis, sent: Die erste Prüfung ist gezählt.
+    [{ c, res, sent }, set] = useKept<{ c: number[]; res: null | boolean; sent: boolean }>(
+      'build',
+      { c: [], res: null, sent: false },
+      id,
+    ),
+    clock = useClock('buildms', id)
   const order = useMemo(
       () => W.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % 11) - ((b * 7 + 3) % 11)),
       [W],
@@ -150,11 +156,8 @@ export function Build({ g, onDone, big }: { g: string; onDone?: (ok: boolean) =>
     const ok =
       [W.map((_, i) => i).join(''), ...(q.alts ?? [])].includes(c.join('')) ||
       c.map((i) => W[i].z).join('') === W.map((t) => t.z).join('')
-    setRes(ok)
-    if (first.current) {
-      first.current = false
-      void log([{ k: 'gram', g, ok, ms: Date.now() - t0.current }])
-    }
+    if (!sent) void log([{ k: 'gram', g, ok, ms: clock() }])
+    set({ c, res: ok, sent: true })
     if (ok) say(c.map((i) => W[i].z).join(''))
   }
   const Chip = ({ i, on }: { i: number; on: boolean }) => (
@@ -163,8 +166,7 @@ export function Build({ g, onDone, big }: { g: string; onDone?: (ok: boolean) =>
       style={on && res ? st(W[i].c) : undefined}
       onClick={() => {
         if (res) return
-        setRes(null)
-        setC(on ? c.filter((x) => x !== i) : [...c, i])
+        set({ c: on ? c.filter((x) => x !== i) : [...c, i], res: null, sent })
       }}
     >
       <small>{W[i].y}</small>
@@ -203,8 +205,7 @@ export function Build({ g, onDone, big }: { g: string; onDone?: (ok: boolean) =>
         <button
           className="sec"
           onClick={() => {
-            setC(W.map((_, i) => i))
-            setRes(true)
+            set({ c: W.map((_, i) => i), res: true, sent })
           }}
         >
           Lösung zeigen
@@ -216,16 +217,7 @@ export function Build({ g, onDone, big }: { g: string; onDone?: (ok: boolean) =>
             Weiter
           </button>
         ) : (
-          <button
-            className="sec"
-            onClick={() => {
-              setQi((qi + 1) % l.quiz.length)
-              setC([])
-              setRes(null)
-              first.current = true
-              t0.current = Date.now()
-            }}
-          >
+          <button className="sec" onClick={() => setQi(qi0 + 1)}>
             Nächster Satz
           </button>
         ))}

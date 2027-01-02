@@ -13,17 +13,19 @@ import {
   worte,
   type Blase,
   type Folge,
+  type Panel,
   type Serie,
   type Stand,
 } from '../logic/comics'
 import { useLex } from './Read'
 import { stop } from '../services/speech'
-import { log, saveSet, useApp } from '../services/store'
+import { bild, bilder, brauche, useOffline } from '../services/offline'
+import { useKept, usePos } from '../services/spot'
+import { DEMO, log, saveSet, useApp } from '../services/store'
 import { cover, status, type Lex } from '../logic/text'
 import { WordSheet } from '../ui/WordSheet'
 import { D, FindBtn, Head, I, Say, Seg, type Go, type View } from '../ui/ui'
 
-const bild = (b: string) => import.meta.env.BASE_URL + b
 const fehlt = (n: number) => `Noch ${n} ${n === 1 ? 'Wiederholung' : 'Wiederholungen'}`
 const hinweis = (s: Stand, f: Folge, nr: number, vorher?: Stand) =>
   !s.offen ? (vorher?.gelesen ? fehlt(s.fehlen) : `Nach Folge ${nr}`) : f.panels.length ? '' : 'Kommt bald'
@@ -89,6 +91,7 @@ function Reihe({ s, go }: { s: Serie; go: Go }) {
         <p>{s.titelDe}</p>
       </div>
       <p className="mu">{s.text}</p>
+      <Vorrat s={s} />
       <div>
         {s.folgen.map((f, i) => {
           const h = hinweis(st[i], f, i, st[i - 1])
@@ -126,6 +129,57 @@ function Reihe({ s, go }: { s: Serie; go: Go }) {
   )
 }
 
+/** Sind alle Folgen ohne Netz lesbar? */
+function Vorrat({ s }: { s: Serie }) {
+  const a = useApp(),
+    { bekannt, da } = useOffline(),
+    folgen = s.folgen.filter((f) => f.panels.length),
+    fehlen = folgen.filter((f) => bilder(f.panels).some((b) => !da.has(b))).length
+  if (DEMO || !bekannt || !folgen.length) return null
+  return (
+    <p className="sm mu" role="status">
+      {!fehlen
+        ? 'Alle Folgen sind offline verfügbar.'
+        : `${fehlen} von ${folgen.length} ${folgen.length === 1 ? 'Folge' : 'Folgen'} noch nicht offline verfügbar. ` +
+          (a.set.saver ? 'Mit „Daten sparen“ lädt eine Folge beim Öffnen.' : 'Sie laden im Hintergrund.')}
+    </p>
+  )
+}
+/** Panelbild. Kommt es ohne Netz nicht an, steht da, warum. */
+function Bild({ p, spaet }: { p: Panel; spaet: boolean }) {
+  const [weg, setWeg] = useState(false)
+  useEffect(() => {
+    if (!weg) return
+    const neu = () => setWeg(false)
+    addEventListener('online', neu)
+    return () => removeEventListener('online', neu)
+  }, [weg])
+  const format = { aspectRatio: `${p.breite} / ${p.hoehe}` }
+  if (weg)
+    return (
+      <div className="nobild" style={format}>
+        <p>
+          Dieses Bild ist noch nicht auf dem Gerät.{' '}
+          <button className="lc" onClick={() => setWeg(false)}>
+            Noch einmal versuchen
+          </button>
+        </p>
+      </div>
+    )
+  return (
+    <img
+      src={bild(p.bild)}
+      alt={p.alt}
+      width={p.breite}
+      height={p.hoehe}
+      style={format}
+      loading={spaet ? 'lazy' : undefined}
+      decoding="async"
+      onError={() => setWeg(true)}
+    />
+  )
+}
+
 /** Angetippt: ein Wort (i gesetzt) oder mit „DE“ der ganze Satz. id ist Panel und Blase. */
 type Wahl = { id: string; b: Blase; i?: number; z?: string }
 
@@ -133,11 +187,15 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
   const a = useApp(),
     { lex, err } = useLex(),
     [sel, setSel] = useState<Wahl | null>(null),
-    [fertig, setFertig] = useState(false),
+    [fertig, setFertig] = useKept('fertig', false),
     fund = finde(c),
     st = useStand(fund?.serie ?? SERIEN[0]),
     root = useRef<HTMLElement>(null)
   useEffect(() => stop, [])
+  useEffect(() => {
+    if (fund) brauche(fund.folge.panels)
+  }, [c]) // eslint-disable-line
+  usePos(root, '.panel')
   // Liegt die angetippte Blase unter der Karte, rückt die Seite nach.
   useEffect(() => {
     const k = root.current?.querySelector('.sheet')?.getBoundingClientRect(),
@@ -212,15 +270,7 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
       <div className="strip">
         {f.panels.map((p, i) => (
           <div className="panel" key={p.bild}>
-            <img
-              src={bild(p.bild)}
-              alt={p.alt}
-              width={p.breite}
-              height={p.hoehe}
-              style={{ aspectRatio: `${p.breite} / ${p.hoehe}` }}
-              loading={i > 1 ? 'lazy' : undefined}
-              decoding="async"
-            />
+            <Bild p={p} spaet={i > 1} />
             {p.blasen.map((b, j) => {
               const id = `${i}-${j}`
               return <Sprechblase key={id} id={id} b={b} f={f} lex={lex} sel={sel} pick={pick} />

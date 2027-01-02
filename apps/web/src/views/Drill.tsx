@@ -1,11 +1,12 @@
 // Kurze Übungen: auf Chinesisch sagen, Töne hören, Verwechslungen. Einzeln und in der Lerneinheit.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { joinPy, says, type Word } from '../logic/core'
 import { loadExamples } from '../logic/examples-data'
 import { quizzes, shuffle, type Quiz } from '../logic/pairs'
 import { Recorder } from '../ui/Recorder'
 import { RootLine } from '../ui/Roots'
 import { play, say, TONES } from '../services/speech'
+import { finish, useClock, useFixed, useKept, useLate } from '../services/spot'
 import { log, sync, useApp } from '../services/store'
 import { tones } from '../logic/text'
 import { D, FindBtn, I, mean, Say } from '../ui/ui'
@@ -26,12 +27,12 @@ function useKeys(n: number, run: (i: number) => void) {
 
 export function SayCard({ w, next }: { w: Word; next: (ok: boolean) => void }) {
   const a = useApp(),
-    [open, setOpen] = useState(false),
-    t0 = useRef(Date.now()),
-    ms = useRef(0),
+    clock = useClock('sayms', w.z),
+    [ms, setMs] = useKept<number | null>('say', null, w.z),
+    open = ms !== null,
     n = [...w.z].length
   const grade = (ok: boolean) => {
-    void log([{ k: 'say', z: w.z, g: ok ? 3 : 1, ms: ms.current }])
+    void log([{ k: 'say', z: w.z, g: ok ? 3 : 1, ms: ms ?? 0 }])
     next(ok)
   }
   useKeys(open ? 2 : 0, (i) => grade(i === 1))
@@ -68,8 +69,7 @@ export function SayCard({ w, next }: { w: Word; next: (ok: boolean) => void }) {
           className="main"
           autoFocus
           onClick={() => {
-            ms.current = Date.now() - t0.current
-            setOpen(true)
+            setMs(clock())
             say(w.z)
           }}
         >
@@ -82,14 +82,14 @@ export function SayCard({ w, next }: { w: Word; next: (ok: boolean) => void }) {
 
 export function PairCard({ q, next }: { q: Quiz; next: (ok: boolean) => void }) {
   const a = useApp(),
-    [pick, setPick] = useState(''),
-    t0 = useRef(Date.now()),
+    clock = useClock('pairms', q.zh),
+    [pick, setPick] = useKept('pair', '', q.zh),
     opts = useMemo(() => [q.z, q.o].sort(), [q]),
     [l, r] = q.zh.split(q.z)
   const choose = (z: string) => {
     if (pick) return
     setPick(z)
-    void log([{ k: 'ear', m: 'pair', z: q.z, a: z, ms: Date.now() - t0.current }])
+    void log([{ k: 'ear', m: 'pair', z: q.z, a: z, ms: clock() }])
     say(q.zh)
   }
   useKeys(2, (i) => choose(opts[i]))
@@ -146,10 +146,10 @@ export function PairCard({ q, next }: { q: Quiz; next: (ok: boolean) => void }) 
 }
 
 const TONE = ['hoch und gleich', 'steigend', 'tief, fällt und steigt', 'fallend']
-function ToneCard({ s, t, next }: { s: string; t: string; next: (ok: boolean) => void }) {
-  const [pick, setPick] = useState(''),
+function ToneCard({ id, s, t, next }: { id: string; s: string; t: string; next: (ok: boolean) => void }) {
+  const [pick, setPick] = useKept('tone', '', id),
     [bad, setBad] = useState(false),
-    t0 = useRef(Date.now()),
+    clock = useClock('tonems', id),
     hear = (x: string, slow = false) => {
       setBad(false)
       play(`syl/${s}${x}`, slow, () => setBad(true))
@@ -158,7 +158,7 @@ function ToneCard({ s, t, next }: { s: string; t: string; next: (ok: boolean) =>
   const choose = (x: string) => {
     if (pick) return hear(x)
     setPick(x)
-    void log([{ k: 'ear', m: 'tone', z: s + t, a: s + x, ms: Date.now() - t0.current }])
+    void log([{ k: 'ear', m: 'tone', z: s + t, a: s + x, ms: clock() }])
     if (x !== t) hear(t)
   }
   useKeys(4, (i) => TONES[s].includes(String(i + 1)) && choose(String(i + 1)))
@@ -208,17 +208,22 @@ function ToneCard({ s, t, next }: { s: string; t: string; next: (ok: boolean) =>
 export type DrillKind = 'say' | 'tone' | 'pair'
 export function DrillView({ d, done }: { d: DrillKind; done: () => void }) {
   const a = useApp(),
-    [i, setI] = useState(0),
-    [ok, setOk] = useState(0),
-    [pairs, setPairs] = useState<Quiz[] | null>(null)
-  const [words] = useState(() => (d === 'say' ? says(a.st, a.d, a.set, Date.now(), [], 10) : [])),
-    [syl] = useState(() =>
-      shuffle(Object.keys(TONES).filter((s) => TONES[s].length > 1))
-        .slice(0, 10)
-        .map((s) => ({ s, t: TONES[s][Math.floor(Math.random() * TONES[s].length)] })),
-    )
+    [i, setI] = useKept('i', 0),
+    [ok, setOk] = useKept('ok', 0),
+    [pairs, setPairs] = useLate<Quiz[]>('pairs')
+  const plan = useFixed('plan', () => ({
+      words: d === 'say' ? says(a.st, a.d, a.set, Date.now(), [], 10).map((w) => w.z) : [],
+      syl:
+        d === 'tone'
+          ? shuffle(Object.keys(TONES).filter((s) => TONES[s].length > 1))
+              .slice(0, 10)
+              .map((s) => ({ s, t: TONES[s][Math.floor(Math.random() * TONES[s].length)] }))
+          : [],
+    })),
+    words = plan.words.flatMap((z) => a.d.byZ.get(z) ?? []),
+    syl = plan.syl
   useEffect(() => {
-    if (d !== 'pair') return
+    if (d !== 'pair' || pairs) return
     let on = true
     loadExamples()
       .catch(() => new Map())
@@ -233,10 +238,15 @@ export function DrillView({ d, done }: { d: DrillKind; done: () => void }) {
       setI(i + 1)
       scrollTo(0, 0)
     },
+    over = n > 0 && i >= n,
     end = () => {
-      void sync()
+      finish()
+      void sync(true)
       done()
     }
+  useEffect(() => {
+    if (over) finish()
+  }, [over])
   let body: ReactNode
   if (d === 'pair' && !pairs) body = <p className="mu">Übung wird vorbereitet …</p>
   else if (!n)
@@ -261,7 +271,7 @@ export function DrillView({ d, done }: { d: DrillKind; done: () => void }) {
     )
   else if (d === 'say') body = <SayCard key={i} w={words[i]} next={next} />
   else if (d === 'pair') body = <PairCard key={i} q={pairs![i]} next={next} />
-  else body = <ToneCard key={i} s={syl[i].s} t={syl[i].t} next={next} />
+  else body = <ToneCard key={i} id={`${i}`} s={syl[i].s} t={syl[i].t} next={next} />
   return (
     <main className="col full">
       <header className="row">

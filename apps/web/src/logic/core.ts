@@ -283,6 +283,8 @@ export function cleanSet(v: Partial<Settings>): Partial<Settings> {
   if (Number.isFinite(v.newPerDay) && v.newPerDay! >= 0 && v.newPerDay! <= 200) o.newPerDay = v.newPerDay
   if (['auto', 'dark', 'light'].includes(v.theme!)) o.theme = v.theme
   if (typeof v.en === 'boolean') o.en = v.en
+  if (typeof v.resume === 'boolean') o.resume = v.resume
+  if (typeof v.saver === 'boolean') o.saver = v.saver
   if (typeof v.btn === 'string') o.btn = v.btn
   if (['all', 'new', 'off'].includes(v.pin!)) o.pin = v.pin
   if (Number.isInteger(v.goal) && v.goal! >= 5 && v.goal! <= 500) o.goal = v.goal
@@ -541,6 +543,8 @@ export type Settings = {
   ava: string // Profilbild, siehe avatar.ts
   goal: number // Antworten am Tag
   rank: string // Name in der Rangliste, leer: macht nicht mit
+  resume: boolean // auf allen Geräten an derselben Stelle weitermachen
+  saver: boolean // seltener abgleichen, nichts vorausladen
 }
 export const defaults: Settings = {
   minutes: 25,
@@ -552,6 +556,8 @@ export const defaults: Settings = {
   ava: '',
   goal: 40,
   rank: '',
+  resume: true,
+  saver: false,
 }
 
 export function problems(st: St) {

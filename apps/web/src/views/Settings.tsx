@@ -78,6 +78,17 @@ function About() {
     </section>
   )
 }
+function Switch({ on, set, t, sub }: { on: boolean; set: (on: boolean) => void; t: string; sub: string }) {
+  return (
+    <label className="switch">
+      <span className="grow">
+        {t}
+        <span className="sm mu">{sub}</span>
+      </span>
+      <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
+    </label>
+  )
+}
 function Reminder() {
   const [t, setT] = useState('19:00'),
     [ok, setOk] = useState(false)
@@ -207,6 +218,23 @@ export function More({ go }: { go: (v: View) => void }) {
             </button>
           </div>
         </section>
+        {a.sync.state !== 'off' && (
+          <section className="card">
+            <h2>Geräte und Daten</h2>
+            <Switch
+              on={s.resume}
+              set={(resume) => void saveSet({ resume })}
+              t="Auf allen Geräten an derselben Stelle weitermachen"
+              sub="Aus: Jedes Gerät merkt sich nur seine eigene Stelle."
+            />
+            <Switch
+              on={s.saver}
+              set={(saver) => void saveSet({ saver })}
+              t="Daten sparen"
+              sub="Gleicht beim Üben seltener ab und lädt Comics erst beim Öffnen."
+            />
+          </section>
+        )}
         <section className="card">
           <h2>Sicherung</h2>
           {a.sync.state === 'off' ? (

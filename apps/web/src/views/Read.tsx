@@ -4,8 +4,9 @@ import { ComicCard } from './Comic'
 import { joinPy, type TextX } from '../logic/core'
 import { LESSONS, WORD } from '../content/lessons'
 import { say, stop, useSpeech } from '../services/speech'
+import { useKept, usePos } from '../services/spot'
 import { loadLex, log, saveSet, useApp, type NewEv } from '../services/store'
-import { STORIES } from '../content/stories'
+import { allTexts } from '../content/texts'
 import {
   candidates,
   cover,
@@ -41,31 +42,6 @@ export function useLex() {
   }, [])
   return { lex, err }
 }
-type Item = {
-  x: string
-  title: string
-  sub: string
-  body: string
-  de?: string
-  src: TextX['src'] | 'app'
-  u?: string
-}
-export const allTexts = (texts: Map<string, TextX>): Item[] => [
-  ...[...texts.values()]
-    .sort((a, b) => b.t - a.t)
-    .map((t) => {
-      const [zh, ...r] = t.title.split(' | ')
-      return { x: t.x, title: zh, sub: r.join(' | '), body: t.body, de: t.de, src: t.src, u: t.u }
-    }),
-  ...STORIES.map((s) => ({
-    x: s.id,
-    title: s.title,
-    sub: s.titleDe,
-    body: s.zh.join('\n'),
-    de: s.de.join('\n'),
-    src: 'app' as const,
-  })),
-]
 const SRC = { ai: 'KI-Text', own: 'Eigener Text', web: 'Webseite', app: 'Geschichte' }
 
 export function ReadTitle({ text, lex }: { text: string; lex: Lex | null }) {
@@ -276,7 +252,7 @@ export function Reader({
     { lex, err } = useLex(),
     t = allTexts(a.st.texts).find((q) => q.x === x),
     [sel, setSel] = useState<{ z: string; i: number } | null>(null),
-    [open, setOpen] = useState<Set<number>>(new Set()),
+    [open, setOpen] = useKept<number[]>('de', [], x),
     [ex, setEx] = useState<Record<string, string>>({}),
     box = useRef<HTMLDivElement>(null)
   const lines = useMemo(
@@ -288,6 +264,7 @@ export function Reader({
   const c = cover(flat, a.st),
     playing = useSpeech().speaking === (t?.body ?? null)
   useEffect(() => stop, [])
+  usePos(box, ':scope > div', lex)
   if (!t) return <p className="mu">Dieser Text wurde gelöscht.</p>
   const tip = sel && WORD[sel.z],
     les = tip && LESSONS.find((l) => l.id === tip)
@@ -379,10 +356,10 @@ export function Reader({
               {void (n += l.length + 1)}
             </p>
             {de[li] &&
-              (open.has(li) ? (
+              (open.includes(li) ? (
                 <p className="tr">{de[li]}</p>
               ) : (
-                <button className="tr lc" onClick={() => setOpen(new Set([...open, li]))}>
+                <button className="tr lc" onClick={() => setOpen([...open, li])}>
                   Übersetzung
                 </button>
               ))}

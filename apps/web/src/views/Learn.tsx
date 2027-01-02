@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Forget } from '../ui/charts'
 import {
   align,
@@ -23,34 +23,83 @@ import { Reader, useLex } from './Read'
 import { Report } from '../ui/Report'
 import { RootLine } from '../ui/Roots'
 import { say, useSpeech } from '../services/speech'
-import { log, sync, useApp } from '../services/store'
+import { finish, started, useClock, useFixed, useKept, useLate } from '../services/spot'
+import { log, peek, record, sync, useApp } from '../services/store'
+import { allTexts } from '../content/texts'
+import { answered, pile } from '../logic/spot'
 import { readingTokens } from '../logic/text'
 import { D, ERR, I, mean, Ruby, Say, FindBtn } from '../ui/ui'
 
+/** Auswahl der Einheit. Sie wird gemerkt, denn neu berechnet käme auf einem anderen Gerät etwas anderes heraus. */
+type Plan = {
+  cards: string[]
+  says: string[]
+  sents: string[]
+  g: string | null
+  gnew: boolean
+  text?: string
+}
+/** Schritt zum Zurücknehmen: Ereignisse, Position und was danach wieder eingereiht wurde */
+type Back = { ids: string[]; i: number; ok: { n: number; r: number }; extra: number; again?: string }
+const UNDO = 10
+
 export function Learn({ done }: { done: () => void }) {
   const a = useApp(),
-    [q] = useState(() => queue(a.st, a.d, a.set, Date.now())),
-    [cards, setCards] = useState(q.cards),
-    [i, setI] = useState(0),
-    [si, setSi] = useState(0),
-    [vi, setVi] = useState(0), // gesprochene Wörter
-    [pi, setPi] = useState(0), // Verwechslungen
-    [pairs, setPairs] = useState<Quiz[]>([]),
-    [ok, setOk] = useState({ n: 0, r: 0 }),
+    suggest = useSuggest().due,
+    pick = usePick(),
+    plan = useFixed<Plan>('plan', () => {
+      const q = queue(a.st, a.d, a.set, Date.now())
+      return {
+        cards: q.cards.map((w) => w.z),
+        says: q.says.map((w) => w.z),
+        sents: suggest ? [] : q.sents.map((s) => s.zh),
+        g: suggest,
+        gnew: !!suggest && !a.st.gram.has(suggest),
+        text: pick?.t.x,
+      }
+    }),
+    [pairs, setPairs] = useLate<Quiz[]>('pairs'),
+    [extra, setExtra] = useKept<[number, string][]>('extra', []),
+    [again, setAgain] = useKept<string[]>('again', []),
+    cards = pile(plan.cards, extra)
+  /** Nächste Karte. Was inzwischen auf einem anderen Gerät beantwortet oder pausiert wurde, entfällt. */
+  const skip = (from: number, rep: string[], list: string[]) => {
+    const gone = answered(peek().evs, started())
+    let n = from
+    while (
+      n < list.length &&
+      (!a.d.byZ.has(list[n]) || (!rep.includes(list[n]) && (gone.has(list[n]) || a.st.paused.has(list[n]))))
+    )
+      n++
+    return n
+  }
+  const [i0, setI] = useKept('i', 0),
+    [first] = useState(() => skip(i0, again, cards)),
+    opened = useRef(false), // übersprungen wird nur beim Öffnen, danach darf es auch zurückgehen
+    i = opened.current ? i0 : Math.max(i0, first),
+    [si, setSi] = useKept('si', 0),
+    [vi, setVi] = useKept('vi', 0), // gesprochene Wörter
+    [pi, setPi] = useKept('pi', 0), // Verwechslungen
+    [ok, setOk] = useKept('ok', { n: 0, r: 0 }),
     // Stand vor jeder Karte, damit sich ein Fehlgriff zurücknehmen lässt
-    [past, setPast] = useState<
-      { evs?: Promise<Ev[]>; cards: Word[]; i: number; ok: { n: number; r: number }; again: Set<string> }[]
-    >([])
-  const [g] = useState(useSuggest().due),
-    [gnew] = useState(() => !!g && !a.st.gram.has(g)),
-    [text] = useState(usePick()),
-    [gd, setGd] = useState(false),
-    [rd, setRd] = useState(false)
-  const sents = g ? [] : q.sents,
-    again = useRef(new Set<string>()),
-    total = cards.length + q.says.length + pairs.length + sents.length + (g ? 1 : 0) + (text ? 1 : 0),
-    pos = i + vi + pi + si + (g && gd ? 1 : 0) + (rd ? 1 : 0)
+    [past, setPast] = useKept<Back[]>('past', []),
+    [turn, setTurn] = useKept('turn', 0), // nach dem Zurücknehmen beginnt die Karte verdeckt
+    [gd, setGd] = useKept('gd', false),
+    [rd, setRd] = useKept('rd', false)
+  const { g, gnew } = plan,
+    says = plan.says.flatMap((z) => a.d.byZ.get(z) ?? []),
+    sents = plan.sents.flatMap((zh) => a.d.sents.find((s) => s.zh === zh) ?? []),
+    text = plan.text && allTexts(a.st.texts).some((t) => t.x === plan.text) ? plan.text : undefined,
+    duels = pairs ?? [],
+    total = cards.length + says.length + duels.length + sents.length + (g ? 1 : 0) + (text ? 1 : 0),
+    pos = i + vi + pi + si + (g && gd ? 1 : 0) + (rd ? 1 : 0),
+    over = pos >= total
+  useLayoutEffect(() => {
+    opened.current = true
+    if (i > i0) setI(i)
+  }, []) // eslint-disable-line
   useEffect(() => {
+    if (pairs) return
     let on = true
     loadExamples().then(
       (ex) => on && setPairs(quizzes(a.st, a.d, ex, 2)),
@@ -60,46 +109,56 @@ export function Learn({ done }: { done: () => void }) {
       on = false
     }
   }, []) // eslint-disable-line
+  // Wer jetzt das Gerät wechselt, soll nicht noch einmal „Geschafft“ sehen.
+  useEffect(() => {
+    if (over) finish()
+  }, [over])
+  const end = () => {
+    finish()
+    void sync(true)
+    done()
+  }
   const mark = (r: boolean) => setOk((o) => ({ n: o.n + 1, r: o.r + (r ? 1 : 0) }))
-  const step = (evs?: Promise<Ev[]>) => {
-    setPast((p) => [...p, { evs, cards, i, ok, again: new Set(again.current) }])
-    setI(i + 1)
+  const step = (evs: Ev[], more = extra, rep = again) => {
+    const added = rep.length > again.length ? rep.at(-1) : undefined
+    setPast((p) => [
+      ...p.slice(1 - UNDO),
+      { ids: evs.map((e) => e.id), i, ok, extra: extra.length, ...(added ? { again: added } : {}) },
+    ])
+    setExtra(more)
+    setAgain(rep)
+    setI(skip(i + 1, rep, pile(plan.cards, more)))
     scrollTo(0, 0)
   }
   const undo = async () => {
     const b = past.at(-1)
     if (!b) return
     setPast(past.slice(0, -1))
-    again.current = b.again
-    setCards(b.cards)
+    setAgain(again.filter((z) => z !== b.again))
+    setExtra(extra.slice(0, b.extra))
     setI(b.i)
+    setTurn((n) => n + 1)
     setOk(b.ok)
-    const evs = await b.evs
-    if (evs) await log(evs.map((e) => ({ k: 'undo' as const, x: e.id })))
+    if (b.ids.length) await log(b.ids.map((x) => ({ k: 'undo' as const, x })))
   }
   // Solange nach den Karten noch nichts anderes erledigt ist
   const canUndo = past.length > 0 && !gd && !rd && vi + pi + si === 0
   let body: ReactNode
   if (i < cards.length) {
-    const w = cards[i],
-      rep = again.current.has(w.z)
+    const z = cards[i],
+      rep = again.includes(z)
     body = (
       <Card
-        key={`${i}${w.z}`}
-        w={w}
+        key={`${i}${z}${turn}`}
+        id={`${i}${z}${turn}`}
+        w={a.d.byZ.get(z)!}
         rep={rep}
-        pause={() => step(log([{ k: 'mark', z: w.z, pause: true }]))}
+        pause={() => step(record([{ k: 'mark', z, pause: true }]).evs)}
         answer={(g, e, ms) => {
-          step(rep ? undefined : log([{ k: 'rev', z: w.z, g, ms, ...(e ? { e } : {}) }]))
+          const evs = rep ? [] : record([{ k: 'rev', z, g, ms, ...(e ? { e } : {}) }]).evs
           if (!rep) mark(g > 1)
-          if (g === 1) {
-            again.current.add(w.z)
-            setCards((c) => {
-              const n = [...c]
-              n.splice(Math.min(n.length, i + 6), 0, w)
-              return n
-            })
-          }
+          if (g > 1) step(evs)
+          else step(evs, [...extra, [i + 6, z]], rep ? again : [...again, z])
         }}
       />
     )
@@ -125,11 +184,11 @@ export function Learn({ done }: { done: () => void }) {
         }}
       />
     )
-  else if (vi < q.says.length)
+  else if (vi < says.length)
     body = (
       <SayCard
         key={`s${vi}`}
-        w={q.says[vi]}
+        w={says[vi]}
         next={(r) => {
           mark(r)
           setVi(vi + 1)
@@ -137,11 +196,11 @@ export function Learn({ done }: { done: () => void }) {
         }}
       />
     )
-  else if (pi < pairs.length)
+  else if (pi < duels.length)
     body = (
       <PairCard
         key={`p${pi}`}
-        q={pairs[pi]}
+        q={duels[pi]}
         next={(r) => {
           mark(r)
           setPi(pi + 1)
@@ -168,7 +227,7 @@ export function Learn({ done }: { done: () => void }) {
   else if (text && !rd)
     body = (
       <Reader
-        x={text.t.x}
+        x={text}
         onDone={() => {
           setRd(true)
           scrollTo(0, 0)
@@ -185,13 +244,7 @@ export function Learn({ done }: { done: () => void }) {
         <p className="sm mu">
           {ok.n - ok.r > 0 ? 'Was gefehlt hat, kommt morgen wieder.' : 'Morgen geht es weiter.'}
         </p>
-        <button
-          className="main"
-          onClick={() => {
-            void sync()
-            done()
-          }}
-        >
+        <button className="main" onClick={end}>
           Fertig
         </button>
       </div>
@@ -199,15 +252,7 @@ export function Learn({ done }: { done: () => void }) {
   return (
     <main className="col full learn">
       <header className="row">
-        <button
-          className="ico"
-          style={{ marginLeft: -12 }}
-          aria-label="Beenden"
-          onClick={() => {
-            void sync()
-            done()
-          }}
-        >
+        <button className="ico" style={{ marginLeft: -12 }} aria-label="Beenden" onClick={end}>
           <I d={D.close} />
         </button>
         <div className="bar grow">
@@ -229,20 +274,21 @@ export function Learn({ done }: { done: () => void }) {
 }
 
 function Card({
+  id,
   w,
   rep,
   answer,
   pause,
 }: {
+  id: string
   w: Word
   rep: boolean
   answer: (g: 1 | 2 | 3 | 4, e: Err | undefined, ms: number) => void
   pause: () => void
 }) {
   const a = useApp(),
-    t0 = useRef(Date.now()),
-    ms = useRef(0),
-    [step, setStep] = useState<'ask' | 'show' | 'why'>('ask')
+    clock = useClock('cardms', id),
+    [{ step, ms }, set] = useKept<{ step: 'ask' | 'show' | 'why'; ms: number }>('card', { step: 'ask', ms: 0 }, id) // prettier-ignore
   const c = a.st.rec.get(w.z),
     now = Date.now(),
     isNew = !c,
@@ -272,12 +318,11 @@ function Card({
   const fo = a.st.found.get(w.z),
     { lex } = useLex()
   const show = () => {
-    ms.current = Date.now() - t0.current
-    setStep('show')
+    set({ step: 'show', ms: clock() })
     say(w.z)
   }
   const grade = (g: 1 | 2 | 3 | 4) =>
-    g === 1 && !isNew && !rep ? setStep('why') : answer(g, g === 1 && !rep ? 'm' : undefined, ms.current)
+    g === 1 && !isNew && !rep ? set({ step: 'why', ms }) : answer(g, g === 1 && !rep ? 'm' : undefined, ms)
   // Am Computer: 1 bis 4 bewerten, danach 1 bis 3 für die Fehlerart
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -286,7 +331,7 @@ function Card({
       const n = '1234'.indexOf(e.key)
       if (n < 0 || e.key === '' || step === 'ask') return
       if (step === 'why') {
-        if (n < 3) answer(1, (['m', 's', 'c'] as const)[n], ms.current)
+        if (n < 3) answer(1, (['m', 's', 'c'] as const)[n], ms)
       } else grade(rep && n > 0 ? 3 : ((n + 1) as 1 | 2 | 3 | 4))
     }
     addEventListener('keydown', key)
@@ -408,11 +453,7 @@ function Card({
           <div>Was hat gefehlt?</div>
           <div className="grades" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
             {(['m', 's', 'c'] as Err[]).map((e, k) => (
-              <button
-                key={e}
-                style={{ fontSize: 14, fontWeight: 500 }}
-                onClick={() => answer(1, e, ms.current)}
-              >
+              <button key={e} style={{ fontSize: 14, fontWeight: 500 }} onClick={() => answer(1, e, ms)}>
                 <kbd>{k + 1}</kbd>
                 {ERR[e]}
               </button>
@@ -427,19 +468,14 @@ function Card({
 function Type({ s, next, skip }: { s: Sent; next: (ok: boolean) => void; skip: () => void }) {
   const a = useApp(),
     { missing } = useSpeech(),
-    [v, setV] = useState(''),
-    [res, setRes] = useState<null | {
-      ok: boolean
-      bad: Set<number>
-      pairs: [string, string][]
-      none: boolean
-    }>(null),
-    t0 = useRef(Date.now())
+    [{ v, ans }, set] = useKept<{ v: string; ans: string | null }>('typ', { v: '', ans: null }, s.zh),
+    clock = useClock('typms', s.zh)
   useEffect(() => {
     const t = setTimeout(() => say(s.zh), 250)
     return () => clearTimeout(t)
   }, [s])
-  const check = (ans: string) => {
+  const res = useMemo(() => {
+    if (ans === null) return null
     const want = strip(s.zh),
       got = align(want, strip(ans)),
       bad = new Set<number>(),
@@ -451,8 +487,11 @@ function Type({ s, next, skip }: { s: Sent; next: (ok: boolean) => void; skip: (
         if (g && plain(a.d.charPy.get(g) ?? '') === plain(a.d.charPy.get(c) ?? '?')) pairs.push([c, g])
       }
     })
-    void log([{ k: 'typ', s: s.zh, a: ans, ms: Date.now() - t0.current }])
-    setRes({ ok: !bad.size && strip(ans).length === want.length, bad, pairs, none: !strip(ans) })
+    return { ok: !bad.size && strip(ans).length === want.length, bad, pairs, none: !strip(ans) }
+  }, [ans, s]) // eslint-disable-line
+  const check = (x: string) => {
+    void log([{ k: 'typ', s: s.zh, a: x, ms: clock() }])
+    set({ v, ans: x })
   }
   return (
     <form
@@ -500,7 +539,7 @@ function Type({ s, next, skip }: { s: Sent; next: (ok: boolean) => void; skip: (
           autoCorrect="off"
           value={v}
           readOnly={!!res}
-          onChange={(e) => setV(e.target.value)}
+          onChange={(e) => set({ v: e.target.value, ans: null })}
         />
       </label>
       {res && (
