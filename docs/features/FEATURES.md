@@ -9,7 +9,8 @@ Jedes Feature hat eine eigene Datei mit einem fertigen Prompt für Claude Code. 
 | 03 | [Mitmach-Comics](03-mitmach-comics.md) | Entscheiden und selbst tippen | mittel | am besten 02 | offen |
 | 04 | [Familienstimmen](04-familien-stimmen.md) | Blasen selbst einsprechen | mittel | – | offen |
 | 05 | [Chat-Geschichten](05-chat-geschichten.md) | Lesen wie im Handychat | mittel | – | offen |
-| 06 | [Auf jedem Gerät weitermachen](06-weitermachen.md) | Immer an der letzten Stelle starten | groß | – | als Nächstes |
+| 06 | [Auf jedem Gerät weitermachen](06-weitermachen.md) | Immer an der letzten Stelle starten | groß | am besten 07 | offen |
+| 07 | [Weniger Datenverbrauch](07-daten-sparen.md) | Nichts doppelt laden | mittel | – | als Nächstes |
 
 Status: offen, als Nächstes, in Arbeit, fertig, verworfen
 
