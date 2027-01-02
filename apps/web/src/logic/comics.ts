@@ -16,12 +16,27 @@ export type Blase = {
   zeilen: string[]
   uebersetzung: string
   de: { x: number; y: number } // Mitte des Knopfs „DE“, in Prozent der Blase
+  luecke?: string[] // Blase zum Ausfüllen. Hier stehen weitere richtige Sätze neben dem aus „zeilen“.
 }
-export type Panel = { bild: string; breite: number; hoehe: number; alt: string; blasen: Blase[] }
+/** Eine von zwei Antworten. ziel: ID eines Panels oder „ende“ */
+export type Antwort = { zh: string; de: string; ziel: string }
+export type Panel = {
+  id?: string // nur nötig, wenn ein Weg hierher führt
+  bild: string
+  breite: number
+  hoehe: number
+  alt: string
+  blasen: Blase[]
+  wahl?: Antwort[]
+  weiter?: string // ID oder „ende“, sonst das nächste Panel
+}
 export type Folge = {
   id: string
   titel: string
   titelDe: string
+  hsk?: number // Ziel-Level, siehe stufe.ts
+  extra?: string[]
+  namen?: string[]
   gloss: Record<string, string>
   panels: Panel[]
 }
@@ -31,28 +46,42 @@ export type Serie = {
   titelDe: string
   text: string
   bild: string
+  versteckt?: boolean // nur für Tests
   folgen: Folge[]
 }
-export const SERIEN = json.serien as unknown as Serie[]
+const ALLE = json.serien as unknown as Serie[]
+export const SERIEN = ALLE.filter((s) => !s.versteckt)
 
 export const finde = (id: string) => {
-  for (const s of SERIEN) {
+  for (const s of ALLE) {
     const nr = s.folgen.findIndex((f) => f.id === id)
     if (nr >= 0) return { serie: s, folge: s.folgen[nr], nr }
   }
   return null
 }
-export const satz = (b: Blase) => b.zeilen.join('')
+export const satz = (b: Pick<Blase, 'zeilen'>) => b.zeilen.join('')
 
 /** Wörter mit eigener Bedeutung in der Folge bleiben ganz, auch wenn sie im Leser als falsch getrennt gelten. */
-export function trenne(text: string, f: Folge, d: Dict, lex?: Lex | null, no?: Set<string>): Tok[] {
+export function trenne(
+  text: string,
+  f: Pick<Folge, 'gloss'>,
+  d: Dict,
+  lex?: Lex | null,
+  no?: Set<string>,
+): Tok[] {
   return segment(text, d, lex, no && new Set([...no].filter((z) => !f.gloss[z])))
 }
+/** Alle Sätze einer Folge: Sprechblasen, Antworten zur Wahl und weitere richtige Lösungen */
+export const saetze = (f: Pick<Folge, 'panels'>): string[] =>
+  f.panels.flatMap((p) => [
+    ...p.blasen.flatMap((b) => [satz(b), ...(b.luecke ?? [])]),
+    ...(p.wahl ?? []).map((a) => a.zh),
+  ])
 export const worte = (f: Folge, d: Dict, lex?: Lex | null, no?: Set<string>): Tok[] =>
-  f.panels.flatMap((p) => p.blasen.flatMap((b) => trenne(satz(b), f, d, lex, no)))
+  saetze(f).flatMap((s) => trenne(s, f, d, lex, no))
 
 /** Wie look, aber mit der Bedeutung, die das Wort in dieser Folge hat. */
-export function schau(z: string, f: Folge, d: Dict, lex?: Lex | null): Info {
+export function schau(z: string, f: Pick<Folge, 'gloss'>, d: Dict, lex?: Lex | null): Info {
   const i = look(z, d, lex)
   return Object.hasOwn(f.gloss, z) ? { ...i, de: f.gloss[z], en: f.gloss[z] } : i
 }
@@ -66,7 +95,7 @@ export function satzPinyin(toks: Tok[], d: Dict, lex?: Lex | null): string {
       .map(({ t, w }, i) => (w ? ` ${py[i]}` : [...t].map((c) => ZEICHEN[c] ?? c).join('')))
       .join('')
       .trim()
-  return s.charAt(0).toUpperCase() + s.slice(1)
+  return s.replace(/(^|[.!?] )(\p{Ll})/gu, (_, vor: string, c: string) => vor + c.toUpperCase())
 }
 
 export const gelesenAls = (id: string) => `comic:${id}`

@@ -1,12 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { finde, freigabe, gelesenAls, satz, satzPinyin, schau, SERIEN, trenne, worte } from './comics'
+import { finde, freigabe, gelesenAls, saetze, satz, satzPinyin, schau, SERIEN, trenne, worte } from './comics'
 import { makeDict, type Ev } from './core'
+import { pruefe } from './stufe'
 import { look, parseLex } from './text'
+import { pruefeWege } from './wege'
 
 const d = makeDict(JSON.parse(readFileSync('src/data/dict.json', 'utf8'))),
   lex = parseLex(readFileSync('public/lex.csv', 'utf8')),
-  folgen = SERIEN.flatMap((s) => s.folgen),
+  folgen = [...SERIEN.flatMap((s) => s.folgen), finde('probe-1')!.folge],
   erste = finde('dicke-katze-1')!.folge
 
 describe('Daten', () => {
@@ -36,6 +38,17 @@ describe('Daten', () => {
     )
     expect([...w].filter((z) => !schau(z, f, d, lex).de)).toEqual([])
     expect(Object.keys(f.gloss).filter((z) => !w.has(z))).toEqual([])
+  })
+  test.each(folgen.filter((f) => f.panels.length).map((f) => [f.id, f] as const))(
+    '%s: trifft das HSK-Level, jeder Weg endet',
+    (_, f) => {
+      const toks = saetze(f).map((s) => trenne(s, f, d, lex))
+      expect(pruefe(toks, d, { hsk: f.hsk!, extra: f.extra, namen: f.namen }).fehler).toEqual([])
+      expect(pruefeWege(f)).toEqual([])
+    },
+  )
+  test('die Probefolge ist für Nutzer nicht zu sehen', () => {
+    expect(SERIEN.some((s) => s.versteckt || s.folgen.some((f) => f.id === 'probe-1'))).toBe(false)
   })
 })
 

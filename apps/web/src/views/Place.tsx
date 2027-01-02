@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { useKept } from '../services/spot'
 import { log, useApp } from '../services/store'
 import { D, I, FindBtn } from '../ui/ui'
 
@@ -14,7 +15,7 @@ export function Place({ done }: { done: () => void }) {
         ) / 30,
       ),
     ),
-    [m, setM] = useState<Record<string, 0 | 1>>({}),
+    [m, setM] = useKept<Record<string, 0 | 1>>('marks', {}, p),
     busy = useRef(false)
   const page = all.slice(p * 30, p * 30 + 30),
     pages = Math.ceil(all.length / 30)
@@ -37,7 +38,6 @@ export function Place({ done }: { done: () => void }) {
     } else {
       await log(rated)
       setP(p + 1)
-      setM({})
       scrollTo(0, 0)
     }
     busy.current = false

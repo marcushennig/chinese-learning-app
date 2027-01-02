@@ -12,11 +12,18 @@ export const TONES = audio.t as Record<string, string>
 // Ein einziges Element: iPhones erlauben weiteres Abspielen nur dort, wo schon einmal getippt wurde.
 let player: HTMLAudioElement | undefined
 export function play(file: string, slow = false, failed = () => {}) {
+  const url = `${import.meta.env.BASE_URL}audio/${file.split('/').map(encodeURIComponent).join('/')}.mp3`
+  start(url, slow, failed)
+  // Einmal ganz laden, damit die Aufnahme später ohne Netz da ist
+  if (navigator.serviceWorker?.controller) void fetch(url).catch(() => {})
+}
+/** Spielt eine Aufnahme von diesem Gerät, zum Beispiel eine eingesprochene Sprechblase. */
+export const playUrl = (url: string, failed = () => {}) => start(url, false, failed)
+function start(url: string, slow: boolean, failed: () => void) {
   stop()
   if (typeof Audio === 'undefined') return failed()
   const p = (player ??= new Audio()),
-    id = run,
-    url = `${import.meta.env.BASE_URL}audio/${file.split('/').map(encodeURIComponent).join('/')}.mp3`
+    id = run
   let done = false
   const fail = () => {
     if (!done && id === run) failed()
@@ -26,8 +33,6 @@ export function play(file: string, slow = false, failed = () => {}) {
   p.src = url
   p.playbackRate = slow ? 0.7 : 1
   p.play().catch(fail)
-  // Einmal ganz laden, damit die Aufnahme später ohne Netz da ist
-  if (navigator.serviceWorker?.controller) void fetch(url).catch(() => {})
 }
 
 const synth = () => (typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis)

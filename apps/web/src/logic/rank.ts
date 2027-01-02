@@ -14,6 +14,14 @@ export type RankRow = {
   me?: boolean
 }
 export const NAME = 24
+/** Kennung eines Fotos aus seinem Inhalt, wie auf dem Server */
+export async function picId(s: string) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))
+  return [...new Uint8Array(h)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 16)
+}
 export const monday = (day: number) => day - ((day + 3) % 7) // Tag 0 war ein Donnerstag
 
 export function score(st: St, d: Dict, now: number): Omit<RankRow, 'name' | 'ava'> {

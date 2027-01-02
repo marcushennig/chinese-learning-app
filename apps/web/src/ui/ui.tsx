@@ -1,19 +1,13 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { joinPy, type Err, type Word } from '../logic/core'
+import type { View } from '../logic/spot'
 import { say } from '../services/speech'
 
 export const de = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 // Stand abrunden: 2,96 ist noch nicht HSK 3.
 export const lvl = (x: number) => de(Math.floor(x * 10 + 1e-9) / 10)
 export const ERR: Record<Err, string> = { m: 'Bedeutung', s: 'Aussprache', c: 'Verwechslung' }
-export type View =
-  | { v: 'home' | 'dict' | 'stats' | 'more' | 'learn' | 'place' | 'read' | 'gram' | 'family' | 'comics' }
-  | { v: 'word'; z: string; from: View }
-  | { v: 'text'; x: string; from: View }
-  | { v: 'comic'; c: string; from: View }
-  | { v: 'lesson'; g: string; from: View }
-  | { v: 'topic'; t: string }
-  | { v: 'drill'; d: 'say' | 'tone' | 'pair' }
+export type { View } from '../logic/spot'
 export type Go = (v: View) => void
 
 export const I = ({ d, s = 24 }: { d: string; s?: number }) => (
@@ -35,6 +29,7 @@ export const D = {
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   dict: 'M4 4h16v16H4zM12 4v16M4 12h16',
   stats: 'M4 4v16h16M7 7c2 6 6 9 12 9.5',
+  test: 'M8 4h8v3H8zM16 5.500h3V21H5V5.500h3M8.500 14l2.500 2.500 4.500-5',
   more: 'M4 7h16M4 12h16M4 17h16',
   read: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
   gram: 'M3 4h7v6H3zM14 4h7v6h-7zM8 15h8v6H8zM6.500 10v2.500h11V10M12 12.500V15',

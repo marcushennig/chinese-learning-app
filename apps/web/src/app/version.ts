@@ -1,8 +1,16 @@
 // Version der App. Haupt- und Nebenversion stehen in package.json, die letzte Zahl vergibt GitHub.
 export type Version = { version: string; commit: string; date: string }
-declare const __VERSION__: Version
-export const VERSION: Version =
-  typeof __VERSION__ === 'undefined' ? { version: 'Test', commit: '', date: '' } : __VERSION__
+/** Steht im HTML, siehe vite.config.ts */
+function read(): Version {
+  try {
+    const m = document.querySelector<HTMLMetaElement>('meta[name="version"]')
+    if (m) return JSON.parse(m.content) as Version
+  } catch {
+    /* ohne Seite, zum Beispiel im Test */
+  }
+  return { version: 'Test', commit: '', date: '' }
+}
+export const VERSION = read()
 
 export const label = (v: Version) =>
   `Version ${v.version}` +

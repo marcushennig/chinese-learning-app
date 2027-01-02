@@ -11,6 +11,12 @@
      "id": "dicke-katze-1",
      "titel": "别回头！",
      "titelDe": "Dreh dich nicht um!",
+     "hsk": 2,
+     "extra": [
+      "发",
+      "消息",
+      "回头"
+     ],
      "gloss": {
       "回头": "sich umdrehen",
       "别": "nicht! (Verbot)",
@@ -199,6 +205,151 @@
      "titelDe": "Der Schlüssel der Katze",
      "gloss": {},
      "panels": []
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "titel": "试试",
+   "titelDe": "Probe",
+   "text": "Nur für die Tests der Mitmach-Elemente.",
+   "bild": "comics/dicke-katze-1/4.webp",
+   "versteckt": true,
+   "folgen": [
+    {
+     "id": "probe-1",
+     "titel": "谁在那儿？",
+     "titelDe": "Wer ist da?",
+     "hsk": 2,
+     "extra": [],
+     "gloss": {},
+     "panels": [
+      {
+       "id": "hof",
+       "bild": "comics/dicke-katze-1/1.webp",
+       "breite": 900,
+       "hoehe": 841,
+       "alt": "Ein Junge steht abends allein auf dem Schulhof und schaut auf sein Handy.",
+       "blasen": [
+        {
+         "x": 13.7,
+         "y": 5.8,
+         "w": 74.3,
+         "h": 28.1,
+         "form": "rund",
+         "zipfel": {
+          "seite": "unten",
+          "bei": 44
+         },
+         "zeilen": [
+          "谁在那儿？"
+         ],
+         "uebersetzung": "Wer ist da?",
+         "de": {
+          "x": 83.1,
+          "y": 102.1
+         }
+        }
+       ],
+       "wahl": [
+        {
+         "zh": "我想看看。",
+         "de": "Ich will nachsehen.",
+         "ziel": "auge"
+        },
+        {
+         "zh": "我要回家！",
+         "de": "Ich will nach Hause!",
+         "ziel": "schatten"
+        }
+       ]
+      },
+      {
+       "id": "auge",
+       "bild": "comics/dicke-katze-1/5.webp",
+       "breite": 900,
+       "hoehe": 979,
+       "alt": "Eine dicke Katze sitzt auf dem Rucksack und frisst ein Dampfbrötchen.",
+       "blasen": [
+        {
+         "x": 0.5,
+         "y": -4.5,
+         "w": 68.3,
+         "h": 28.6,
+         "form": "zacken",
+         "zeilen": [
+          "是猫！"
+         ],
+         "uebersetzung": "Es ist eine Katze!",
+         "de": {
+          "x": 21.6,
+          "y": 100.0
+         }
+        }
+       ],
+       "weiter": "schluss"
+      },
+      {
+       "id": "schatten",
+       "bild": "comics/dicke-katze-1/4.webp",
+       "breite": 900,
+       "hoehe": 879,
+       "alt": "Hinter dem Jungen ragt ein riesiger Schatten mit leuchtenden Augen auf.",
+       "blasen": [
+        {
+         "x": 23.0,
+         "y": 71.5,
+         "w": 56.3,
+         "h": 25.2,
+         "form": "rund",
+         "zipfel": {
+          "seite": "oben",
+          "bei": 49
+         },
+         "zeilen": [
+          "别走！"
+         ],
+         "uebersetzung": "Geh nicht!",
+         "de": {
+          "x": 110.7,
+          "y": 51.1
+         }
+        }
+       ]
+      },
+      {
+       "id": "schluss",
+       "bild": "comics/dicke-katze-1/6.webp",
+       "breite": 900,
+       "hoehe": 975,
+       "alt": "Das Mädchen lacht. Neben ihr sitzt die Katze mit einem Schlüssel am Halsband.",
+       "blasen": [
+        {
+         "x": 53.0,
+         "y": 2.0,
+         "w": 45.4,
+         "h": 37.3,
+         "form": "rund",
+         "zipfel": {
+          "seite": "links",
+          "bei": 79
+         },
+         "zeilen": [
+          "你叫什么",
+          "名字？"
+         ],
+         "uebersetzung": "Wie heißt du?",
+         "de": {
+          "x": 78.3,
+          "y": 100.0
+         },
+         "luecke": [
+          "你叫什么？"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   }

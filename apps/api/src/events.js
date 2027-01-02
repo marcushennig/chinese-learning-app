@@ -27,6 +27,18 @@ const SHAPE = {
   say: (e) => word(e.z) && [1, 3].includes(e.g) && num(e.ms),
   ear: (e) => ['tone', 'pair'].includes(e.m) && word(e.z) && word(e.a) && num(e.ms),
   flag: (e) => word(e.z) && str(e.note),
+  // Probetest. q: Aufgaben-IDs, r: je Aufgabe 0 richtig, 1 oder 2 falsch, - ohne Antwort. Form wie in logic/core.ts
+  test: (e) =>
+    [1, 2, 3].includes(e.lv) &&
+    ['kurz', 'voll'].includes(e.m) &&
+    Number.isInteger(e.s) &&
+    word(e.q) &&
+    str(e.r) &&
+    /^[012-]+$/.test(e.r) &&
+    e.q.split(' ').length === e.r.length &&
+    num(e.x) &&
+    str(e.v) &&
+    flag(e.o),
 }
 /** Fotos, die ein neueres Profilbild ersetzt hat. Sie werden wirklich gelöscht, nicht nur ausgeblendet. */
 const photo = (e) => e.k === 'set' && str(e.v?.ava) && e.v.ava.startsWith('data:')

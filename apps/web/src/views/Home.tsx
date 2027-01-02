@@ -1,12 +1,15 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Backup } from './Backup'
 import { date } from '../ui/charts'
 import { catchUp, charRecall, DAY, dayOf, problems, queue, sessionCap, streak } from '../logic/core'
 import { useSuggest } from './Gram'
 import { etaText, Steps, useLevel } from '../ui/level'
 import { Avatar } from './Profile'
-import { allTexts, useLex } from './Read'
+import { allTexts } from '../content/texts'
+import { useLex } from './Read'
+import { dropBox, pendingBox } from '../services/spot'
 import { DEMO, loadSample, log, useApp } from '../services/store'
+import { boxView, type View } from '../logic/spot'
 import { cover, segment } from '../logic/text'
 import { D, ERR, Head, lvl, type Go } from '../ui/ui'
 
@@ -26,6 +29,13 @@ const Row = ({ z, py, t, s }: { z: string; py: string; t: string; s: string }) =
     </span>
   </div>
 )
+const WHAT: Record<string, string> = {
+  learn: 'Lerneinheit',
+  quiz: 'HSK-Test',
+  'drill:say': 'Auf Chinesisch sagen',
+  'drill:tone': 'Töne hören',
+  'drill:pair': 'Ähnliche Zeichen',
+}
 /** Nächster Lesetext: ungelesen, mit den wenigsten neuen Wörtern. */
 export function usePick() {
   const a = useApp(),
@@ -55,6 +65,11 @@ export function Home({ go }: { go: Go }) {
     () => [...charRecall(a.st, Date.now()).values()].filter((r) => r >= 0.8).length,
     [a.st],
   )
+  const [box, setBox] = useState(pendingBox),
+    fresh = (v: View) => {
+      dropBox()
+      go(v)
+    }
   if (!a.st.placed)
     return (
       <main className="col">
@@ -110,6 +125,35 @@ export function Home({ go }: { go: Go }) {
       />
       <div className="cols">
         <div className="colstack">
+          {box && (
+            <section className="card">
+              <div>
+                <h2>Angefangene Übung</h2>
+                <p className="sm mu">
+                  {WHAT[box.key]}, begonnen am{' '}
+                  {new Date(box.t0).toLocaleString('de-DE', {
+                    weekday: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </p>
+              </div>
+              <div className="row">
+                <button
+                  className="sec grow"
+                  onClick={() => {
+                    dropBox()
+                    setBox(null)
+                  }}
+                >
+                  Verwerfen
+                </button>
+                <button className="sec grow" onClick={() => go(boxView(box.key)!)}>
+                  Fortsetzen
+                </button>
+              </div>
+            </section>
+          )}
           <section className="card">
             <div className="between">
               <h2>Deine Lerneinheit</h2>
@@ -143,7 +187,7 @@ export function Home({ go }: { go: Go }) {
                 s={`${pick.t.sub || pick.t.title}, ${pick.c.fresh.length} ${pick.c.fresh.length === 1 ? 'neues Wort' : 'neue Wörter'}`}
               />
             )}
-            <button className="main" onClick={() => go({ v: 'learn' })}>
+            <button className="main" onClick={() => fresh({ v: 'learn' })}>
               {today ? 'Weiterlernen' : 'Jetzt lernen'}
             </button>
             {behind > 0 && (
@@ -185,7 +229,7 @@ export function Home({ go }: { go: Go }) {
                   ['pair', '买卖', 'Ähnliche Zeichen'],
                 ] as const
               ).map(([d, z, t]) => (
-                <button key={d} onClick={() => go({ v: 'drill', d })}>
+                <button key={d} onClick={() => fresh({ v: 'drill', d })}>
                   <span className="hz lc" style={{ fontSize: 26 }} aria-hidden="true">
                     {z}
                   </span>
@@ -221,7 +265,11 @@ export function Home({ go }: { go: Go }) {
               </div>
             </section>
           )}
-          <button className="card" style={{ textAlign: 'left' }} onClick={() => go({ v: 'stats' })}>
+          <button
+            className="card"
+            style={{ textAlign: 'left' }}
+            onClick={() => go({ v: 'stats', from: { v: 'home' } })}
+          >
             <span className="row" style={{ alignItems: 'baseline', width: '100%' }}>
               <b style={{ fontWeight: 600 }}>HSK</b>
               <span className="mono" style={{ fontSize: 24, fontWeight: 500 }}>

@@ -7,7 +7,9 @@ import { TableClient, odata } from '@azure/data-tables'
 import { oldPhotos, withoutPhoto } from './events.js'
 
 export const TABLE = 'answers'
-const RANK = '~rank' // eigener Bereich, „~“ kommt in Nutzer-IDs nicht vor
+// Eigene Bereiche der Tabelle, „~“ kommt in Nutzer-IDs nicht vor
+const RANK = '~rank',
+  SPOT = '~spot'
 const key = (st) => String(Math.max(0, Math.floor(st))).padStart(15, '0')
 
 export function tableStore(connection, options) {
@@ -66,6 +68,25 @@ export function tableStore(connection, options) {
       }
       return Infinity
     },
+    async getSpot(user) {
+      const r = await c.getEntity(SPOT, user).catch((e) => {
+        if (e.statusCode === 404) return null
+        throw e
+      })
+      return r && { rev: r.rev, v: JSON.parse(r.e), tag: r.etag }
+    },
+    /** Schreibt nur, wenn die Zeile seit dem Lesen unverändert ist. */
+    async putSpot(user, { rev, v }, tag) {
+      const row = { partitionKey: SPOT, rowKey: user, rev, e: JSON.stringify(v) }
+      try {
+        if (tag) await c.updateEntity(row, 'Replace', { etag: tag })
+        else await c.createEntity(row)
+        return true
+      } catch (e) {
+        if (e.statusCode === 409 || e.statusCode === 412 || e.statusCode === 404) return false
+        throw e
+      }
+    },
     async setRank(user, row, at) {
       await c.upsertEntity(
         { partitionKey: RANK, rowKey: user, at: String(at), e: JSON.stringify(row) },
@@ -76,6 +97,13 @@ export function tableStore(connection, options) {
       await c.deleteEntity(RANK, user).catch((e) => {
         if (e.statusCode !== 404) throw e
       })
+    },
+    async getRank(user) {
+      const r = await c.getEntity(RANK, user).catch((e) => {
+        if (e.statusCode === 404) return null
+        throw e
+      })
+      return r && JSON.parse(r.e)
     },
     async ranks() {
       const out = []

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { globSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -9,15 +11,53 @@ const version = {
   commit: (process.env.APP_COMMIT ?? '').slice(0, 7),
   date: process.env.APP_VERSION ? new Date().toISOString().slice(0, 10) : '',
 }
+/** Kennung jedes Comic-Bilds aus seinem Inhalt. Sie hängt an der Adresse, damit ein geändertes Bild neu geladen wird. */
+const bilder = Object.fromEntries(
+  globSync('comics/**/*.{webp,png}', { cwd: 'public' })
+    .map((f) => f.replaceAll('\\', '/'))
+    .sort()
+    .map((f) => [
+      f,
+      createHash('sha256')
+        .update(readFileSync(`public/${f}`))
+        .digest('hex')
+        .slice(0, 8),
+    ]),
+)
 export default defineConfig(({ mode }) => ({
   base: mode === 'demo' ? './' : '/',
   test: { include: ['src/**/*.test.ts'] },
-  build: { outDir: mode === 'demo' ? 'dist-demo' : 'dist', chunkSizeWarningLimit: 1500 },
-  define: { __VERSION__: JSON.stringify(version) },
+  build: {
+    outDir: mode === 'demo' ? 'dist-demo' : 'dist',
+    chunkSizeWarningLimit: 1500,
+    // Was sich selten ändert, liegt in eigenen Dateien. Ein Update lädt dann nur den geänderten Code.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'libs', test: /node_modules/ },
+            {
+              debugName: 'daten',
+              name: (id: string) => /data\/(grammar|chars|audio|chats|tests)\.json$/.exec(id)?.[1] ?? null,
+            },
+          ],
+        },
+      },
+    },
+  },
+  define: { __BILDER__: JSON.stringify(bilder) },
   plugins: [
     react(),
     {
+      // Die Nummer steht im HTML und nicht im Code, sonst hätte jede Version neue Code-Dateien.
       name: 'version',
+      transformIndexHtml: () => [
+        {
+          tag: 'meta',
+          attrs: { name: 'version', content: JSON.stringify(version) },
+          injectTo: 'head' as const,
+        },
+      ],
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(version) })
       },
@@ -29,9 +69,15 @@ export default defineConfig(({ mode }) => ({
         includeAssets: ['favicon.ico', 'icon-180.png'],
         workbox: {
           globPatterns: ['**/*.{js,css,html,woff2,png,webp,csv}'],
-          globIgnores: ['strokes/**', 'audio/**'],
+          globIgnores: ['strokes/**', 'audio/**', 'comics/**'],
+          // Comics holt services/offline.ts nach dem Start. So halten sie Installation und Updates nicht auf.
           // Aufnahmen und Strichfolgen bleiben nach dem ersten Mal auf dem Gerät.
           runtimeCaching: [
+            {
+              urlPattern: /\/comics\/.*\.(webp|png)(\?.*)?$/,
+              handler: 'CacheFirst',
+              options: { cacheName: 'comics', cacheableResponse: { statuses: [200] } },
+            },
             {
               urlPattern: /\/audio\/.*\.mp3$/,
               handler: 'CacheFirst',

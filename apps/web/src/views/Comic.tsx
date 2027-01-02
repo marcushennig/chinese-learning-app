@@ -1,5 +1,5 @@
 // Comics: Serienseite und Folge mit antippbaren Sprechblasen
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import {
   finde,
   freigabe,
@@ -13,18 +13,37 @@ import {
   worte,
   type Blase,
   type Folge,
+  type Panel,
   type Serie,
   type Stand,
 } from '../logic/comics'
+import { strip } from '../logic/core'
 import { useLex } from './Read'
 import { stop } from '../services/speech'
-import { log, saveSet, useApp } from '../services/store'
+import { speakLine, useVoices, useVoiceSize } from '../services/voices'
+import { kennung } from '../logic/stimmen'
+import {
+  andererWeg,
+  blasenId,
+  panelId,
+  spur,
+  START,
+  vergleiche,
+  VERSUCHE,
+  weg,
+  type Gang,
+} from '../logic/wege'
+import { bild, bilder, brauche, useOffline } from '../services/offline'
+import { useKept, usePos } from '../services/spot'
+import { DEMO, log, saveSet, useApp } from '../services/store'
 import { cover, status, type Lex } from '../logic/text'
+import { SatzSheet } from '../ui/SatzSheet'
 import { WordSheet } from '../ui/WordSheet'
-import { D, FindBtn, Head, I, Say, Seg, type Go, type View } from '../ui/ui'
+import { D, FindBtn, Head, I, Seg, type Go, type View } from '../ui/ui'
 
-const bild = (b: string) => import.meta.env.BASE_URL + b
 const fehlt = (n: number) => `Noch ${n} ${n === 1 ? 'Wiederholung' : 'Wiederholungen'}`
+/** Alles, was sich als Satz nachschlagen lässt: Sprechblase oder Antwort zur Wahl */
+type Satz = Pick<Blase, 'zeilen' | 'uebersetzung'>
 const hinweis = (s: Stand, f: Folge, nr: number, vorher?: Stand) =>
   !s.offen ? (vorher?.gelesen ? fehlt(s.fehlen) : `Nach Folge ${nr}`) : f.panels.length ? '' : 'Kommt bald'
 
@@ -74,6 +93,7 @@ export function ComicsView({ go }: { go: Go }) {
 function Reihe({ s, go }: { s: Serie; go: Go }) {
   const a = useApp(),
     { lex } = useLex(),
+    { je } = useVoiceSize(),
     st = useStand(s),
     neu = useMemo(
       () => s.folgen.map((f) => cover(worte(f, a.d, lex, a.st.split), a.st).fresh.length),
@@ -89,36 +109,46 @@ function Reihe({ s, go }: { s: Serie; go: Go }) {
         <p>{s.titelDe}</p>
       </div>
       <p className="mu">{s.text}</p>
+      <Vorrat s={s} />
       <div>
         {s.folgen.map((f, i) => {
           const h = hinweis(st[i], f, i, st[i - 1])
           return (
-            <button
-              key={f.id}
-              className="item"
-              disabled={!!h}
-              onClick={() => go({ v: 'comic', c: f.id, from: { v: 'comics' } })}
-            >
-              <span className="mono mu" style={{ minWidth: 24 }}>
-                {i + 1}
-              </span>
-              <span className="grow">
-                <span className="hz" lang="zh-CN" style={{ fontSize: 22 }}>
-                  {f.titel}
+            <div className="folge" key={f.id}>
+              <button
+                className="item"
+                disabled={!!h}
+                onClick={() => go({ v: 'comic', c: f.id, from: { v: 'comics' } })}
+              >
+                <span className="mono mu" style={{ minWidth: 24 }}>
+                  {i + 1}
                 </span>
-                <span className="sm mu" style={{ display: 'block' }}>
-                  {f.titelDe}
-                </span>
-              </span>
-              <span className="sm" style={{ textAlign: 'right' }}>
-                {h || neue(neu[i])}
-                {!h && (
-                  <span className={st[i].gelesen ? 'okc' : 'mu'} style={{ display: 'block' }}>
-                    {st[i].gelesen ? 'gelesen' : 'ungelesen'}
+                <span className="grow">
+                  <span className="hz" lang="zh-CN" style={{ fontSize: 22 }}>
+                    {f.titel}
                   </span>
-                )}
-              </span>
-            </button>
+                  <span className="sm mu" style={{ display: 'block' }}>
+                    {f.titelDe}
+                    {f.hsk ? ` · HSK ${f.hsk}` : ''}
+                  </span>
+                </span>
+                <span className="sm" style={{ textAlign: 'right' }}>
+                  {h || neue(neu[i])}
+                  {!h && (
+                    <span className={st[i].gelesen ? 'okc' : 'mu'} style={{ display: 'block' }}>
+                      {st[i].gelesen ? 'gelesen' : 'ungelesen'}
+                    </span>
+                  )}
+                </span>
+              </button>
+              {!h && (
+                <button className="sm mu row" onClick={() => go({ v: 'voices', c: f.id })}>
+                  <I d={D.mic} s={18} />
+                  Einsprechen
+                  {je.has(f.id) && `, ${je.get(f.id)!.n} ${je.get(f.id)!.n === 1 ? 'Aufnahme' : 'Aufnahmen'}`}
+                </button>
+              )}
+            </div>
           )
         })}
       </div>
@@ -126,18 +156,76 @@ function Reihe({ s, go }: { s: Serie; go: Go }) {
   )
 }
 
+/** Sind alle Folgen ohne Netz lesbar? */
+function Vorrat({ s }: { s: Serie }) {
+  const a = useApp(),
+    { bekannt, da } = useOffline(),
+    folgen = s.folgen.filter((f) => f.panels.length),
+    fehlen = folgen.filter((f) => bilder(f.panels).some((b) => !da.has(b))).length
+  if (DEMO || !bekannt || !folgen.length) return null
+  return (
+    <p className="sm mu" role="status">
+      {!fehlen
+        ? 'Alle Folgen sind offline verfügbar.'
+        : `${fehlen} von ${folgen.length} ${folgen.length === 1 ? 'Folge' : 'Folgen'} noch nicht offline verfügbar. ` +
+          (a.set.saver ? 'Mit „Daten sparen“ lädt eine Folge beim Öffnen.' : 'Sie laden im Hintergrund.')}
+    </p>
+  )
+}
+/** Panelbild. Kommt es ohne Netz nicht an, steht da, warum. */
+function Bild({ p, spaet }: { p: Panel; spaet: boolean }) {
+  const [weg, setWeg] = useState(false)
+  useEffect(() => {
+    if (!weg) return
+    const neu = () => setWeg(false)
+    addEventListener('online', neu)
+    return () => removeEventListener('online', neu)
+  }, [weg])
+  const format = { aspectRatio: `${p.breite} / ${p.hoehe}` }
+  if (weg)
+    return (
+      <div className="nobild" style={format}>
+        <p>
+          Dieses Bild ist noch nicht auf dem Gerät.{' '}
+          <button className="lc" onClick={() => setWeg(false)}>
+            Noch einmal versuchen
+          </button>
+        </p>
+      </div>
+    )
+  return (
+    <img
+      src={bild(p.bild)}
+      alt={p.alt}
+      width={p.breite}
+      height={p.hoehe}
+      style={format}
+      loading={spaet ? 'lazy' : undefined}
+      decoding="async"
+      onError={() => setWeg(true)}
+    />
+  )
+}
+
 /** Angetippt: ein Wort (i gesetzt) oder mit „DE“ der ganze Satz. id ist Panel und Blase. */
-type Wahl = { id: string; b: Blase; i?: number; z?: string }
+type Wahl = { id: string; b: Satz; i?: number; z?: string }
 
 export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
   const a = useApp(),
     { lex, err } = useLex(),
     [sel, setSel] = useState<Wahl | null>(null),
-    [fertig, setFertig] = useState(false),
+    [fertig, setFertig] = useKept('fertig', false),
+    [gang, setGang] = useKept<Gang>('gang', START),
+    [wege, setWege] = useKept<string[]>('wege', []), // schon gelesene Wege
+    stimmen = useVoices(c),
     fund = finde(c),
     st = useStand(fund?.serie ?? SERIEN[0]),
     root = useRef<HTMLElement>(null)
   useEffect(() => stop, [])
+  useEffect(() => {
+    if (fund) brauche(fund.folge.panels)
+  }, [c]) // eslint-disable-line
+  usePos(root, '.panel')
   // Liegt die angetippte Blase unter der Karte, rückt die Seite nach.
   useEffect(() => {
     const k = root.current?.querySelector('.sheet')?.getBoundingClientRect(),
@@ -167,7 +255,9 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
     co = cover(alle, a.st),
     next = serie.folgen[nr + 1],
     ns = st[nr + 1],
-    gelesen = fertig || st[nr].gelesen
+    gelesen = fertig || st[nr].gelesen,
+    { panels, halt } = weg(f, gang),
+    anders = halt === 'ende' ? andererWeg(f, gang, [...wege, spur(f, gang)]) : null
   const pick = (w: Wahl) => setSel(sel && sel.id === w.id && sel.i === w.i ? null : w)
   return (
     <main
@@ -210,35 +300,108 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
       </div>
       {err && <p className="sm mu">{err}</p>}
       <div className="strip">
-        {f.panels.map((p, i) => (
-          <div className="panel" key={p.bild}>
-            <img
-              src={bild(p.bild)}
-              alt={p.alt}
-              width={p.breite}
-              height={p.hoehe}
-              style={{ aspectRatio: `${p.breite} / ${p.hoehe}` }}
-              loading={i > 1 ? 'lazy' : undefined}
-              decoding="async"
-            />
-            {p.blasen.map((b, j) => {
-              const id = `${i}-${j}`
-              return <Sprechblase key={id} id={id} b={b} f={f} lex={lex} sel={sel} pick={pick} />
-            })}
-          </div>
-        ))}
+        {panels.map((i, n) => {
+          const p = f.panels[i],
+            pid = panelId(p, i),
+            offen = p.blasen.findIndex((b, j) => b.luecke && !gang.voll.includes(blasenId(i, j)))
+          return (
+            <Fragment key={pid}>
+              <div className="panel" data-p={pid}>
+                <Bild p={p} spaet={n > 1} />
+                {p.blasen.map((b, j) => {
+                  const id = blasenId(i, j)
+                  return b.luecke && !gang.voll.includes(id) ? (
+                    <LeereBlase key={id} b={b} dran={j === offen} />
+                  ) : (
+                    <Sprechblase key={id} id={id} b={b} f={f} lex={lex} sel={sel} pick={pick} />
+                  )
+                })}
+              </div>
+              {offen >= 0 && (
+                <Luecke
+                  key={blasenId(i, offen)}
+                  id={blasenId(i, offen)}
+                  b={p.blasen[offen]}
+                  weiter={() => setGang({ ...gang, voll: [...gang.voll, blasenId(i, offen)] })}
+                />
+              )}
+              {offen < 0 && p.wahl && (
+                <section className="antworten" aria-label="Was sagst du?">
+                  {gang.wahl[pid] === undefined && <b className="frage">Was sagst du?</b>}
+                  {p.wahl.map((x, k) =>
+                    gang.wahl[pid] === undefined || gang.wahl[pid] === k ? (
+                      <div className="antwort" key={k} data-b={`w${i}-${k}`}>
+                        <Worte
+                          zeilen={[x.zh]}
+                          id={`w${i}-${k}`}
+                          b={{ zeilen: [x.zh], uebersetzung: x.de }}
+                          f={f}
+                          lex={lex}
+                          sel={sel}
+                          pick={pick}
+                        />
+                        <div className="row">
+                          <button
+                            className="satz"
+                            aria-label={`Ganzen Satz übersetzen: ${x.zh}`}
+                            onClick={() =>
+                              pick({ id: `w${i}-${k}`, b: { zeilen: [x.zh], uebersetzung: x.de } })
+                            }
+                          >
+                            DE
+                          </button>
+                          {gang.wahl[pid] === undefined ? (
+                            <button
+                              className="nimm"
+                              aria-label={`Antworten: ${x.zh}`}
+                              onClick={() => {
+                                setSel(null)
+                                setGang({ ...gang, wahl: { ...gang.wahl, [pid]: k } })
+                              }}
+                            >
+                              Das sage ich
+                            </button>
+                          ) : (
+                            <span className="grow sm">Deine Antwort</span>
+                          )}
+                        </div>
+                      </div>
+                    ) : null,
+                  )}
+                </section>
+              )}
+            </Fragment>
+          )
+        })}
       </div>
-      <button
-        className={fertig ? 'sec' : 'main'}
-        disabled={fertig}
-        onClick={() => {
-          void log([{ k: 'read', x: gelesenAls(f.id), kn: co.sure, n: co.n }])
-          setFertig(true)
-        }}
-      >
-        {fertig ? 'Gelesen' : 'Fertig gelesen'}
-      </button>
-      {next && (
+      {halt === 'ende' && (
+        <button
+          className={fertig ? 'sec' : 'main'}
+          disabled={fertig}
+          onClick={() => {
+            void log([{ k: 'read', x: gelesenAls(f.id), kn: co.sure, n: co.n }])
+            setFertig(true)
+          }}
+        >
+          {fertig ? 'Gelesen' : 'Fertig gelesen'}
+        </button>
+      )}
+      {anders && (
+        <button
+          className="sec"
+          onClick={() => {
+            // Zurück zur Gabelung, an der es jetzt anders weitergeht
+            const pid = Object.keys(anders.wahl).at(-1)
+            setWege([...wege, spur(f, gang)])
+            setGang(anders)
+            setSel(null)
+            root.current?.querySelector(`[data-p="${pid}"]`)?.scrollIntoView()
+          }}
+        >
+          Den anderen Weg lesen
+        </button>
+      )}
+      {next && halt === 'ende' && (
         <section className="card">
           <span className="sm mu">Fortsetzung folgt</span>
           <h2 className="hz" lang="zh-CN" style={{ fontSize: 26 }}>
@@ -287,21 +450,13 @@ export function ComicView({ c, from, go }: { c: string; from: View; go: Go }) {
         </WordSheet>
       )}
       {sel && !sel.z && (
-        <section className="sheet" aria-live="polite">
-          <div className="row">
-            <span className="hz grow" lang="zh-CN" style={{ fontSize: 25, lineHeight: 1.35 }}>
-              {satz(sel.b)}
-            </span>
-            <Say t={satz(sel.b)} />
-            <button className="ico" aria-label="Schließen" onClick={() => setSel(null)}>
-              <I d={D.close} s={20} />
-            </button>
-          </div>
-          <p className="lc" lang="zh-Latn">
-            {satzPinyin(trenne(satz(sel.b), f, a.d, lex, a.st.split), a.d, lex)}
-          </p>
-          <p style={{ fontSize: 18 }}>{sel.b.uebersetzung}</p>
-        </section>
+        <SatzSheet
+          zh={satz(sel.b)}
+          py={satzPinyin(trenne(satz(sel.b), f, a.d, lex, a.st.split), a.d, lex)}
+          de={sel.b.uebersetzung}
+          say={() => speakLine(satz(sel.b), stimmen.get(kennung(f, sel.id, satz(sel.b))))}
+          close={() => setSel(null)}
+        />
       )}
     </main>
   )
@@ -326,10 +481,8 @@ function Sprechblase({
   pick: (w: Wahl) => void
 }) {
   const a = useApp(),
-    hier = sel?.id === id,
-    ganz = hier && !sel.z,
+    ganz = sel?.id === id && !sel.z,
     pin = a.set.pin
-  let n = 0
   return (
     <div
       className={`blase ${b.form}${pin === 'off' ? ' np' : ''}`}
@@ -342,54 +495,10 @@ function Sprechblase({
         rotate: b.dreh ? `${b.dreh}deg` : undefined,
       }}
     >
-      {b.form === 'zacken' && (
-        <svg className="form" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points={ZACKEN} vectorEffect="non-scaling-stroke" />
-        </svg>
-      )}
-      {b.form === 'rund' && <span className="form" />}
-      {b.zipfel && (
-        <svg
-          className={`zipfel ${b.zipfel.seite}`}
-          viewBox="0 0 34 34"
-          aria-hidden="true"
-          style={{ '--bei': `${b.zipfel.bei}%` } as CSSProperties}
-        >
-          <path className="fl" d="M5 0C8 14 12 24 28 32C22 20 22 10 24 0Z" />
-          <path className="li" d="M5 2C8 14 12 24 28 32C22 20 22 10 24 2" />
-        </svg>
-      )}
+      <Form b={b} />
       <div className="text" lang="zh-CN">
         {b.von && <span className="von">{b.von}</span>}
-        {b.zeilen.map((z, k) => {
-          const toks = trenne(z, f, a.d, lex, a.st.split),
-            py = lesungen(toks, a.d, lex)
-          return (
-            <div className="zeile" key={k}>
-              {toks.map((t, q) => {
-                const i = n++
-                if (!t.w) return <span key={q}>{t.t}</span>
-                const s = status(a.st, t.t),
-                  an = hier && sel.i === i
-                return (
-                  <button
-                    key={q}
-                    className={`cw ${s}${an ? ' on' : ''}`}
-                    aria-pressed={an}
-                    onClick={() => pick({ id, b, i, z: t.t })}
-                  >
-                    {(pin === 'all' || (pin === 'new' && s !== 'known')) && (
-                      <i lang="zh-Latn" aria-hidden="true">
-                        {py[q]}
-                      </i>
-                    )}
-                    <b>{t.t}</b>
-                  </button>
-                )
-              })}
-            </div>
-          )
-        })}
+        <Worte zeilen={b.zeilen} id={id} b={b} f={f} lex={lex} sel={sel} pick={pick} />
       </div>
       <button
         className={`deknopf${ganz ? ' on' : ''}`}
@@ -401,5 +510,156 @@ function Sprechblase({
         <span>DE</span>
       </button>
     </div>
+  )
+}
+
+/** Antippbare Wörter mit Pinyin, in Sprechblasen und Antworten */
+function Worte({
+  zeilen,
+  id,
+  b,
+  f,
+  lex,
+  sel,
+  pick,
+}: {
+  zeilen: string[]
+  id: string
+  b: Satz
+  f: Folge
+  lex: Lex | null
+  sel: Wahl | null
+  pick: (w: Wahl) => void
+}) {
+  const a = useApp(),
+    hier = sel?.id === id,
+    pin = a.set.pin
+  let n = 0
+  return (
+    <>
+      {zeilen.map((z, k) => {
+        const toks = trenne(z, f, a.d, lex, a.st.split),
+          py = lesungen(toks, a.d, lex)
+        return (
+          <div className="zeile" key={k}>
+            {toks.map((t, q) => {
+              const i = n++
+              if (!t.w) return <span key={q}>{t.t}</span>
+              const s = status(a.st, t.t),
+                an = hier && sel.i === i
+              return (
+                <button
+                  key={q}
+                  className={`cw ${s}${an ? ' on' : ''}`}
+                  aria-pressed={an}
+                  onClick={() => pick({ id, b, i, z: t.t })}
+                >
+                  {(pin === 'all' || (pin === 'new' && s !== 'known')) && (
+                    <i lang="zh-Latn" aria-hidden="true">
+                      {py[q]}
+                    </i>
+                  )}
+                  <b>{t.t}</b>
+                </button>
+              )
+            })}
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
+const Form = ({ b }: { b: Blase }) => (
+  <>
+    {b.form === 'zacken' && (
+      <svg className="form" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points={ZACKEN} vectorEffect="non-scaling-stroke" />
+      </svg>
+    )}
+    {b.form === 'rund' && <span className="form" />}
+    {b.zipfel && (
+      <svg
+        className={`zipfel ${b.zipfel.seite}`}
+        viewBox="0 0 34 34"
+        aria-hidden="true"
+        style={{ '--bei': `${b.zipfel.bei}%` } as CSSProperties}
+      >
+        <path className="fl" d="M5 0C8 14 12 24 28 32C22 20 22 10 24 0Z" />
+        <path className="li" d="M5 2C8 14 12 24 28 32C22 20 22 10 24 2" />
+      </svg>
+    )}
+  </>
+)
+/** Noch leer: Auf Deutsch steht da, was die Figur sagen soll. */
+const LeereBlase = ({ b, dran }: { b: Blase; dran: boolean }) => (
+  <div
+    className={`blase leer ${b.form}`}
+    style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
+  >
+    <Form b={b} />
+    <div className="text">{dran ? <span>{b.uebersetzung}</span> : '…'}</div>
+  </div>
+)
+/** Eingabe zur leeren Blase. Sie ändert den Lernstand nicht. */
+function Luecke({ id, b, weiter }: { id: string; b: Blase; weiter: () => void }) {
+  const [{ v, n, ans }, set] = useKept<{ v: string; n: number; ans: string | null }>(
+      'luecke',
+      { v: '', n: 0, ans: null },
+      id,
+    ),
+    r = ans === null ? null : vergleiche(b, ans),
+    zeigen = !!r && (r.ok || n >= VERSUCHE)
+  return (
+    <form
+      className="luecke"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (zeigen) weiter()
+        else if (strip(v)) set({ v, n: n + 1, ans: v })
+      }}
+    >
+      <label>
+        Sag es auf Chinesisch: <b>{b.uebersetzung}</b>
+        <input
+          className="hz"
+          lang="zh-CN"
+          autoComplete="off"
+          autoCorrect="off"
+          enterKeyHint="done"
+          value={v}
+          readOnly={zeigen}
+          onChange={(e) => set({ v: e.target.value, n, ans: null })}
+        />
+      </label>
+      {r && (
+        <p role="status">
+          <b>
+            {r.ok
+              ? 'Richtig!'
+              : n >= VERSUCHE
+                ? 'So heißt es:'
+                : r.falsch.length
+                  ? `${r.falsch.length === 1 ? 'Ein Zeichen passt' : `${r.falsch.length} Zeichen passen`} noch nicht.`
+                  : 'Da ist ein Zeichen zu viel.'}
+          </b>{' '}
+          {zeigen && (
+            <span className="hz loesung" lang="zh-CN">
+              {r.zeichen.map((c, i) => (r.falsch.includes(i) ? <mark key={i}>{c}</mark> : c))}
+            </span>
+          )}
+        </p>
+      )}
+      <div className="row">
+        {!zeigen && (
+          <button type="button" onClick={() => set({ v, n: VERSUCHE, ans: v })}>
+            Zeigen
+          </button>
+        )}
+        <button className="nimm" disabled={!zeigen && !strip(v)}>
+          {zeigen ? 'Weiter' : 'Prüfen'}
+        </button>
+      </div>
+    </form>
   )
 }
