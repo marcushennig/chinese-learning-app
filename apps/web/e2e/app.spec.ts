@@ -31,6 +31,15 @@ async function open(page: Page, seed: object[] = []): Promise<Server> {
 const T = Date.now() - 86400000
 const placed = [{ id: 'd', t: T, k: 'done' }]
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
+/** Am Computer in der Seitenleiste, am Handy über den Tab „Test“ */
+async function stats(page: Page) {
+  const menu = page.getByRole('navigation', { name: 'Hauptmenü' }),
+    here = menu.getByRole('button', { name: 'Statistik', exact: true })
+  await expect(menu).toBeVisible()
+  if (await here.isVisible()) return here.click()
+  await menu.getByRole('button', { name: 'Test', exact: true }).click()
+  await page.getByRole('button', { name: /^Statistik/ }).click()
+}
 
 test('App und Anmeldung bieten ein erreichbares Lesezeichen-Icon', async ({ page, request }) => {
   for (const path of ['/', '/login.html']) {
@@ -166,12 +175,15 @@ test('Grammatik, Lesen und Statistik lassen sich öffnen', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await open(page, placed)
-  for (const n of ['Lesen', 'Grammatik', 'Statistik']) {
+  for (const n of ['Lesen', 'Grammatik', 'Test']) {
     await page.getByRole('button', { name: n, exact: true }).click()
     await expect(heading(page, n)).toBeVisible()
   }
+  await stats(page)
+  await expect(heading(page, 'Statistik')).toBeVisible()
   await page.getByRole('button', { name: 'Lesen', exact: true }).click()
   await page
+    .locator('.list2')
     .getByRole('button', { name: /Geschichte/ })
     .first()
     .click()
@@ -315,7 +327,7 @@ test('jede Ansicht passt in die Breite, Menü am Computer links und am Handy unt
 }) => {
   await open(page, placed)
   const menu = page.getByRole('navigation', { name: 'Hauptmenü' })
-  for (const name of ['Lesen', 'Wörter', 'Grammatik', 'Statistik', 'Heute']) {
+  for (const name of ['Lesen', 'Wörter', 'Grammatik', 'Test', 'Heute']) {
     await menu.getByRole('button', { name, exact: true }).click()
     await expect(page.locator('main')).toBeVisible()
     expect(
@@ -373,7 +385,7 @@ test('Wortsuche ist in jeder Ansicht da und führt zur Wortseite und zurück', a
   await open(page, placed)
   const menu = page.getByRole('navigation', { name: 'Hauptmenü' }),
     dlg = page.getByRole('dialog', { name: 'Wortsuche' })
-  for (const name of ['Heute', 'Lesen', 'Grammatik', 'Statistik']) {
+  for (const name of ['Heute', 'Lesen', 'Grammatik', 'Test']) {
     await menu.getByRole('button', { name, exact: true }).click()
     if (isMobile) await page.getByRole('button', { name: 'Wort suchen' }).click()
     else await page.keyboard.press('/')
@@ -388,7 +400,7 @@ test('Wortsuche ist in jeder Ansicht da und führt zur Wortseite und zurück', a
   await expect(heading(page, '银行')).toBeVisible()
   await expect(dlg).toHaveCount(0)
   await page.getByRole('button', { name: 'Zurück' }).click()
-  await expect(heading(page, 'Statistik')).toBeVisible()
+  await expect(heading(page, 'Test')).toBeVisible()
 })
 
 test('Profilbild: Tier oder eigenes Foto, bleibt nach dem Neuladen', async ({ page }) => {
@@ -447,7 +459,7 @@ test('Rangliste: erst nach Zustimmung, vergleicht mit anderen, Abmelden löscht'
       : []
     await r.fulfill({ json: { list } })
   })
-  await page.getByRole('button', { name: 'Statistik', exact: true }).click()
+  await stats(page)
   await expect(heading(page, 'Rangliste')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mitmachen' })).toBeDisabled()
   expect(got).toEqual([])
@@ -486,7 +498,7 @@ test('Töne hören: Aufnahme wird geladen, Antwort gezählt', async ({ page }) =
   await expect(page.getByText('2 / 10')).toBeVisible()
   await page.getByRole('button', { name: 'Beenden' }).click()
   await expect.poll(() => s.got.filter((e) => e.k === 'ear')).toMatchObject([{ m: 'tone' }])
-  await page.getByRole('button', { name: 'Statistik', exact: true }).click()
+  await stats(page)
   await expect(page.getByText('1 von 1')).toBeVisible()
 })
 

@@ -7,7 +7,6 @@ export type View =
       v:
         | 'home'
         | 'dict'
-        | 'stats'
         | 'more'
         | 'learn'
         | 'place'
@@ -19,6 +18,7 @@ export type View =
         | 'tests'
         | 'quiz'
     }
+  | { v: 'stats'; from?: View } // from: am Handy führt ein Knopf dorthin zurück
   | { v: 'word'; z: string; from: View }
   | { v: 'text'; x: string; from: View }
   | { v: 'comic'; c: string; from: View }
@@ -72,7 +72,7 @@ export const pageKey = (v: View) =>
           : null
 /** Wer aus einem Text ein Wort nachschlägt, kommt an dieselbe Stelle zurück. */
 export const leadsBack = (v: View, key: string): boolean =>
-  'from' in v && (pageKey(v.from) === key || leadsBack(v.from, key))
+  'from' in v && !!v.from && (pageKey(v.from) === key || leadsBack(v.from, key))
 export const boxView = (key: string): View | null =>
   key === 'learn' || key === 'quiz'
     ? { v: key }
@@ -87,6 +87,7 @@ const viewOk = (v: unknown, deep = 0): v is View => {
   if (!obj(v) || deep > 6 || typeof v.v !== 'string' || !VIEWS.includes(v.v)) return false
   const s = (k: string) => typeof v[k] === 'string',
     from = () => viewOk(v.from, deep + 1)
+  if (v.v === 'stats') return v.from === undefined || from()
   if (v.v === 'word') return s('z') && from()
   if (v.v === 'text') return s('x') && from()
   if (v.v === 'comic' || v.v === 'chat') return s('c') && from()

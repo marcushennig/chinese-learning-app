@@ -6,13 +6,14 @@ import { Ranking } from './Ranking'
 import { exportCsv, useApp } from '../services/store'
 import { de, ERR, Head, lvl, Seg, type View } from '../ui/ui'
 
-export function Stats({ go }: { go: (v: View) => void }) {
+export function Stats({ from, go }: { from?: View; go: (v: View) => void }) {
   const a = useApp(),
     { l, fc } = useLevel(),
     [min, setMin] = useState(a.set.minutes),
     pr = problems(a.st),
     e = a.st.errs,
-    tot = e.m + e.s + e.c
+    tot = e.m + e.s + e.c,
+    back = from && (() => go(from))
   const med = [...a.st.ms].sort((x, y) => x - y)[Math.floor(a.st.ms.length / 2)],
     k = min / a.set.minutes,
     lim = l.ch.p <= l.wo.p ? 'Zeichen' : 'Wörter'
@@ -21,7 +22,7 @@ export function Stats({ go }: { go: (v: View) => void }) {
   if (!a.st.placed)
     return (
       <main className="col">
-        <Head t="Statistik" />
+        <Head t="Statistik" back={back} />
         <p className="mu">
           Nach der Einstufung siehst du hier deinen Stand, deine Vergessenskurve und deine Problemzeichen.
         </p>
@@ -33,7 +34,7 @@ export function Stats({ go }: { go: (v: View) => void }) {
   const lvName = l.next === 7 ? '7–9' : String(l.next)
   return (
     <main className="col wide">
-      <Head t="Statistik" sub={`${a.st.n} Antworten an ${a.st.days.size} Tagen`} />
+      <Head t="Statistik" back={back} sub={`${a.st.n} Antworten an ${a.st.days.size} Tagen`} />
       <div className="kpis">
         <div>
           <b>{secure}</b>
@@ -180,7 +181,7 @@ export function Stats({ go }: { go: (v: View) => void }) {
                       <button
                         className="hz"
                         style={{ fontSize: 22, minHeight: 40 }}
-                        onClick={() => go({ v: 'word', z: p.z, from: { v: 'stats' } })}
+                        onClick={() => go({ v: 'word', z: p.z, from: { v: 'stats', from } })}
                       >
                         {p.z}
                       </button>{' '}

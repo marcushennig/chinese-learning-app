@@ -10,6 +10,8 @@ import { Learn } from '../views/Learn'
 import { useNav } from './nav'
 import { Place } from '../views/Place'
 import { Avatar } from '../views/Profile'
+import { Quiz } from '../views/Quiz'
+import { Tests } from '../views/Tests'
 import { ChatsView, ChatView } from '../views/Chat'
 import { Voices } from '../views/Voices'
 import { Family, ReadView, TextView } from '../views/Read'
@@ -38,13 +40,14 @@ export function App() {
     const key = (e: KeyboardEvent) => {
       const k = (e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k',
         typing = (e.target as Element).closest?.('input, textarea, select, dialog')
-      if (!a.ready || a.fatal || e.isComposing || !(k || (e.key === '/' && !typing))) return
+      if (!a.ready || a.fatal || view.v === 'quiz' || e.isComposing || !(k || (e.key === '/' && !typing)))
+        return
       e.preventDefault()
       openFind()
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [a.ready, a.fatal, openFind])
+  }, [a.ready, a.fatal, openFind, view.v])
   const theme =
     !a.ready || a.set.theme === 'dark'
       ? 'dark'
@@ -101,7 +104,8 @@ export function App() {
       view.v === 'text' ||
       view.v === 'comic' ||
       view.v === 'voices' ||
-      view.v === 'chat',
+      view.v === 'chat' ||
+      view.v === 'quiz',
     tab =
       view.v === 'word'
         ? 'dict'
@@ -118,7 +122,9 @@ export function App() {
           {view.v === 'home' && <Home go={go} />}
           {view.v === 'dict' && <DictView go={go} />}
           {view.v === 'word' && <WordView key={view.z} z={view.z} from={view.from} go={go} />}
-          {view.v === 'stats' && <Stats go={go} />}
+          {view.v === 'stats' && <Stats from={view.from} go={go} />}
+          {view.v === 'tests' && <Tests go={go} />}
+          {view.v === 'quiz' && <Quiz go={go} />}
           {view.v === 'more' && <More go={go} />}
           {view.v === 'read' && <ReadView go={go} />}
           {view.v === 'text' && <TextView key={view.x} x={view.x} from={view.from} go={go} />}
@@ -156,10 +162,17 @@ export function App() {
                   ['read', 'Lesen', D.read],
                   ['dict', 'Wörter', D.dict],
                   ['gram', 'Grammatik', D.gram],
+                  ['tests', 'Test', D.test],
                   ['stats', 'Statistik', D.stats],
                 ] as const
               ).map(([v, l, d]) => (
-                <button key={v} aria-current={tab === v ? 'page' : undefined} onClick={() => go({ v })}>
+                // Am Handy ist nur Platz für fünf. Die Statistik öffnet sich dort über „Heute“ und „Test“.
+                <button
+                  key={v}
+                  className={v === 'stats' ? 'breit' : undefined}
+                  aria-current={tab === v ? 'page' : undefined}
+                  onClick={() => go({ v })}
+                >
                   <I d={d} />
                   {l}
                 </button>

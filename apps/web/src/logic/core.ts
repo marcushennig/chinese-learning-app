@@ -31,6 +31,19 @@ export type Ev =
   | (Base & { k: 'say'; z: string; g: 1 | 3; ms: number }) // vom Deutschen aus auf Chinesisch gesagt
   | (Base & { k: 'ear'; m: 'tone' | 'pair'; z: string; a: string; ms: number }) // Töne oder Verwechslung: gefragt, geantwortet
   | (Base & { k: 'flag'; z: string; note: string }) // gemeldeter Fehler im Inhalt
+  // Probetest: Stufe, Startwert, Aufgaben-IDs, je Aufgabe 0 richtig, 1 oder 2 falsch, - offen.
+  // x: Erwartung der App, v: Kennung des Aufgabenvorrats, o: Zeit überschritten
+  | (Base & {
+      k: 'test'
+      lv: number
+      m: 'kurz' | 'voll'
+      s: number
+      q: string
+      r: string
+      x: number
+      v: string
+      o?: boolean
+    })
   | (Base & { k: 'set'; v: Partial<Settings> }) // Einstellungen, damit sie eine Neuinstallation überstehen
 
 export type Word = { z: string; py: string; de: string; en: string; lv: number; fr: number }
@@ -75,6 +88,7 @@ export type St = {
   gramNew: number[] // Zeitpunkte neuer Lektionen
   tones: Map<string, { n: number; ok: number }> // je Ton 1 bis 4
   flags: { id: string; z: string; note: string; t: number }[]
+  tests: Extract<Ev, { k: 'test' }>[] // Probetests, ohne Einfluss auf Karten und Prognose
   set: Partial<Settings>
 }
 export type TextX = {
@@ -214,6 +228,7 @@ const newState = (): St => ({
   gramNew: [],
   tones: new Map(),
   flags: [],
+  tests: [],
   set: {},
 })
 
@@ -378,7 +393,8 @@ export function replay(evs: Ev[], d: Dict, onDay?: (day: number, st: St, t: numb
           st.conf.set(key, (st.conf.get(key) ?? 0) + 1)
         }
       }
-    } else if (ev.k === 'flag') st.flags.push({ id: ev.id, z: ev.z, note: ev.note, t: ev.t })
+    } else if (ev.k === 'test') st.tests.push(ev)
+    else if (ev.k === 'flag') st.flags.push({ id: ev.id, z: ev.z, note: ev.note, t: ev.t })
     else if (ev.k === 'set') Object.assign(st.set, cleanSet(ev.v))
     else if (ev.k === 'done') assess(st, d, ev.t)
     else if (ev.k === 'rev') {

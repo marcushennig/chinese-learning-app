@@ -265,7 +265,11 @@ export function Home({ go }: { go: Go }) {
               </div>
             </section>
           )}
-          <button className="card" style={{ textAlign: 'left' }} onClick={() => go({ v: 'stats' })}>
+          <button
+            className="card"
+            style={{ textAlign: 'left' }}
+            onClick={() => go({ v: 'stats', from: { v: 'home' } })}
+          >
             <span className="row" style={{ alignItems: 'baseline', width: '100%' }}>
               <b style={{ fontWeight: 600 }}>HSK</b>
               <span className="mono" style={{ fontSize: 24, fontWeight: 500 }}>

@@ -1,7 +1,7 @@
 // Ansichten liegen im Browserverlauf, damit „Zurück“ in der App bleibt.
 import { useCallback, useEffect, useState } from 'react'
 import { same, VIEWS, type View } from '../logic/spot'
-import { enter } from '../services/spot'
+import { current, enter } from '../services/spot'
 import type { Go } from '../ui/ui'
 
 // find: Die Wortsuche liegt offen über der Ansicht und hat einen eigenen Eintrag, damit „Zurück“ sie schließt.
@@ -10,6 +10,10 @@ const entry = (): Entry | null => {
   const s = history.state as Entry | null
   return s && VIEWS.includes(s.view?.v) ? s : null
 }
+
+/** Solange gesetzt, verlässt „Zurück“ die Ansicht nicht, sondern ruft nur diese Funktion. */
+let sperre: (() => void) | null = null
+export const setSperre = (f: (() => void) | null) => void (sperre = f)
 
 /** jump öffnet eine gemerkte Stelle, ohne dass „Zurück“ aus der App führt. */
 type Nav = {
@@ -36,6 +40,11 @@ export function useNav(): Nav {
     history.scrollRestoration = 'manual'
     const pop = () => {
       const e = entry()
+      if (sperre) {
+        const s = current()
+        history.pushState({ view: s.view, prev: s.prev } satisfies Entry, '')
+        return sperre()
+      }
       setView(e?.view ?? { v: 'home' }, e?.prev)
       show(!!e?.find)
       requestAnimationFrame(() => scrollTo(0, e?.y ?? 0))
