@@ -29,6 +29,9 @@ NAVIGATION
 - Während eines Tests sind Tab-Leiste, Wortsuche und Tastenkürzel der Suche aus.
   Abbrechen nur mit Rückfrage, auch über "Zurück" im Browser. Ein abgebrochener
   Test wird nicht gespeichert.
+- Ist Feature 06 (Weitermachen) schon eingebaut, schließt sich der laufende Test daran
+  an und lässt sich auf einem anderen Gerät fortsetzen. Sonst beginnt er nach dem
+  Neuladen von vorn.
 
 SCHRITT 1: KURZTEST
 - 20 Aufgaben für HSK 1 bis 3: zuerst 10 Hören, dann 10 Lesen.
