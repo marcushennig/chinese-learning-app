@@ -148,7 +148,7 @@ function Bubble({ z, py, c, el }: { z: string; py: string; c: number; el: HTMLEl
 }
 
 /** Bis zu drei Beispiele, vom leichten zum schweren */
-export function ExampleList({ w, link }: { w: Word; link?: boolean }) {
+export function ExampleList({ w, link, max = 3 }: { w: Word; link?: boolean; max?: number }) {
   const a = useApp(),
     { lex } = useLex(),
     [all, setAll] = useState<Examples | null>(null),
@@ -179,7 +179,7 @@ export function ExampleList({ w, link }: { w: Word; link?: boolean }) {
       {bad && <div className="sm mu">Die Beispielsätze sind gerade nicht erreichbar.</div>}
       {list.length > 0 && (
         <ol className="exs" aria-label="Beispiele, vom leichten zum schweren">
-          {list.map((e) => (
+          {list.slice(0, max).map((e) => (
             <li key={e.zh}>
               <div className="row" style={{ gap: 4 }}>
                 <span className="grow">

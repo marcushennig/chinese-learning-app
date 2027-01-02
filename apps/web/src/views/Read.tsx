@@ -8,6 +8,7 @@ import { say, stop, useSpeech } from '../services/speech'
 import { useKept, usePos } from '../services/spot'
 import { loadLex, log, saveSet, useApp, type NewEv } from '../services/store'
 import { allTexts } from '../content/texts'
+import { textStufe } from '../logic/stufe'
 import {
   candidates,
   cover,
@@ -20,6 +21,7 @@ import {
   type Cand,
   type Lex,
 } from '../logic/text'
+import { useWide } from '../ui/useWide'
 import { WordSheet } from '../ui/WordSheet'
 import { closing, D, Head, I, mean, Ruby, Seg, type Go, type View, FindBtn } from '../ui/ui'
 
@@ -43,7 +45,9 @@ export function useLex() {
   }, [])
   return { lex, err }
 }
-const SRC = { ai: 'KI-Text', own: 'Eigener Text', web: 'Webseite', app: 'Geschichte' }
+/** So viele Geschichten stehen am Handy zuerst da. */
+const KURZ = 4
+const SRC = { ai: 'KI-Text', own: 'Eingefügt', web: 'Webseite', app: 'Geschichte' }
 
 export function ReadTitle({ text, lex }: { text: string; lex: Lex | null }) {
   const a = useApp()
@@ -66,8 +70,54 @@ export function ReadView({ go }: { go: Go }) {
   const list = useMemo(() => allTexts(a.st.texts), [a.st.texts, a.evs]),
     done = useMemo(() => new Set(a.st.reads.map((r) => r.x)), [a.st])
   const rows = useMemo(
-    () => list.map((t) => ({ t, c: cover(segment(t.body, a.d, lex, a.st.split), a.st) })),
+    () =>
+      list.map((t) => {
+        const toks = segment(t.body, a.d, lex, a.st.split)
+        return { t, c: cover(toks, a.st), lv: textStufe(toks, a.d) }
+      }),
     [list, lex, a.st],
+  )
+  // Ungelesenes zuerst, darin das mit den wenigsten neuen Wörtern
+  const geschichten = rows
+      .filter((r) => r.t.src === 'app')
+      .sort((x, y) => +done.has(x.t.x) - +done.has(y.t.x) || x.c.fresh.length - y.c.fresh.length),
+    eigene = rows.filter((r) => r.t.src !== 'app')
+  // Das seltenste Zeichen sagt am meisten über den Text: 病 statt 他.
+  const kachel = (s: string) =>
+    [...s]
+      .filter((z) => /[\u4e00-\u9fff]/.test(z))
+      .reduce((x, z) => (x && selten(x) >= selten(z) ? x : z), '') || '文'
+  const selten = (z: string) => a.d.byZ.get(z)?.fr ?? 1e5
+  const [alle, setAlle] = useState(useWide())
+  const karte = ({ t, c, lv }: (typeof rows)[number]) => (
+    <button key={t.x} className="card text" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}>
+      <span className="bildz hz" aria-hidden="true">
+        {kachel(t.title)}
+      </span>
+      <span className="grow">
+        <span style={{ fontSize: 20 }}>
+          <ReadTitle text={t.title} lex={lex} />
+        </span>
+        {t.sub && <span className="sub">{t.sub}</span>}
+        <span className="sm mu sub">
+          {[
+            t.src !== 'app' && SRC[t.src],
+            lv && `HSK ${lv}`,
+            c.fresh.length ? `${c.fresh.length} neue Wörter` : 'alles bekannt',
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </span>
+        <span className="bar" style={{ display: 'block', height: 5 }}>
+          <i style={{ width: `${c.sure * 100}%` }} />
+        </span>
+      </span>
+      {done.has(t.x) && (
+        <span className="okc" role="img" aria-label="gelesen">
+          <I d="M5 13l4.500 4.500L19 7" />
+        </span>
+      )}
+    </button>
   )
   const save = async (e: { title: string; body: string; src: TextX['src']; de?: string; u?: string }) => {
     const x = `t${Date.now().toString(36)}`
@@ -123,117 +173,112 @@ export function ReadView({ go }: { go: Go }) {
         t="Lesen"
         sub={a.st.reads.length ? `${a.st.reads.length} Texte gelesen` : 'Texte passend zu deinem Wortschatz'}
       />
-      <div className="row">
-        <button
-          className="sec grow"
-          aria-expanded={mode === 'ai'}
-          onClick={() => setMode(mode === 'ai' ? '' : 'ai')}
-        >
-          KI-Text schreiben
-        </button>
-        <button
-          className="sec grow"
-          aria-expanded={mode === 'paste'}
-          onClick={() => setMode(mode === 'paste' ? '' : 'paste')}
-        >
-          Text einfügen
-        </button>
-      </div>
-      {mode === 'ai' && (
-        <form
-          className="card"
-          onSubmit={(e) => {
-            e.preventDefault()
-            void write()
-          }}
-        >
-          <label className="stack sm mu" style={{ gap: 6 }}>
-            Worum soll es gehen? (freiwillig)
-            <input
-              id="theme"
-              className="field"
-              style={{ color: 'var(--tx)' }}
-              maxLength={80}
-              placeholder="z. B. Ausflug in den Zoo"
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-            />
-          </label>
-          <p className="sm mu">Mit höchstens drei neuen Wörtern und deinen Problemzeichen.</p>
-          <button className="main" disabled={!!busy || !lex}>
-            {busy || (lex ? 'Text schreiben' : 'Wörterbuch lädt …')}
-          </button>
-        </form>
-      )}
-      {mode === 'paste' && (
-        <form
-          className="card"
-          onSubmit={(e) => {
-            e.preventDefault()
-            void paste()
-          }}
-        >
-          <label className="stack sm mu" style={{ gap: 6 }}>
-            Chinesischer Text oder Link
-            <textarea
-              id="paste"
-              className="field hz"
-              style={{ color: 'var(--tx)', minHeight: 130, padding: 12, resize: 'vertical' }}
-              value={val}
-              onChange={(e) => setVal(e.target.value)}
-            />
-          </label>
-          {!isUrl && (
-            <input
-              id="ptitle"
-              className="field"
-              aria-label="Titel"
-              placeholder="Titel (freiwillig)"
-              maxLength={60}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          )}
-          <button className="main" disabled={!!busy || !val.trim()}>
-            {busy || (isUrl ? 'Seite laden' : 'Text lesen')}
-          </button>
-        </form>
-      )}
-      {bad && (
-        <p className="err sm" role="alert">
-          {bad}
-        </p>
-      )}
-      {err && <p className="mu sm">{err}</p>}
-      <button className="note" style={{ textAlign: 'left' }} onClick={() => go({ v: 'family' })}>
-        Familienwörter aus Chats oder Aufnahmen übernehmen
-      </button>
       <div className="zweier">
         <ComicCard go={go} />
         <ChatCard go={go} />
       </div>
-      <div className="list2">
-        {rows.map(({ t, c }) => (
-          <button key={t.x} className="item" onClick={() => go({ v: 'text', x: t.x, from: { v: 'read' } })}>
-            <span className="grow">
-              <span style={{ fontSize: 20 }}>
-                <ReadTitle text={t.title} lex={lex} />
-              </span>
-              <span className="sm mu" style={{ display: 'block' }}>
-                {t.sub ? `${t.sub}, ` : ''}
-                {SRC[t.src]}
-                {done.has(t.x) ? ', gelesen' : ''}
-              </span>
-            </span>
-            <span className="sm" style={{ textAlign: 'right' }}>
-              <span className="mono">{Math.round(c.sure * 100)} %</span>
-              <span className="mu" style={{ display: 'block' }}>
-                {c.fresh.length} neu
-              </span>
-            </span>
+      <section className="stack" aria-label="Geschichten">
+        <h2>Geschichten</h2>
+        <div className="texte">{(alle ? geschichten : geschichten.slice(0, KURZ)).map(karte)}</div>
+        {!alle && geschichten.length > KURZ && (
+          <button className="sec" onClick={() => setAlle(true)}>
+            Alle {geschichten.length} Geschichten zeigen
           </button>
-        ))}
-      </div>
+        )}
+      </section>
+      <section className="stack" aria-label="Eigene Texte">
+        <h2>Eigene Texte</h2>
+        <div className="row eigene">
+          <button
+            className="sec grow"
+            aria-expanded={mode === 'ai'}
+            onClick={() => setMode(mode === 'ai' ? '' : 'ai')}
+          >
+            KI-Text schreiben
+          </button>
+          <button
+            className="sec grow"
+            aria-expanded={mode === 'paste'}
+            onClick={() => setMode(mode === 'paste' ? '' : 'paste')}
+          >
+            Text einfügen
+          </button>
+          <button className="sec grow" onClick={() => go({ v: 'family' })}>
+            Familienwörter
+          </button>
+        </div>
+        {mode === 'ai' && (
+          <form
+            className="card"
+            onSubmit={(e) => {
+              e.preventDefault()
+              void write()
+            }}
+          >
+            <label className="stack sm mu" style={{ gap: 6 }}>
+              Worum soll es gehen? (freiwillig)
+              <input
+                id="theme"
+                className="field"
+                style={{ color: 'var(--tx)' }}
+                maxLength={80}
+                placeholder="z. B. Ausflug in den Zoo"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+              />
+            </label>
+            <p className="sm mu">Mit höchstens drei neuen Wörtern und deinen Problemzeichen.</p>
+            <button className="main" disabled={!!busy || !lex}>
+              {busy || (lex ? 'Text schreiben' : 'Wörterbuch lädt …')}
+            </button>
+          </form>
+        )}
+        {mode === 'paste' && (
+          <form
+            className="card"
+            onSubmit={(e) => {
+              e.preventDefault()
+              void paste()
+            }}
+          >
+            <label className="stack sm mu" style={{ gap: 6 }}>
+              Chinesischer Text oder Link
+              <textarea
+                id="paste"
+                className="field hz"
+                style={{ color: 'var(--tx)', minHeight: 130, padding: 12, resize: 'vertical' }}
+                value={val}
+                onChange={(e) => setVal(e.target.value)}
+              />
+            </label>
+            {!isUrl && (
+              <input
+                id="ptitle"
+                className="field"
+                aria-label="Titel"
+                placeholder="Titel (freiwillig)"
+                maxLength={60}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            )}
+            <button className="main" disabled={!!busy || !val.trim()}>
+              {busy || (isUrl ? 'Seite laden' : 'Text lesen')}
+            </button>
+          </form>
+        )}
+        {bad && (
+          <p className="err sm" role="alert">
+            {bad}
+          </p>
+        )}
+        {err && <p className="mu sm">{err}</p>}
+        {eigene.length > 0 ? (
+          <div className="texte">{eigene.map(karte)}</div>
+        ) : (
+          <p className="sm mu">Lass dir einen Text schreiben oder füge einen aus dem Netz ein.</p>
+        )}
+      </section>
     </main>
   )
 }

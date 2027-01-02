@@ -107,7 +107,7 @@ export function PairCard({ q, next }: { q: Quiz; next: (ok: boolean) => void }) 
         </div>
         <div className="mu">{q.de}</div>
         {pick && (
-          <h2 className={pick === q.z ? 'okc' : 'err'} role="status">
+          <h2 className={pick === q.z ? 'okc pop' : 'err'} role="status">
             {pick === q.z ? 'Richtig' : `${q.z} ist richtig, nicht ${pick}`}
           </h2>
         )}
@@ -196,7 +196,7 @@ function ToneCard({ id, s, t, next }: { id: string; s: string; t: string; next: 
       </div>
       {pick && (
         <section className="stack" role="status">
-          <h2 className={pick === t ? 'okc' : 'err'}>
+          <h2 className={pick === t ? 'okc pop' : 'err'}>
             {pick === t ? 'Richtig' : `Es war der ${t}. Ton: ${tones(s + t)}`}
           </h2>
           <p className="sm mu">Tippe die Töne an, um sie zu vergleichen.</p>

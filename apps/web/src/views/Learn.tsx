@@ -3,6 +3,7 @@ import { Forget } from '../ui/charts'
 import {
   align,
   DAY,
+  dayOf,
   f,
   joinPy,
   plain,
@@ -12,6 +13,7 @@ import {
   type Ev,
   type Sent,
   type Word,
+  streak,
 } from '../logic/core'
 import { PairCard, SayCard } from './Drill'
 import { ExampleList, Gloss } from '../ui/Examples'
@@ -23,6 +25,10 @@ import { Reader, useLex } from './Read'
 import { Report } from '../ui/Report'
 import { RootLine } from '../ui/Roots'
 import { say, useSpeech } from '../services/speech'
+import { Ring } from '../ui/Ring'
+import { Week } from '../ui/Week'
+import { root } from '../logic/origin'
+import { useWide } from '../ui/useWide'
 import { finish, started, useClock, useFixed, useKept, useLate } from '../services/spot'
 import { log, peek, record, sync, useApp } from '../services/store'
 import { allTexts } from '../content/texts'
@@ -234,21 +240,7 @@ export function Learn({ done }: { done: () => void }) {
         }}
       />
     )
-  else
-    body = (
-      <div className="stack" style={{ margin: 'auto 0', textAlign: 'center' }}>
-        <h1>Geschafft</h1>
-        <p>
-          {ok.r} von {ok.n} richtig
-        </p>
-        <p className="sm mu">
-          {ok.n - ok.r > 0 ? 'Was gefehlt hat, kommt morgen wieder.' : 'Morgen geht es weiter.'}
-        </p>
-        <button className="main" onClick={end}>
-          Fertig
-        </button>
-      </div>
-    )
+  else body = <Ende ok={ok} again={[...new Set(again)]} end={end} />
   return (
     <main className="col full learn">
       <header className="row">
@@ -315,7 +307,11 @@ function Card({
       }),
     [w.z],
   ) // eslint-disable-line
-  const fo = a.st.found.get(w.z),
+  // Am Handy steht zuerst nur das Wichtigste da. Am Computer ist Platz für alles.
+  const [mehr, setMehr] = useKept('mehr', false, id),
+    breit = useWide(),
+    alles = mehr || breit,
+    fo = a.st.found.get(w.z),
     { lex } = useLex()
   const show = () => {
     set({ step: 'show', ms: clock() })
@@ -358,39 +354,41 @@ function Card({
                 <Say t={w.z} />
               </div>
               <div style={{ fontSize: 19, textAlign: 'center' }}>{mean(w, a.set.en)}</div>
-              {n > 1 ? (
-                <div className="stack" style={{ width: '100%', gap: 8, marginTop: 8 }}>
-                  {[...w.z].map((ch, k) => (
-                    <div
-                      key={k}
-                      style={{
-                        background: 'var(--s2)',
-                        borderRadius: 12,
-                        padding: '8px 12px',
-                        alignItems: 'start',
-                      }}
-                      className="row"
-                    >
-                      <span className="hz" style={{ fontSize: 26 }}>
-                        {ch}
-                      </span>
-                      <span className="sm grow">
-                        {w.py.split(' ')[k]}{' '}
-                        <span className="mu">
-                          {(a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : '').split(/[;,]/)[0]}
+              {alles || isNew ? (
+                n > 1 ? (
+                  <div className="stack" style={{ width: '100%', gap: 8, marginTop: 8 }}>
+                    {[...w.z].map((ch, k) => (
+                      <div
+                        key={k}
+                        style={{
+                          background: 'var(--s2)',
+                          borderRadius: 12,
+                          padding: '8px 12px',
+                          alignItems: 'start',
+                        }}
+                        className="row"
+                      >
+                        <span className="hz" style={{ fontSize: 26 }}>
+                          {ch}
                         </span>
-                        <RootLine z={ch} />
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  style={{ width: '100%', background: 'var(--s2)', borderRadius: 12, padding: '8px 12px' }}
-                >
-                  <RootLine z={w.z} />
-                </div>
-              )}
+                        <span className="sm grow">
+                          {w.py.split(' ')[k]}{' '}
+                          <span className="mu">
+                            {(a.d.byZ.get(ch) ? mean(a.d.byZ.get(ch)!, a.set.en) : '').split(/[;,]/)[0]}
+                          </span>
+                          <RootLine z={ch} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : root(w.z) ? (
+                  <div
+                    style={{ width: '100%', background: 'var(--s2)', borderRadius: 12, padding: '8px 12px' }}
+                  >
+                    <RootLine z={w.z} />
+                  </div>
+                ) : null
+              ) : null}
             </>
           )}
         </div>
@@ -403,9 +401,14 @@ function Card({
               </div>
             )}
             <div style={{ width: '100%' }}>
-              <ExampleList w={w} />
+              <ExampleList w={w} max={alles ? 3 : 1} />
             </div>
-            {c?.last_review && !rep && (
+            {!alles && (
+              <button className="mehr lc" onClick={() => setMehr(true)}>
+                Mehr zu diesem Wort
+              </button>
+            )}
+            {alles && c?.last_review && !rep && (
               <div style={{ width: '100%', marginTop: 'auto' }}>
                 <Forget t={(now - +c.last_review) / DAY} S={c.stability} now={now} h={160} />
               </div>
@@ -474,6 +477,54 @@ function Card({
           </div>
         </div>
       )}
+    </>
+  )
+}
+
+/** Abschluss: was geschafft ist, was wiederkommt */
+function Ende({ ok, again, end }: { ok: { n: number; r: number }; again: string[]; end: () => void }) {
+  const a = useApp(),
+    today = a.st.days.get(dayOf(Date.now())) ?? 0,
+    row = streak(a.st, Date.now()),
+    q = ok.n ? ok.r / ok.n : 1
+  return (
+    <>
+      <div className="ende">
+        <Ring v={q} s={168}>
+          <b>{Math.round(q * 100)} %</b>
+          <span className="sm mu">
+            {ok.r} von {ok.n} richtig
+          </span>
+        </Ring>
+        <h1>Geschafft</h1>
+        <p className="mu">
+          {today >= a.set.goal
+            ? 'Dein Tagesziel ist erreicht.'
+            : `Heute ${today} von ${a.set.goal} Antworten.`}
+          {row > 1 && ` ${row} Tage in Folge.`}
+        </p>
+        <Week st={a.st} />
+        {again.length > 0 && (
+          <section className="stack">
+            <h2>Das kommt bald wieder</h2>
+            <ul className="wieder">
+              {again.slice(0, 12).map((z) => (
+                <li key={z} className="hz" lang="zh-CN">
+                  <ruby>
+                    {z}
+                    <rt>{joinPy(a.d.byZ.get(z)?.py ?? '')}</rt>
+                  </ruby>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+      <div className="dock">
+        <button className="main" autoFocus onClick={end}>
+          Fertig
+        </button>
+      </div>
     </>
   )
 }
@@ -557,7 +608,7 @@ function Type({ s, next, skip }: { s: Sent; next: (ok: boolean) => void; skip: (
       </label>
       {res && (
         <section className="card" role="status">
-          <h2 className={res.ok ? 'okc' : ''}>
+          <h2 className={res.ok ? 'okc pop' : ''}>
             {res.ok
               ? 'Richtig'
               : res.none

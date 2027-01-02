@@ -11,23 +11,21 @@ import { dropBox, pendingBox } from '../services/spot'
 import { DEMO, loadSample, log, useApp } from '../services/store'
 import { boxView, type View } from '../logic/spot'
 import { cover, segment } from '../logic/text'
+import { Ring } from '../ui/Ring'
+import { Week } from '../ui/Week'
 import { D, ERR, Head, lvl, type Go } from '../ui/ui'
 
-const Row = ({ z, py, t, s }: { z: string; py: string; t: string; s: string }) => (
-  <div className="item">
-    <span className="hz lc" style={{ fontSize: 28 }}>
-      <ruby>
-        {z}
-        <rt>{py}</rt>
-      </ruby>
+/** Ein Teil der Lerneinheit: Zeichen, Name, Umfang */
+const Teil = ({ z, t, s }: { z: string; t: string; s: string }) => (
+  <li>
+    <span className="hz lc" aria-hidden="true">
+      {z}
     </span>
-    <span className="grow">
-      <b style={{ fontWeight: 500 }}>{t}</b>
-      <span className="sm mu" style={{ display: 'block' }}>
-        {s}
-      </span>
+    <span>
+      {t}
+      <span className="sm mu">{s}</span>
     </span>
-  </div>
+  </li>
 )
 const WHAT: Record<string, string> = {
   learn: 'Lerneinheit',
@@ -154,42 +152,51 @@ export function Home({ go }: { go: Go }) {
               </div>
             </section>
           )}
-          <section className="card">
-            <div className="between">
-              <h2>Deine Lerneinheit</h2>
-              <span className="mono sm mu">{a.set.minutes} min</span>
+          <section className="card start">
+            <div className="row" style={{ gap: 18 }} role="region" aria-label="Tagesziel">
+              <Ring v={today / a.set.goal}>
+                <b>{today}</b>
+                <span className="sm mu">von {a.set.goal}</span>
+              </Ring>
+              <div className="grow">
+                <h2>
+                  {today >= a.set.goal
+                    ? 'Tagesziel geschafft'
+                    : today
+                      ? `Noch ${a.set.goal - today} bis zum Tagesziel`
+                      : 'Bereit für heute?'}
+                </h2>
+                <p className="sm mu">
+                  {row > 1
+                    ? `${row} Tage in Folge${today ? '' : '. Lerne heute, damit es weitergeht.'}`
+                    : row === 1
+                      ? today
+                        ? 'Der erste Tag. Morgen wird eine Serie daraus.'
+                        : 'Gestern gelernt. Heute wird eine Serie daraus.'
+                      : 'Jede Antwort zählt.'}
+                </p>
+              </div>
             </div>
-            <Row
-              z="认"
-              py="rèn"
-              t="Erkennen"
-              s={`${q.cards.length} Wörter${q.neu ? `, davon ${q.neu} neu` : ''}`}
-            />
-            <Row
-              z={gram ? '语' : '听'}
-              py={gram ? 'yǔ' : 'tīng'}
-              t={gram ? 'Grammatik' : 'Tippen nach Gehör'}
-              s={gram ? (a.st.gram.has(gram) ? 'Wiederholung' : 'Neue Lektion') : `${q.sents.length} Sätze`}
-            />
-            {q.says.length > 0 && (
-              <Row
-                z="说"
-                py="shuō"
-                t="Auf Chinesisch sagen"
-                s={`${q.says.length} ${q.says.length === 1 ? 'Wort' : 'Wörter'} vom Deutschen aus`}
-              />
-            )}
-            {pick && (
-              <Row
-                z="读"
-                py="dú"
-                t="Lesen"
-                s={`${pick.t.sub || pick.t.title}, ${pick.c.fresh.length} ${pick.c.fresh.length === 1 ? 'neues Wort' : 'neue Wörter'}`}
-              />
-            )}
+            <Week st={a.st} />
             <button className="main" onClick={() => fresh({ v: 'learn' })}>
               {today ? 'Weiterlernen' : 'Jetzt lernen'}
             </button>
+            <ul className="teile" aria-label={`Deine Lerneinheit, etwa ${a.set.minutes} Minuten`}>
+              <Teil
+                z="认"
+                t="Erkennen"
+                s={`${q.cards.length} ${q.cards.length === 1 ? 'Wort' : 'Wörter'}${q.neu ? `, ${q.neu} neu` : ''}`}
+              />
+              <Teil
+                z={gram ? '语' : '听'}
+                t={gram ? 'Grammatik' : 'Hören'}
+                s={gram ? (a.st.gram.has(gram) ? 'Wiederholung' : 'Neue Lektion') : `${q.sents.length} Sätze`}
+              />
+              {q.says.length > 0 && (
+                <Teil z="说" t="Sprechen" s={`${q.says.length} ${q.says.length === 1 ? 'Wort' : 'Wörter'}`} />
+              )}
+              {pick && <Teil z="读" t="Lesen" s={pick.t.sub || pick.t.title} />}
+            </ul>
             {behind > 0 && (
               <p className="sm mu">
                 {behind} weitere Wörter warten. Das ist kein Problem: Die App holt zuerst die wichtigsten.{' '}
@@ -198,26 +205,6 @@ export function Home({ go }: { go: Go }) {
                   : `Mit einer Lerneinheit am Tag bist du etwa am ${date(Date.now() + back * DAY)} wieder auf dem Laufenden.`}
               </p>
             )}
-          </section>
-          <section className="card" aria-label="Tagesziel">
-            <div className="between">
-              <h2>{today >= a.set.goal ? 'Tagesziel geschafft' : 'Tagesziel'}</h2>
-              <span className="mono sm">
-                {today} / {a.set.goal}
-              </span>
-            </div>
-            <div className="bar">
-              <i style={{ width: `${Math.min(1, today / a.set.goal) * 100}%` }} />
-            </div>
-            <span className="sm mu">
-              {row > 1
-                ? `${row} Tage in Folge${today ? '' : '. Lerne heute, damit es weitergeht.'}`
-                : row === 1
-                  ? today
-                    ? 'Der erste Tag. Morgen wird eine Serie daraus.'
-                    : 'Gestern gelernt. Heute wird eine Serie daraus.'
-                  : 'Antworten zählen für dein Tagesziel.'}
-            </span>
           </section>
           <section className="stack">
             <h2>Extra üben</h2>
@@ -282,8 +269,8 @@ export function Home({ go }: { go: Go }) {
             <div style={{ width: '100%' }}>
               <Steps l={l} />
             </div>
+            <span className="sm mu">{secure} Zeichen sitzen sicher</span>
           </button>
-          <div className="sm mu">{secure} Zeichen sitzen sicher</div>
           <Backup />
         </div>
       </div>
