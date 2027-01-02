@@ -124,7 +124,7 @@ test('angefangene Übung wird auf „Heute“ angeboten, Comic merkt sich das Bi
   await expect(page.getByText('Angefangene Übung')).toBeHidden()
 
   await page.getByRole('button', { name: 'Lesen', exact: true }).click()
-  await page.locator('.ccard').click()
+  await page.locator('.ccard').first().click()
   await page.getByRole('button', { name: /别回头/ }).click()
   const fourth = page.locator('.panel').nth(3)
   await page.mouse.move(200, 400)
@@ -180,7 +180,7 @@ test.describe('ohne Netz', () => {
     await context.setOffline(true)
     await page.reload()
     await page.getByRole('button', { name: 'Lesen', exact: true }).click()
-    await page.locator('.ccard').click()
+    await page.locator('.ccard').first().click()
     await expect(page.getByText('Alle Folgen sind offline verfügbar.')).toBeVisible({ timeout: 10000 })
     await page.getByRole('button', { name: /别回头/ }).click()
     for (const img of await page.locator('.panel img').all()) {

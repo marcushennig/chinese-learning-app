@@ -165,15 +165,77 @@ Unter „Lesen“ gibt es Manga-Folgen mit antippbaren Sprechblasen. „DE“ ze
 
 **Neue Folge anlegen:**
 
-1. Bilder ohne Text als `webp` nach `apps/web/public/comics/<Folgen-ID>/` legen, 900 px breit.
-2. In `apps/web/src/data/comics.json` bei der Serie die Folge ergänzen, am besten eine vorhandene kopieren. Die ID muss eindeutig sein und darf sich später nicht ändern, sonst gilt die Folge wieder als ungelesen.
-3. Blasen setzen: `x`, `y`, `w`, `h` sind Prozent des Panels, `de` ist die Mitte des Knopfs in Prozent der Blase. `form` ist `rund`, `zacken` oder `handy`, `zipfel` zeigt zum Sprecher, `zeilen` ist der feste Umbruch. Vorbild für Maße und Aussehen: `docs/manga/vorlage.png`.
-4. Hat ein Wort hier eine andere Bedeutung als im Wörterbuch, kommt sie unter `gloss`. Sie gilt nur in dieser Folge.
-5. In `apps/web` `npm test` ausführen. Der Test meldet fehlende Bilder, Übersetzungen und Bedeutungen. Danach die Folge bei 360 und 560 px Breite ansehen.
+1. Drehbuch mit 4 bis 6 Bildern schreiben, Vorbild: `docs/manga/drehbuch-beispiel.json`. `hsk` ist das Ziel-Level, `extra` nennt höchstens drei schwerere Wörter, `namen` die Eigennamen.
+2. In `apps/web` prüfen und umschreiben, bis „In Ordnung“ dasteht:
+
+   ```bash
+   npm run comic:check -- ../../docs/manga/drehbuch-beispiel.json
+   ```
+
+   Das geht auch mit der ID einer Folge oder eines Chats. Zusammengesetzte Wörter wie 回家 stehen nicht in der HSK-Liste; erklären sie sich aus ihren Teilen, kommen sie in die Tabelle in `src/logic/stufe.ts`.
+
+3. Von einem Muttersprachler gegenlesen lassen. Erst danach lohnen sich Bilder.
+4. Bilder ohne Text als `webp` nach `apps/web/public/comics/<Folgen-ID>/` legen, 900 px breit.
+5. In `apps/web/src/data/comics.json` bei der Serie die Folge ergänzen, am besten eine vorhandene kopieren, mit `hsk`, `extra` und `namen` aus dem Drehbuch. Die ID muss eindeutig sein und darf sich später nicht ändern, sonst gilt die Folge wieder als ungelesen.
+6. Blasen setzen: `x`, `y`, `w`, `h` sind Prozent des Panels, `de` ist die Mitte des Knopfs in Prozent der Blase. `form` ist `rund`, `zacken` oder `handy`, `zipfel` zeigt zum Sprecher, `zeilen` ist der feste Umbruch. Vorbild für Maße und Aussehen: `docs/manga/vorlage.png`.
+7. Hat ein Wort hier eine andere Bedeutung als im Wörterbuch, kommt sie unter `gloss`. Sie gilt nur in dieser Folge.
+8. In `apps/web` `npm test` ausführen. Der Test meldet fehlende Bilder, Übersetzungen, Bedeutungen und zu schwere Wörter. Danach die Folge bei 360 und 560 px Breite ansehen.
 
 Eine Folge mit leeren `panels` erscheint als „Kommt bald“.
 
+**Mitmachen:** Zwei freiwillige Angaben machen aus einer Folge eine Geschichte zum Mitmachen. Vorbild ist die versteckte Folge `probe-1` in `comics.json`, die nur für die Tests da ist.
+
+- `wahl` an einem Panel: zwei Antworten mit `zh`, `de` und `ziel`. Das Ziel ist die `id` eines Panels oder `ende`. Mit `weiter` springt ein Panel woandershin als zum nächsten.
+- `luecke` an einer Blase: Der Leser tippt den Satz aus `zeilen` selbst. In der Liste stehen weitere richtige Sätze, sie darf leer sein.
+
+Der Test prüft, dass jeder Weg endet und kein Panel übrig bleibt. Diese Antworten ändern den Lernstand nicht.
+
+**Einsprechen:** Auf der Serienseite lässt sich jede Folge Blase für Blase einsprechen. „Anhören“ spielt dann die Aufnahme statt der Gerätestimme. Wo die Aufnahmen liegen, steht unter [Wo die Daten liegen](#wo-die-daten-liegen).
+
 **Noch offen:** Die Dialoge sind nicht von einem Muttersprachler geprüft. Das muss vor dem Weitergeben passieren.
+
+## Chat-Geschichten
+
+Unter „Lesen“ gibt es Geschichten, die wie ein Handychat ablaufen, je eine für HSK 1, 2 und 3. Sie stehen in `apps/web/src/data/chats.json` und werden wie `comics.json` von Hand gepflegt: `ich` ist die Hauptfigur, `personen` nennt alle Namen mit Pinyin, `hinweis` erklärt freiwillig eine Wendung. `npm run comic:check -- <ID>` prüft das Level.
+
+**Noch offen:** Auch diese Texte sind nicht von einem Muttersprachler geprüft.
+
+## Probetest
+
+Der Tab „Test“ misst Hören und Lesen im Stil der HSK-Prüfung, für HSK 1 bis 3. Es ist ein Übungstest, kein offizielles HSK-Ergebnis.
+
+- **Kurztest:** 20 Aufgaben, etwa 5 Minuten. **Voller Umfang:** 40, 60 oder 70 Aufgaben mit Zeitangabe, ab HSK 2 auch Tippen. Die Zahlen stehen in `apps/web/src/data/tests.json` unter `umfang`.
+- **Aufgaben:** Wörter und Sätze kommen automatisch aus dem Wörterbuch und den Beispielsätzen. Dazu kommen 75 eigene Aufgaben und 60 zum Tippen in `tests.json`. Aufgaben aus den letzten drei Tests kommen nicht wieder, solange der Vorrat reicht.
+- **Auswertung:** Bei drei Antworten trifft man ein Drittel durch Raten. Das wird herausgerechnet: `p = (k/n − 1/3) / (2/3)`. Die Unsicherheit ist das Wilson-Intervall für 1σ. Bei einem Kurztest sind das rund ±15 Prozentpunkte, erst mehrere Tests zeigen einen Trend.
+- **Erwartung der App:** die mittlere Wahrscheinlichkeit, mit der du die geprüften Wörter laut Karten kennst. Der HSK-Stand in der Statistik ist etwas anderes: der bekannte Anteil der ganzen Wortliste.
+- Ein Test ändert nichts an Karten, Lerntagen, Serie, Rangliste und Prognose. Abgebrochene Tests werden nicht gespeichert.
+- Ohne chinesische Stimme auf dem Gerät gibt es nur den Leseteil.
+
+Die Statistik hat am Computer einen eigenen Platz im Menü. Am Handy führen die HSK-Karte auf „Heute“ und der Tab „Test“ dorthin.
+
+**Noch offen:** Die eigenen Aufgaben sind nicht von einem Muttersprachler geprüft.
+
+## Weitermachen auf einem anderen Gerät
+
+Die App startet dort, wo du aufgehört hast, auch mitten in einer Karte und auch auf einem anderen Gerät mit demselben Konto.
+
+- Gesendet wird etwa 2 Sekunden nach einer Änderung und sofort beim Verlassen der App. Beides braucht Netz.
+- Wirst du gerade auf einem Gerät aktiv, während es auf dem anderen weiterging, springt nichts um. Die App fragt: „Dort weitermachen“ oder „Hier bleiben“.
+- Ist eine Übung älter als 24 Stunden, startet die App auf „Heute“ und bietet sie dort zum Fortsetzen an.
+- Antworten hängen nie daran: Sie werden getrennt gespeichert und zählen genau einmal, auch wenn die Stelle verloren geht.
+- Unter „Einstellungen → Geräte und Daten“ lässt sich das abschalten. Dann merkt sich jedes Gerät nur seine eigene Stelle, und die auf dem Server wird gelöscht.
+
+Neue Übungen schließen sich mit den Hooks aus `services/spot.ts` an (`useKept`, `useFixed`, `useClock`).
+
+## Datenverbrauch
+
+Was auf dem Gerät liegt, wird nicht noch einmal geladen:
+
+- Beim Abgleich kommen nur Antworten von anderen Geräten zurück. 60 Antworten kosten weniger als 10 KB, ein Abgleich ohne Neues weniger als 1 KB. Beides prüft ein Test in `apps/api`.
+- Fotos der Rangliste werden nur übertragen, wenn sie neu sind.
+- Comics lädt die App nach dem Start im Hintergrund, ein Bild nach dem anderen. Die Serienseite zeigt, ob alle Folgen offline da sind.
+- Wörterbuch, Grammatik, Zeichenerklärungen und Programmbibliotheken liegen in eigenen Dateien. Ein Update lädt nur, was sich geändert hat.
+- **Daten sparen** unter „Einstellungen → Geräte und Daten“: Beim Üben wird nur alle 2 Minuten abgeglichen, Comics laden erst beim Öffnen. Beim Verlassen der App wird trotzdem sofort gesichert.
 
 ## Korrigieren und bedienen
 
@@ -204,6 +266,8 @@ Beim ersten Aufruf wird das Sprachmodell geladen (mehrere GB). Die entstandene `
 
 - Auf dem Gerät in der Browser-Datenbank. Die App lernt ohne Netz weiter.
 - In deinem Azure-Speicher (Table Storage, Tabelle `answers`), sobald du angemeldet bist. Nach einer Neuinstallation kommt alles nach dem Anmelden zurück.
+- Ebenfalls dort, je Person eine Zeile: die Stelle zum Weitermachen mit Ansicht, Kartenstapel und halb getipptem Text. Sie wird überschrieben, nicht gesammelt. Eingefügte Texte und Familienchats, die du noch nicht gespeichert hast, gehören nicht dazu.
+- **Eingesprochene Comics nur auf dem Gerät.** Sie werden nie abgeglichen und gehen verloren, wenn du die App oder die Browserdaten löschst. Unter „Einstellungen → Eingesprochene Comics“ kannst du sie als Datei sichern und auf einem anderen Gerät laden. Die Datei nicht ins Repo legen.
 - Zusätzlich als Datei über Einstellungen, „Datei sichern“.
 
 ## Aufbau
@@ -214,6 +278,7 @@ Beim ersten Aufruf wird das Sprachmodell geladen (mehrere GB). Die entstandene `
 | `apps/api` | Azure Functions: Abgleich, KI-Texte, Webseiten laden |
 | `apps/extension` | Browser-Erweiterung, nutzt dieselbe Lernlogik (`npm ci && npm run build`) |
 | `tools/import` | baut die Wörterbücher, wandelt Aufnahmen in Text um |
+| `tools/comics` | prüft Comics, Chats und Drehbücher auf ihr HSK-Level |
 | `infra` | Einrichtung auf Azure |
 | `docs` | Konzept und Vorlagen für die Comics |
 | `.github/workflows` | testet und veröffentlicht jede Änderung auf `main` |
@@ -228,7 +293,7 @@ In `apps/web/src` liegt der Code nach Aufgabe geordnet, Tests stehen neben der D
 | `logic` | Regeln ohne Oberfläche; `core.ts` ist die Lernlogik, `text.ts` die Worttrennung |
 | `services` | Speicher und Abgleich, Anmeldung, Sprachausgabe, KI |
 | `content` | Lektionen, Geschichten, Wortfelder |
-| `data` | von `tools` erzeugte Daten, nicht von Hand ändern; Ausnahme: `comics.json` |
+| `data` | von `tools` erzeugte Daten, nicht von Hand ändern; Ausnahmen: `comics.json`, `chats.json` und `tests.json` |
 
 Außer in Tests greift `logic` nie auf `views`, `ui` oder `services` zu. Deshalb kann die Browser-Erweiterung es direkt benutzen.
 

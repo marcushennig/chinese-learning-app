@@ -74,7 +74,7 @@ export type Vorrat = { w: Map<string, W>; s: Map<string, S>; e: Map<string, Eige
 
 // Erklärungen statt Übersetzungen verraten die Antwort oder sind als Antwort nicht zu verstehen.
 const ERKLAERT =
-  /Zählwort|Fragewort|Vorschlag|verbindet|zeigt|macht |suffix|Suffix|Vorsilbe|Anrede|Höflich|markiert|steht |[„“]/
+  /Zählwort|Fragewort|Vorschlag|verbindet|zeigt|macht |suffix|Suffix|Vorsilbe|Anrede|Höflich|markiert|Endung|steht |[„“]/
 /** Höchstens zwei Bedeutungen, ohne Klammern */
 export function kurz(de: string): string {
   const teile = [

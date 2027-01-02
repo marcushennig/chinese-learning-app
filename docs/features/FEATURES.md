@@ -1,18 +1,20 @@
-# Geplante Features
+# Features
 
 Jedes Feature hat eine eigene Datei mit einem fertigen Prompt für Claude Code. Die Prompts passen zum Stand vom 1. Januar 2027 (`eceabb3`).
 
 | Nr. | Feature | Nutzen | Umfang | Braucht | Status |
 |---|---|---|---|---|---|
-| 01 | [HSK-Test](01-hsk-test.md) | Hören und Lesen unabhängig messen | groß | – | offen |
-| 02 | [HSK-Prüfung für Comics](02-comic-hsk-pruefung.md) | Neue Folgen treffen das Level | klein | – | offen |
-| 03 | [Mitmach-Comics](03-mitmach-comics.md) | Entscheiden und selbst tippen | mittel | am besten 02 | offen |
-| 04 | [Familienstimmen](04-familien-stimmen.md) | Blasen selbst einsprechen | mittel | – | offen |
-| 05 | [Chat-Geschichten](05-chat-geschichten.md) | Lesen wie im Handychat | mittel | – | offen |
-| 06 | [Auf jedem Gerät weitermachen](06-weitermachen.md) | Immer an der letzten Stelle starten | groß | am besten 07 | offen |
-| 07 | [Weniger Datenverbrauch](07-daten-sparen.md) | Nichts doppelt laden | mittel | – | als Nächstes |
+| 01 | [HSK-Test](01-hsk-test.md) | Hören und Lesen unabhängig messen | groß | – | fertig, zu prüfen |
+| 02 | [HSK-Prüfung für Comics](02-comic-hsk-pruefung.md) | Neue Folgen treffen das Level | klein | – | fertig, zu prüfen |
+| 03 | [Mitmach-Comics](03-mitmach-comics.md) | Entscheiden und selbst tippen | mittel | am besten 02 | fertig, zu prüfen |
+| 04 | [Familienstimmen](04-familien-stimmen.md) | Blasen selbst einsprechen | mittel | – | fertig, zu prüfen |
+| 05 | [Chat-Geschichten](05-chat-geschichten.md) | Lesen wie im Handychat | mittel | – | fertig, zu prüfen |
+| 06 | [Auf jedem Gerät weitermachen](06-weitermachen.md) | Immer an der letzten Stelle starten | groß | am besten 07 | fertig, zu prüfen |
+| 07 | [Weniger Datenverbrauch](07-daten-sparen.md) | Nichts doppelt laden | mittel | – | fertig, zu prüfen |
 
 Status: offen, als Nächstes, in Arbeit, fertig, verworfen
+
+Alle sieben sind zusammen auf dem Branch `alle-features` umgesetzt. „Zu prüfen“ heißt: Die Listen „Danach selbst prüfen“ in den Dateien stehen noch aus, vor allem auf dem iPhone und mit einem Muttersprachler.
 
 ## So setzt du ein Feature um
 

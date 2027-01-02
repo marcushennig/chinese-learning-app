@@ -6,6 +6,8 @@ const breit = (p: Page) => p.evaluate(() => document.documentElement.scrollWidth
 /** Das Chrome der Tests hat keine chinesische Stimme. */
 const stimme = (p: Page) =>
   p.addInitScript(() => {
+    if (!('speechSynthesis' in window))
+      Object.assign(window, { speechSynthesis: { cancel() {}, addEventListener() {} } })
     speechSynthesis.getVoices = () => [{ lang: 'zh-CN', name: 'Test' } as SpeechSynthesisVoice]
     speechSynthesis.speak = () => {}
   })
@@ -51,6 +53,7 @@ test('Kurztest durchspielen, Ergebnis bleibt nach dem Neuladen', async ({ page, 
   await expect(page.getByRole('radio').nth(1)).toBeChecked()
   await antworte(page, 20)
   await expect(page.getByRole('heading', { name: 'HSK 1, Kurztest' })).toBeVisible()
+  await page.getByRole('button', { name: 'Alle Aufgaben ansehen' }).click()
   await expect(page.locator('.loesungen li')).toHaveCount(20)
   expect(await breit(page)).toBe(0)
   const lernen = page.locator('.loesungen').getByRole('button', { name: / lernen$/ })

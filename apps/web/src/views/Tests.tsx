@@ -54,8 +54,8 @@ function Balken({ t, m, x }: { t: string; m: Mass; x?: number }) {
 }
 const name = (e: Ergebnis) => `HSK ${e.lv}, ${e.m === 'kurz' ? 'Kurztest' : 'voller Umfang'}`
 
-function Resultat({ e, go, v, auf }: { e: Ergebnis; go: Go; v: Vorrat | null; auf: boolean }) {
-  const [alle, setAlle] = useState(auf),
+function Resultat({ e, go, v }: { e: Ergebnis; go: Go; v: Vorrat | null }) {
+  const [alle, setAlle] = useState(false),
     r = auswerten(e),
     erwartet = e.x >= 0 ? e.x : undefined,
     wie = erwartet === undefined ? null : vergleich(e)
@@ -237,7 +237,7 @@ export function Tests({ go }: { go: Go }) {
       )}
       <div className="cols">
         <div className="colstack">
-          {neu && gezeigt && <Resultat key={gezeigt.id} e={gezeigt} go={go} v={v} auf={gezeigt.id === neu} />}
+          {neu && gezeigt && <Resultat key={gezeigt.id} e={gezeigt} go={go} v={v} />}
           <section className="card">
             <h2>{tests.length ? 'Neuer Test' : 'Teste deinen Stand'}</h2>
             <Seg v={lv} set={setLv} o={STUFEN.map((k): [number, string] => [k, `HSK ${k}`])} />
@@ -277,7 +277,7 @@ export function Tests({ go }: { go: Go }) {
           </section>
         </div>
         <div className="colstack">
-          {!neu && gezeigt && <Resultat key={gezeigt.id} e={gezeigt} go={go} v={v} auf={!!offen} />}
+          {!neu && gezeigt && <Resultat key={gezeigt.id} e={gezeigt} go={go} v={v} />}
           {tests.length > 1 && (
             <section className="card">
               <div>
@@ -294,7 +294,7 @@ export function Tests({ go }: { go: Go }) {
                     scrollTo(0, 0)
                   }}
                 >
-                  <Balken t={`${date(e.t)} · ${name(e)}`} m={auswerten(e).alle} />
+                  <Balken t={`${date(e.t)} · HSK ${e.lv} ${e.m}`} m={auswerten(e).alle} />
                 </button>
               ))}
             </section>
