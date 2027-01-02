@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rank, STALE } from './rank.js'
+import { picId, rank, STALE } from './rank.js'
 import { tableStore } from './tables.js'
 
 const memory = () => {
   const m = new Map()
   return {
+    getRank: async (user) => m.get(user)?.row ?? null,
     setRank: async (user, row, at) => void m.set(user, { user, row, at }),
     dropRank: async (user) => void m.delete(user),
     ranks: async () => [...m.values()],
@@ -68,4 +69,34 @@ test('Rangliste: Zugriff und Form werden geprüft', async () => {
     assert.equal((await send(store, A, me)).status, 400)
   const r = await send(store, A, row(' A\n\u202eb '.padEnd(60, 'c')))
   assert.match(r.jsonBody.list[0].name, /^A b c{20}$/)
+})
+test('Rangliste: Fotos gehen nur einmal über die Leitung', async () => {
+  const store = real || memory(),
+    U = `p${n}`,
+    V = `q${n}`,
+    pic = (x) => 'data:image/jpeg;base64,' + x.repeat(400)
+  const { ava: _, ...bare } = row('Anna')
+  // unbekannte Kennung: Der Server fragt nach und speichert nichts
+  assert.equal((await send(store, U, { ...bare, pic: picId(pic('A')) })).jsonBody.need, true)
+  await send(store, U, row('Anna', { ava: pic('A') }))
+  let r = await send(store, V, row('Ben'), { pics: [] })
+  assert.deepEqual(
+    mine(r).map((x) => [x.name, x.ava.length > 99, x.pic]),
+    [
+      ['Anna', true, picId(pic('A'))],
+      ['Ben', false, undefined],
+    ].sort((a, b) => mine(r).findIndex((x) => x.name === a[0]) - mine(r).findIndex((x) => x.name === b[0])),
+  )
+  r = await send(store, U, { ...bare, n: 13, pic: picId(pic('A')) }, { pics: [picId(pic('A'))] })
+  const anna = mine(r).find((x) => x.name === 'Anna')
+  assert.deepEqual([anna.n, anna.ava, anna.pic], [13, '', picId(pic('A'))])
+  // ohne das neue Feld wie früher
+  assert.ok(mine(await send(store, V, row('Ben'))).find((x) => x.name === 'Anna').ava.length > 99)
+  // geändert, entfernt, abgemeldet
+  assert.equal((await send(store, U, { ...bare, pic: picId(pic('B')) })).jsonBody.need, true)
+  await send(store, U, row('Anna', { ava: '' }))
+  assert.equal((await send(store, U, { ...bare, pic: picId(pic('A')) })).jsonBody.need, true)
+  await send(store, U, null)
+  assert.equal((await send(store, U, { ...bare, pic: picId(pic('A')) })).jsonBody.need, true)
+  await send(store, V, null)
 })
