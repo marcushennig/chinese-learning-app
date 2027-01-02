@@ -1657,3 +1657,108 @@ th.r + th.r {
   background: var(--s2);
   color: var(--tx);
 }
+/* Folge in der Serienliste mit „Einsprechen“ darunter */
+.folge {
+  border-bottom: 1px solid var(--line);
+}
+.folge:last-child {
+  border-bottom: 0;
+}
+.folge .item {
+  border-bottom: 0;
+}
+.folge > .row {
+  gap: 6px;
+  min-height: 44px;
+  margin-left: 36px;
+}
+/* Mitmach-Comics: Antworten und leere Sprechblasen, in den Farben der Blasen */
+.blase.leer .text {
+  padding: 4% 10%;
+  text-align: center;
+  font:
+    500 max(13px, calc(var(--m) * 15)) / 1.25 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  color: var(--pinyin);
+}
+.antworten,
+.luecke {
+  --m: 1px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px;
+  color: var(--tusche);
+}
+.antworten .frage {
+  color: var(--tx);
+  font-weight: 600;
+}
+.antwort,
+.luecke {
+  background: var(--papier);
+  border: 3px solid var(--tusche);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.antwort .zeile {
+  flex-wrap: wrap;
+  font:
+    700 24px / 1.17 'PingFang SC',
+    'Noto Sans SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.antwort .sm {
+  color: var(--pinyin);
+}
+.antworten button:not(.cw),
+.luecke button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--tusche);
+  border-radius: 12px;
+  color: var(--tusche);
+  font-weight: 600;
+}
+.antworten button.nimm,
+.luecke button.nimm {
+  flex: 1;
+  background: var(--tusche);
+  color: var(--papier);
+}
+.luecke button:disabled {
+  opacity: 0.5;
+}
+.luecke label {
+  display: block;
+}
+.luecke input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--tusche);
+  border-radius: 12px;
+  background: var(--papier);
+  color: var(--tusche);
+  font-size: 22px;
+}
+.luecke .loesung {
+  font-size: 22px;
+}
+.luecke mark {
+  background: none;
+  color: #a83a1e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.antworten :focus-visible,
+.luecke :focus-visible {
+  outline: 3px solid var(--neu);
+  outline-offset: 1px;
+}

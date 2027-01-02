@@ -1,81 +1,44 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { stop as hush } from '../services/speech'
 import { D, I } from './ui'
+import { useRecorder } from './useRecorder'
 
 const MAX = 10000
 /** Eigene Aussprache aufnehmen und anhören. Die Aufnahme bleibt im Arbeitsspeicher und wird nie verschickt. */
 export function Recorder() {
-  const [state, setState] = useState<'idle' | 'wait' | 'rec'>('idle'),
-    [url, setUrl] = useState(''),
-    [err, setErr] = useState(''),
-    rec = useRef<MediaRecorder | null>(null),
-    alive = useRef(true)
-  useEffect(() => {
-    alive.current = true
-    return () => {
-      alive.current = false
-      if (rec.current?.state === 'recording') rec.current.stop()
-    }
-  }, [])
+  const [url, setUrl] = useState(''),
+    r = useRecorder(MAX, (b) => setUrl(URL.createObjectURL(b)))
   useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url])
-  if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices) return null
-  const start = async () => {
-    hush()
-    setErr('')
-    setState('wait')
-    try {
-      const mic = await navigator.mediaDevices.getUserMedia({ audio: true }),
-        r = new MediaRecorder(mic),
-        parts: Blob[] = [],
-        off = () => mic.getTracks().forEach((t) => t.stop())
-      if (!alive.current) return off()
-      const limit = setTimeout(() => r.state === 'recording' && r.stop(), MAX)
-      r.ondataavailable = (e) => parts.push(e.data)
-      r.onstop = () => {
-        clearTimeout(limit)
-        off()
-        if (!alive.current) return
-        setUrl(URL.createObjectURL(new Blob(parts, { type: r.mimeType })))
-        setState('idle')
-      }
-      rec.current = r
-      r.start()
-      setState('rec')
-    } catch {
-      if (!alive.current) return
-      setState('idle')
-      setErr('Kein Zugriff auf das Mikrofon. Erlaube es in den Einstellungen des Browsers.')
-    }
-  }
+  if (!r.can) return null
   return (
     <div className="stack" style={{ gap: 6 }}>
       <div className="row">
         <button
           type="button"
-          className={`sec grow row${state === 'rec' ? ' err' : ''}`}
+          className={`sec grow row${r.state === 'rec' ? ' err' : ''}`}
           style={{ justifyContent: 'center' }}
-          disabled={state === 'wait'}
-          onClick={() => (state === 'rec' ? rec.current?.stop() : void start())}
+          disabled={r.state === 'wait'}
+          onClick={() => (r.state === 'rec' ? r.stop() : r.start())}
         >
-          <I d={state === 'rec' ? D.stop : D.mic} s={20} />
-          {state === 'rec' ? 'Aufnahme beenden' : url ? 'Neu aufnehmen' : 'Mich aufnehmen'}
+          <I d={r.state === 'rec' ? D.stop : D.mic} s={20} />
+          {r.state === 'rec' ? 'Aufnahme beenden' : url ? 'Neu aufnehmen' : 'Mich aufnehmen'}
         </button>
-        {url && state !== 'rec' && (
+        {url && r.state !== 'rec' && (
           <button
             type="button"
             className="sec grow"
             onClick={() => {
               hush()
-              void new Audio(url).play().catch(() => setErr('Die Aufnahme lässt sich nicht abspielen.'))
+              void new Audio(url).play().catch(() => r.setErr('Die Aufnahme lässt sich nicht abspielen.'))
             }}
           >
             Meine Aufnahme
           </button>
         )}
       </div>
-      {err && (
+      {r.err && (
         <p className="sm err" role="alert">
-          {err}
+          {r.err}
         </p>
       )}
     </div>

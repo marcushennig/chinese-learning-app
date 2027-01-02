@@ -10,6 +10,7 @@ import { Learn } from '../views/Learn'
 import { useNav } from './nav'
 import { Place } from '../views/Place'
 import { Avatar } from '../views/Profile'
+import { Voices } from '../views/Voices'
 import { Family, ReadView, TextView } from '../views/Read'
 import { More } from '../views/Settings'
 import { Stats } from '../views/Stats'
@@ -97,7 +98,8 @@ export function App() {
       view.v === 'place' ||
       view.v === 'drill' ||
       view.v === 'text' ||
-      view.v === 'comic',
+      view.v === 'comic' ||
+      view.v === 'voices',
     tab =
       view.v === 'word'
         ? 'dict'
@@ -119,6 +121,7 @@ export function App() {
           {view.v === 'read' && <ReadView go={go} />}
           {view.v === 'text' && <TextView key={view.x} x={view.x} from={view.from} go={go} />}
           {view.v === 'comics' && <ComicsView go={go} />}
+          {view.v === 'voices' && <Voices key={view.c} c={view.c} go={go} />}
           {view.v === 'comic' && <ComicView key={view.c} c={view.c} from={view.from} go={go} />}
           {view.v === 'family' && <Family go={go} />}
           {view.v === 'gram' && <GramView go={go} />}

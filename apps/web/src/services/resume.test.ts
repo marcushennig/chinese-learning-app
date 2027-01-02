@@ -145,3 +145,35 @@ test('ausgeschaltet: der Server vergisst die Stelle', async () => {
   const b = await open(d)
   expect(b.s.peek().jump).toMatchObject({ view: { v: 'learn' } })
 })
+
+test('Familienstimmen: eigene Tabelle, nie im Abgleich, getrennt nach Konto, alte Daten bleiben', async () => {
+  const d = device()
+  // Datenbank einer früheren Fassung mit einer Antwort
+  const { default: Dexie } = await import('dexie'),
+    alt = new Dexie('hanzi-user-u1', { indexedDB: d.db, IDBKeyRange })
+  alt.version(1).stores({ ev: 'id, t, synced', kv: 'k' })
+  await alt.table('ev').put({ id: 'alt', t: 5, ...rev, synced: 0 })
+  alt.close()
+  const gesendet: string[] = [],
+    echt = fetch
+  vi.stubGlobal('fetch', async (u: string, o?: { body: string }) => {
+    if (o) gesendet.push(o.body)
+    return echt(u, o as RequestInit)
+  })
+  const a = await open(d)
+  expect(a.s.peek().st.rec.has('我')).toBe(true)
+  const v = await import('./voices')
+  await v.saveVoice('f/0-0/我', 'f', new Blob(['geheim'], { type: 'audio/webm' }))
+  await a.s.log([rev])
+  await a.s.sync()
+  expect(await a.s.voices()!.count()).toBe(1)
+  expect(gesendet.join()).not.toMatch(/geheim|f\/0-0/)
+  user = 'u2'
+  const b = await open(d)
+  expect(await b.s.voices()!.count()).toBe(0)
+  user = 'u1'
+  const c = await open(d)
+  expect(await c.s.voices()!.count()).toBe(1)
+  await c.s.reset()
+  expect(await c.s.voices()!.count()).toBe(0)
+})

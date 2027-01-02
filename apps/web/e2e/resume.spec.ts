@@ -1,33 +1,7 @@
 // Weitermachen nach Neustart und Gerätewechsel, Comics ohne Netz. Der Abgleich ist der echte Server-Code.
-import { devices, expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
-import { handle } from '../../api/src/handler.js'
-import { memory } from '../../api/src/memory.js'
+import { devices, expect, test, type Browser, type Page } from '@playwright/test'
+import { placed, serve, type Store } from './server'
 
-const header = Buffer.from(JSON.stringify({ userId: 'u1', userRoles: ['learner'] })).toString('base64')
-type Store = ReturnType<typeof memory>
-async function serve(c: BrowserContext, store: Store) {
-  await c.route('**/.auth/me', (r) =>
-    r.fulfill({
-      json: {
-        clientPrincipal: {
-          userId: 'u1',
-          userDetails: 'test@example.com',
-          userRoles: ['authenticated', 'learner'],
-        },
-      },
-    }),
-  )
-  await c.route('**/api/rank', (r) => r.fulfill({ json: { list: [] } }))
-  await c.route('**/api/sync', async (r) => {
-    const x = await handle({ header, body: r.request().postDataJSON(), store })
-    await r.fulfill({ status: x.status, json: x.jsonBody }).catch(() => {})
-  })
-}
-const placed = async () => {
-  const s = memory()
-  await s.add('u1', [{ id: 'd', t: Date.now() - 86400000, k: 'done' }], Date.now() - 86400000)
-  return s
-}
 const answers = async (s: Store) => (await s.list('u1', 0, 999)).map((r) => r.e).filter((e) => e.k === 'rev')
 const word = (p: Page) => p.locator('.big')
 const show = (p: Page) => p.getByRole('button', { name: 'Aufdecken' })

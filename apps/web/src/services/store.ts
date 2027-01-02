@@ -6,6 +6,7 @@ import { allTexts } from '../content/texts'
 import { LESSONS, TOPICS } from '../content/lessons'
 import { finde } from '../logic/comics'
 import { chat } from '../logic/chats'
+import type { Stimme } from '../logic/stimmen'
 import { monday, picId, score, type RankRow } from '../logic/rank'
 import { isPhoto } from '../logic/avatar'
 import { extraSentences } from '../logic/sentences'
@@ -24,12 +25,11 @@ import {
   type St,
 } from '../logic/core'
 
-export type Voice = { k: string; c: string; type: string; data: ArrayBuffer; t: number }
 type Row = Ev & { synced: 0 | 1 | 2 } // 0: offen, 1: gesichert, 2: vom Server abgelehnt
 class Db extends Dexie {
   ev!: Table<Row, string>
   kv!: Table<{ k: string; v: unknown }, string>
-  voice!: Table<Voice, string>
+  voice!: Table<Stimme, string>
   constructor(name: string) {
     super(name)
     this.version(1).stores({ ev: 'id, t, synced', kv: 'k' })

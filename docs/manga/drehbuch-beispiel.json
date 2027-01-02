@@ -1,0 +1,29 @@
+{
+  "titel": "猫的钥匙",
+  "titelDe": "Der Schlüssel der Katze",
+  "hsk": 2,
+  "extra": ["钥匙"],
+  "namen": ["小美"],
+  "gloss": { "开": "öffnen" },
+  "bilder": [
+    {
+      "bild": "Nahaufnahme: Der Junge hält den Schlüssel der Katze in der Hand.",
+      "saetze": [{ "von": "Xiao", "zh": "这是谁的钥匙？", "de": "Wem gehört dieser Schlüssel?" }]
+    },
+    {
+      "bild": "Das Mädchen zuckt mit den Schultern, die Katze schaut weg.",
+      "saetze": [{ "von": "Mei", "zh": "我不知道，你问猫。", "de": "Weiß ich nicht, frag die Katze." }]
+    },
+    {
+      "bild": "Die Katze läuft los, beide hinterher. Nacht, Schulflur.",
+      "saetze": [{ "von": "Xiao", "zh": "小美，快来！", "de": "Xiaomei, komm schnell!" }]
+    },
+    {
+      "bild": "Eine alte Tür am Ende des Flurs, davor die Katze.",
+      "saetze": [
+        { "von": "Mei", "zh": "这个门，我没看见过。", "de": "Diese Tür habe ich noch nie gesehen." },
+        { "von": "Xiao", "zh": "我来开。", "de": "Ich mache auf." }
+      ]
+    }
+  ]
+}

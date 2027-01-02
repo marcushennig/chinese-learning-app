@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Backup } from './Backup'
 import { date } from '../ui/charts'
 import { COLORS, isHex } from '../ui/color'
+import { VoiceBox } from './Voices'
 import { Profile } from './Profile'
 import { calendar } from '../services/reminder'
 import { say } from '../services/speech'
@@ -295,6 +296,7 @@ export function More({ go }: { go: (v: View) => void }) {
             </p>
           )}
         </section>
+        <VoiceBox />
         {(a.st.paused.size > 0 || a.st.split.size > 0) && (
           <section className="card">
             <h2>Deine Korrekturen</h2>

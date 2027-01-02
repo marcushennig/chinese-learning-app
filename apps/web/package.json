@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "e2e": "playwright test",
+    "comic:check": "node ../../tools/comics/check.mjs",
     "format": "cd ../.. && apps/web/node_modules/.bin/prettier --write .",
     "format:check": "cd ../.. && apps/web/node_modules/.bin/prettier --check ."
   },
